@@ -121,6 +121,18 @@ function buildBundle(lang: Lang) {
 
   const work: ExperienceItem[] = [
     {
+      role: t('Intern', 'Stagiaire'),
+      org: 'Syntecxhub',
+      period: t('Sep 2026 – Oct 2026', 'Sept. 2026 – Oct. 2026'),
+      points: [
+        t(
+          'Contributed to AI-focused work involving machine learning and practical AI applications.',
+          "Contribution à des travaux axés sur l'IA, notamment l'apprentissage automatique et des applications pratiques de l'intelligence artificielle."
+        ),
+      ],
+      tags: ['Artificial Intelligence', 'Machine Learning', 'AI Applications'],
+    },
+    {
       role: t('Summer Intern', "Stagiaire d'été"),
       org: 'Digicoser',
       period: t('Jul 2026 – Sep 2026', 'Juil. 2026 – Sept. 2026'),
@@ -160,6 +172,7 @@ function buildBundle(lang: Lang) {
 
   const volunteering: VolunteerItem[] = [
     { role: t('Member', 'Membre'), org: 'IEEE Tunisia Section', period: t('2023 – Present', '2023 – Présent') },
+    { role: t('Member', 'Membre'), org: 'JCI Sousse' },
     { role: t('Ambassador — Smart Cities', 'Ambassadeur — Smart Cities'), org: 'IEEE' },
     { role: t('Ambassador — YESIST12', 'Ambassadeur — YESIST12'), org: 'IEEE' },
     { role: 'Webmaster', org: 'IEEE SIGHT EPS SB' },
@@ -305,8 +318,8 @@ function buildBundle(lang: Lang) {
         'Une application de recettes propulsée par l’IA qui transforme vos ingrédients en repas personnalisés et défis quotidiens.'
       ),
       tags: ['React', 'TypeScript', 'AI', 'Supabase'],
-      image: '/assets/images/projects/koolai-logo.png',
-      fit: 'contain',
+      image: '/assets/images/projects/koolai-platform.png',
+      fit: 'cover',
       link: 'https://github.com/anis-mselmi/AI-for-Daily-Life-Transformation-Challenge',
     },
     {
@@ -325,8 +338,8 @@ function buildBundle(lang: Lang) {
   const languages: Language[] = [
     {
       name: t('Arabic', 'Arabe'),
-      flagSrc: 'https://flagcdn.com/w80/sa.png',
-      flagAlt: 'Saudi Arabia flag',
+      flagSrc: 'https://flagcdn.com/w80/tn.png',
+      flagAlt: 'Tunisia flag',
       badge: t('Native', 'Langue maternelle'),
       detail: t(
         'Native / Fluent communication across personal, academic, and team environments.',
@@ -336,8 +349,8 @@ function buildBundle(lang: Lang) {
     },
     {
       name: t('English', 'Anglais'),
-      flagSrc: 'https://flagcdn.com/w80/us.png',
-      flagAlt: 'United States flag',
+      flagSrc: 'https://flagcdn.com/w80/gb.png',
+      flagAlt: 'United Kingdom flag',
       badge: t('Professional', 'Professionnel'),
       detail: t(
         'Professional proficiency for technical writing, collaboration, and presentations.',
@@ -457,7 +470,7 @@ function buildBundle(lang: Lang) {
         ),
       },
       certificates: {
-        title: t('Credentials Ledger', 'Registre des certifications'),
+        title: t('NVIDIA Certifications', 'Certifications NVIDIA'),
         standfirst: t(
           'A verified registry of NVIDIA certifications. Every entry links to its issuer for authentication.',
           'Un registre vérifié de certifications NVIDIA. Chaque entrée renvoie à son émetteur pour authentification.'

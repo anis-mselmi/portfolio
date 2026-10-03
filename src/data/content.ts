@@ -107,6 +107,13 @@ export const EDUCATION: EducationItem[] = [
 // where marked — kept honest rather than invented.
 export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
+    role: 'Intern',
+    org: 'Syntecxhub',
+    period: 'Sep 2026 – Oct 2026',
+    points: ['Contributed to AI-focused work involving machine learning and practical AI applications.'],
+    tags: ['Artificial Intelligence', 'Machine Learning', 'AI Applications'],
+  },
+  {
     role: 'Summer Intern',
     org: 'Digicoser',
     period: 'Jul 2026 – Sep 2026',
@@ -133,6 +140,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
 // where none were provided; add a one-line impact per role to strengthen.
 export const VOLUNTEERING: VolunteerItem[] = [
   { role: 'Member', org: 'IEEE Tunisia Section', period: '2023 – Present' },
+  { role: 'Membre', org: 'JCI Sousse' },
   { role: 'Ambassador — Smart Cities', org: 'IEEE' },
   { role: 'Ambassador — YESIST12', org: 'IEEE' },
   { role: 'Webmaster', org: 'IEEE SIGHT EPS SB' },
@@ -273,8 +281,8 @@ export const PROJECTS: Project[] = [
     name: 'KoolAi',
     desc: 'An AI-powered recipe app that turns your ingredients into personalized meals and daily challenges.',
     tags: ['React', 'TypeScript', 'AI', 'Supabase'],
-    image: '/assets/images/projects/koolai-logo.png',
-    fit: 'contain',
+    image: '/assets/images/projects/koolai-platform.png',
+    fit: 'cover',
     link: 'https://github.com/anis-mselmi/AI-for-Daily-Life-Transformation-Challenge',
   },
   {
@@ -290,16 +298,16 @@ export const PROJECTS: Project[] = [
 export const LANGUAGES: Language[] = [
   {
     name: 'Arabic',
-    flagSrc: 'https://flagcdn.com/w80/sa.png',
-    flagAlt: 'Saudi Arabia flag',
+    flagSrc: 'https://flagcdn.com/w80/tn.png',
+    flagAlt: 'Tunisia flag',
     badge: 'Native',
     detail: 'Native / Fluent communication across personal, academic, and team environments.',
     tone: 'arabic',
   },
   {
     name: 'English',
-    flagSrc: 'https://flagcdn.com/w80/us.png',
-    flagAlt: 'United States flag',
+    flagSrc: 'https://flagcdn.com/w80/gb.png',
+    flagAlt: 'United Kingdom flag',
     badge: 'Professional',
     detail: 'Professional proficiency for technical writing, collaboration, and presentations.',
     tone: 'english',
