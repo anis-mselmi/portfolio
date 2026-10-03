@@ -22,7 +22,7 @@ function XIcon({ size = 16 }: { size?: number }) {
     </svg>
   );
 }
-const TOTAL_CERTS = 20;
+const TOTAL_CERTS = 24;
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
