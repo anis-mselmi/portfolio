@@ -270,12 +270,12 @@ export const PROJECTS: Project[] = [
     link: 'https://github.com/anis-mselmi/SmartParkTN-D-tection-automatique-des-plaques-tunisiennes-ALPR-pour-parking',
   },
   {
-    name: 'PrepAI-TN',
-    desc: 'AI corrector for the Tunisian prépa concours — upload an épreuve and get a written corrigé, or just ask.',
-    tags: ['Python', 'LLM', 'Hugging Face', 'LoRA'],
-    image: '/assets/images/projects/prepai-tn.png',
-    fit: 'cover',
-    link: 'https://github.com/anis-mselmi/PrepAI-TN',
+    name: 'KoolAi',
+    desc: 'An AI-powered recipe app that turns your ingredients into personalized meals and daily challenges.',
+    tags: ['React', 'TypeScript', 'AI', 'Supabase'],
+    image: '/assets/images/projects/koolai-logo.png',
+    fit: 'contain',
+    link: 'https://github.com/anis-mselmi/AI-for-Daily-Life-Transformation-Challenge',
   },
   {
     name: 'CertTrack',
