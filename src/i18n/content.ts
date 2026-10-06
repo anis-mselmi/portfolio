@@ -312,15 +312,15 @@ function buildBundle(lang: Lang) {
       link: 'https://github.com/anis-mselmi/SmartParkTN-D-tection-automatique-des-plaques-tunisiennes-ALPR-pour-parking',
     },
     {
-      name: 'KoolAi',
+      name: 'ChessTrack-AI',
       desc: t(
-        'An AI-powered recipe app that turns your ingredients into personalized meals and daily challenges.',
-        'Une application de recettes propulsée par l’IA qui transforme vos ingrédients en repas personnalisés et défis quotidiens.'
+        'Tracks physical chess games with computer vision, recognizing moves and analyzing positions with Stockfish.',
+        'Suit des parties d’échecs physiques par vision par ordinateur, reconnaît les coups et analyse les positions avec Stockfish.'
       ),
-      tags: ['React', 'TypeScript', 'AI', 'Supabase'],
-      image: '/assets/images/projects/koolai-platform.png',
+      tags: ['Python', 'Computer Vision', 'YOLO11', 'Stockfish'],
+      image: '/assets/images/projects/chesstrack-ai.jpg',
       fit: 'cover',
-      link: 'https://github.com/anis-mselmi/AI-for-Daily-Life-Transformation-Challenge',
+      link: 'https://github.com/anis-mselmi/ChessTrack-AI',
     },
     {
       name: 'CertTrack',

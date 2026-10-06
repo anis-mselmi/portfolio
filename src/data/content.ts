@@ -278,12 +278,12 @@ export const PROJECTS: Project[] = [
     link: 'https://github.com/anis-mselmi/SmartParkTN-D-tection-automatique-des-plaques-tunisiennes-ALPR-pour-parking',
   },
   {
-    name: 'KoolAi',
-    desc: 'An AI-powered recipe app that turns your ingredients into personalized meals and daily challenges.',
-    tags: ['React', 'TypeScript', 'AI', 'Supabase'],
-    image: '/assets/images/projects/koolai-platform.png',
+    name: 'ChessTrack-AI',
+    desc: 'Tracks physical chess games with computer vision, recognizing moves and analyzing positions with Stockfish.',
+    tags: ['Python', 'Computer Vision', 'YOLO11', 'Stockfish'],
+    image: '/assets/images/projects/chesstrack-ai.jpg',
     fit: 'cover',
-    link: 'https://github.com/anis-mselmi/AI-for-Daily-Life-Transformation-Challenge',
+    link: 'https://github.com/anis-mselmi/ChessTrack-AI',
   },
   {
     name: 'CertTrack',
