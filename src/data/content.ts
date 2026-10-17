@@ -390,6 +390,14 @@ export const HACKATHONS: Hackathon[] = [
     tags: ['Java', 'Robotics', 'Arduino', 'Embedded Systems'],
   },
   {
+    title: 'Innovate_For_Society_V7',
+    image: '/assets/images/hackathons/1765310387653.jpg',
+    pos: 'center 25%',
+    badge: 'Top 2',
+    desc: 'Finished in the top 2 at the healthcare-themed hackathon of the Forum de Convergence ENISo-Entreprises. Entry was selective: only shortlisted teams were accepted to compete.',
+    tags: ['Healthcare', 'Innovation', 'Pitching', 'Team Work'],
+  },
+  {
     title: '𝐀𝐈 𝐂𝐚𝐦𝐞𝐫𝐚 𝐂𝐡𝐚𝐥𝐥𝐞𝐧𝐠𝐞 𝟐𝟎𝟐𝟓',
     image: '/assets/images/hackathons/1765102509130.jpg',
     badge: 'Best Innovation',

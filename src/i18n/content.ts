@@ -383,6 +383,17 @@ function buildBundle(lang: Lang) {
       tags: ['Java', 'Robotics', 'Arduino', 'Embedded Systems'],
     },
     {
+      title: 'Innovate_For_Society_V7',
+      image: '/assets/images/hackathons/1765310387653.jpg',
+      pos: 'center 25%',
+      badge: t('Top 2', 'Top 2'),
+      desc: t(
+        'Finished in the top 2 at the healthcare-themed hackathon of the Forum de Convergence ENISo-Entreprises. Entry was selective: only shortlisted teams were accepted to compete.',
+        "Classement dans le top 2 du hackathon sur le thème de la santé, organisé lors du Forum de Convergence ENISo-Entreprises. L'accès était sélectif : seules les équipes présélectionnées ont été admises à concourir."
+      ),
+      tags: ['Healthcare', 'Innovation', 'Pitching', 'Team Work'],
+    },
+    {
       title: '𝐀𝐈 𝐂𝐚𝐦𝐞𝐫𝐚 𝐂𝐡𝐚𝐥𝐥𝐞𝐧𝐠𝐞 𝟐𝟎𝟐𝟓',
       image: '/assets/images/hackathons/1765102509130.jpg',
       badge: t('Best Innovation', 'Meilleure innovation'),
