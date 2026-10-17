@@ -6,7 +6,6 @@ export interface Profile {
   role: string;
   location: string;
   email: string;
-  phone: string;
   github: string;
   linkedin: string;
   x: string;

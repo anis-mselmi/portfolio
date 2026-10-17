@@ -16,7 +16,6 @@ export const PROFILE: Profile = {
   role: 'Java Developer | AI Engineering Student | AI, DevOps, RAG & LLM Enthusiast',
   location: 'Khzema Ouest, Sousse, Tunisia',
   email: 'anismselmi490@gmail.com',
-  phone: '+216 25 141 636',
   github: 'https://github.com/anis-mselmi',
   linkedin: 'https://www.linkedin.com/in/anis-mselmi-441b39326/',
   x: 'https://x.com/anismsell',

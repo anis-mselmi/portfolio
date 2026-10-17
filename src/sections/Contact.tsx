@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { sectionIndex } from '../lib/utils';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Linkedin, Github } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Github } from 'lucide-react';
 import { PROFILE } from '../data/content';
 import { SectionHeader } from '../components/SectionHeader';
 import { sendEmail, buildMailto, emailConfigured, type ContactPayload } from '../lib/email';
@@ -18,7 +18,6 @@ export function Contact() {
 
   const directory = [
     { icon: Mail, label: ui.contact.dirEmail, value: PROFILE.email, href: `mailto:${PROFILE.email}` },
-    { icon: Phone, label: ui.contact.dirPhone, value: PROFILE.phone },
     { icon: MapPin, label: ui.contact.dirOffice, value: PROFILE.location },
     { icon: Linkedin, label: 'LinkedIn', value: 'Anis Mselmi', href: PROFILE.linkedin },
     { icon: Github, label: 'GitHub', value: '@anis-mselmi', href: PROFILE.github },

@@ -592,7 +592,6 @@ function buildBundle(lang: Lang) {
       ),
       directory: t('Directory', 'Répertoire'),
       dirEmail: t('Email', 'E-mail'),
-      dirPhone: t('Telephone', 'Téléphone'),
       dirOffice: t('Bureau', 'Bureau'),
       quote: t(
         '“Turning complex ideas into reliable systems, one build at a time.”',
