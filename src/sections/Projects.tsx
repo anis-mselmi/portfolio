@@ -3,9 +3,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { SectionHeader } from '../components/SectionHeader';
 import { assetUrl, sectionIndex } from '../lib/utils';
 import { useContent } from '../i18n/content';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 export function Projects() {
   const { projects, ui } = useContent();
+  // Phones show these in a sideways swipe row; a per-card reveal would pop cards in mid-swipe.
+  const isMobile = useIsMobile();
   return (
     <section id="projects" className="section">
       <div className="shell">
@@ -22,7 +25,7 @@ export function Projects() {
               href={project.link}
               target="_blank"
               rel="noreferrer"
-              initial={{ opacity: 0, y: 20 }}
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '0px 0px -8% 0px' }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}

@@ -2,9 +2,12 @@ import { motion } from 'framer-motion';
 import { SectionHeader } from '../components/SectionHeader';
 import { assetUrl, cx, sectionIndex } from '../lib/utils';
 import { useContent } from '../i18n/content';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 export function Hackathons() {
   const { hackathons, ui } = useContent();
+  // Phones show these in a sideways swipe row; a per-card reveal would pop cards in mid-swipe.
+  const isMobile = useIsMobile();
   return (
     <section id="hackathons" className="section">
       <div className="shell">
@@ -18,7 +21,7 @@ export function Hackathons() {
           {hackathons.map((item, i) => (
             <motion.article
               key={item.title}
-              initial={{ opacity: 0, y: 20, rotate: i % 2 === 0 ? -0.6 : 0.6 }}
+              initial={isMobile ? false : { opacity: 0, y: 20, rotate: i % 2 === 0 ? -0.6 : 0.6 }}
               whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, margin: '0px 0px -8% 0px' }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}

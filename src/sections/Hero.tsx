@@ -1,10 +1,9 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, MapPin, FileText } from 'lucide-react';
+import { Github, Linkedin, FileText, CalendarDays } from 'lucide-react';
 import { PROFILE, HACKATHONS } from '../data/content';
 import { assetUrl } from '../lib/utils';
 import { Stat } from '../components/Stat';
 import { useContent } from '../i18n/content';
-import { useLang } from '../i18n/LanguageContext';
 
 const HERO_IMG = assetUrl('/assets/images/profile/anis.jpg');
 
@@ -31,23 +30,17 @@ const fade = (delay: number) => ({
 });
 
 export function Hero() {
-  const { lang } = useLang();
   const { ui } = useContent();
-  const editionDate = new Date().toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
+  // encodeURIComponent (not URLSearchParams) so spaces become %20 — some mail
+  // apps show a literal "+" otherwise.
+  const bookingHref =
+    `mailto:${PROFILE.email}` +
+    `?subject=${encodeURIComponent(ui.contact.mailSubject)}` +
+    `&body=${encodeURIComponent(ui.contact.mailBody)}`;
 
   return (
     <header id="hero" className="section !pt-8">
       <div className="shell">
-        {/* Folio / dateline */}
-        <motion.div {...fade(0)} className="flex flex-wrap items-center justify-between gap-2 pb-2">
-          <span className="meta">{ui.hero.folio}</span>
-          <span className="meta hidden sm:inline">{editionDate}</span>
-        </motion.div>
         <hr className="rule-double" />
 
         {/* Nameplate */}
@@ -58,16 +51,9 @@ export function Hero() {
           Anis Mselmi
         </motion.h1>
 
-        <motion.div
-          {...fade(0.12)}
-          className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center"
-        >
-          <span className="kicker">{ui.hero.kicker1}</span>
-          <span className="text-accent">✦</span>
-          <span className="kicker">{ui.hero.kicker2}</span>
-          <span className="text-accent">✦</span>
-          <span className="kicker">{ui.hero.kicker3}</span>
-        </motion.div>
+        <motion.p {...fade(0.12)} className="kicker mt-4 text-center">
+          {ui.hero.kicker}
+        </motion.p>
 
         <hr className="rule mt-5" />
 
@@ -75,8 +61,7 @@ export function Hero() {
         <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Left: editorial lede */}
           <motion.div {...fade(0.18)}>
-            <span className="meta">{ui.hero.dateline}</span>
-            <p className="lede dropcap mt-3">{ui.hero.lede}</p>
+            <p className="lede dropcap">{ui.hero.lede}</p>
 
             <div className="mt-5 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
               <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn btn-solid">
@@ -102,10 +87,13 @@ export function Hero() {
               >
                 <XIcon size={15} />
               </a>
+              <a href={bookingHref} className="btn">
+                <CalendarDays size={16} /> {ui.contact.cta}
+              </a>
             </div>
 
             {/* By the numbers */}
-            <div className="mt-6 grid grid-cols-3 gap-4 border-t-2 border-ink pt-4 sm:mt-8 sm:pt-5">
+            <div className="mt-6 grid grid-cols-3 gap-4 border-t-2 border-ink pt-4 text-center sm:mt-8 sm:pt-5 sm:text-left">
               <Stat end={TOTAL_CERTS} suffix="+" label={ui.hero.statCerts} />
               <Stat end={HACKATHONS.length} suffix="+" label={ui.hero.statWins} />
               <Stat end={8} suffix="+" label={ui.hero.statProjects} />
@@ -122,12 +110,6 @@ export function Hero() {
             <div className="halftone overflow-hidden">
               <img src={HERO_IMG} alt="Anis Mselmi" className="w-full object-cover" loading="eager" />
             </div>
-            <figcaption className="meta mt-2 flex items-center justify-between">
-              <span className="flex items-center gap-1">
-                <MapPin size={11} /> {PROFILE.location.split(',')[0]}
-              </span>
-              <span>{ui.hero.figCaption}</span>
-            </figcaption>
           </motion.figure>
         </div>
       </div>

@@ -77,13 +77,12 @@ function BrandTile({ icon, delay }: { icon: SimpleIcon; delay: number }) {
       transition={{ duration: 0.32, delay, ease: [0.22, 1, 0.36, 1] }}
       className="brand-tile"
       style={{ ['--brand' as string]: `#${icon.hex}` }}
-      title={icon.title}
+      role="img"
       aria-label={icon.title}
     >
-      <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d={icon.path} />
       </svg>
-      <span className="brand-name">{icon.title}</span>
     </motion.div>
   );
 }

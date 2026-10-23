@@ -456,7 +456,7 @@ function buildBundle(lang: Lang) {
       hackathons: t('Hackathons', 'Hackathons'),
       certificates: t('Certs', 'Certifs'),
       languages: t('Languages', 'Langues'),
-      contact: t('Contact', 'Contact'),
+      contact: t('Book a Call', 'Rendez-vous'),
     } as Record<string, string>,
     sections: {
       skills: {
@@ -509,18 +509,19 @@ function buildBundle(lang: Lang) {
         ),
       },
       contact: {
-        title: t('Letters to the Editor', 'Courrier des lecteurs'),
+        title: t('Book a Meeting', 'Prendre rendez-vous'),
         standfirst: t(
-          'Have a proposal, a role, or a question? Send word — replies are prompt.',
-          'Une proposition, un poste ou une question ? Écrivez-moi — les réponses sont rapides.'
+          'A role, a project, or a question? Book a short call — I’ll reply with a time and a meeting link.',
+          'Un poste, un projet ou une question ? Réservez un court appel — je vous réponds avec un créneau et un lien.'
         ),
       },
     },
     hero: {
       folio: t('Vol. I · The Engineering Broadsheet', "Vol. I · Le Journal de l'Ingénieur"),
-      kicker1: t('Java Developer', 'Développeur Java'),
-      kicker2: t('AI · RAG · LLM Engineer', 'Ingénieur IA · RAG · LLM'),
-      kicker3: t('AI Engineering', 'Ingénierie IA'),
+      kicker: t(
+        'Computer Vision & Spring Boot Engineering Student',
+        'Élève ingénieur en vision par ordinateur & Spring Boot'
+      ),
       dateline: t('Sousse, Tunisia — Special Report', 'Sousse, Tunisie — Reportage spécial'),
       lede: t(
         'A Data Engineering student, specializing in Ubuntu and LLMs, but also building RAG pipelines, computer vision systems, and Spring Boot apps.',
@@ -573,29 +574,11 @@ function buildBundle(lang: Lang) {
     projects: { dispatch: t('Repository №', 'Dépôt №') },
     hackathons: { dispatch: t('Dispatch №', 'Dépêche №') },
     contact: {
-      nameLabel: t('Your Name', 'Votre nom'),
-      namePlaceholder: t('Jane Doe', 'Jean Dupont'),
-      emailLabel: t('Your Email', 'Votre e-mail'),
-      emailPlaceholder: t('jane@example.com', 'jean@exemple.com'),
-      subjectLabel: t('Subject', 'Objet'),
-      subjectPlaceholder: t('A proposal…', 'Une proposition…'),
-      messageLabel: t('Message', 'Message'),
-      messagePlaceholder: t('Dear Anis,…', 'Cher Anis,…'),
-      send: t('Send Correspondence ▸', 'Envoyer le message ▸'),
-      sending: t('Dispatching…', 'Envoi…'),
-      validation: t('Kindly complete Name, Email, and Message.', "Veuillez remplir le nom, l'e-mail et le message."),
-      sentStrong: t('Received.', 'Reçu.'),
-      sentText: t(' Thank you — a reply is on its way.', ' Merci — une réponse est en route.'),
-      fallback: t(
-        'Your mail client should have opened. If not, write to ',
-        "Votre client de messagerie devrait s'être ouvert. Sinon, écrivez à "
-      ),
-      directory: t('Directory', 'Répertoire'),
-      dirEmail: t('Email', 'E-mail'),
-      dirOffice: t('Bureau', 'Bureau'),
-      quote: t(
-        '“Turning complex ideas into reliable systems, one build at a time.”',
-        '« Transformer des idées complexes en systèmes fiables, une réalisation à la fois. »'
+      cta: t('Book a Meeting', 'Prendre rendez-vous'),
+      mailSubject: t('Meeting request', 'Demande de rendez-vous'),
+      mailBody: t(
+        'Hi Anis,\n\nI’d like to book a meeting.\n\nTopic:\nPreferred days / times:\n',
+        'Bonjour Anis,\n\nJe souhaiterais prendre rendez-vous.\n\nSujet :\nJours / horaires souhaités :\n'
       ),
     },
     footer: {

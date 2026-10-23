@@ -18,7 +18,6 @@ export const NAV_ITEMS = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'hackathons', label: 'Hackathons' },
-  { id: 'contact', label: 'Contact' },
 ] as const;
 
 /**

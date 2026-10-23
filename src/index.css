@@ -242,26 +242,6 @@
   .brand-tile:hover svg {
     transform: scale(1.08);
   }
-  /* Skill name printed on hover, like a caption */
-  .brand-tile > .brand-name {
-    position: absolute;
-    left: 50%;
-    top: calc(100% + 6px);
-    transform: translateX(-50%);
-    white-space: nowrap;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    z-index: 5;
-  }
-  .brand-tile:hover > .brand-name {
-    opacity: 1;
-  }
 
   /* ── Certificate cards (brand-themed per issuer) ───────────── */
   .cert-card {
