@@ -105,7 +105,8 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.25 }}
             className="print-card mx-auto w-full max-w-[17rem] self-start p-2 sm:max-w-none sm:p-2.5"
           >
-            <div className="halftone overflow-hidden">
+            {/* Focusable so a tap shows the colour photo on touch screens */}
+            <div className="halftone overflow-hidden" tabIndex={0} aria-label="Anis Mselmi">
               <img src={HERO_IMG} alt="Anis Mselmi" className="w-full object-cover" loading="eager" />
             </div>
           </motion.figure>

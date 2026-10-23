@@ -75,6 +75,8 @@ function BrandTile({ icon, delay }: { icon: SimpleIcon; delay: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -4% 0px' }}
       transition={{ duration: 0.32, delay, ease: [0.22, 1, 0.36, 1] }}
+      // Focusable so a tap lights the logo up on touch screens
+      tabIndex={0}
       className="brand-tile"
       style={{ ['--brand' as string]: `#${icon.hex}` }}
       role="img"

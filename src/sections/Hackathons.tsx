@@ -25,6 +25,8 @@ export function Hackathons() {
               whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, margin: '0px 0px -8% 0px' }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}
+              // Focusable so a tap reveals the photo on touch screens (hover is mouse-only).
+              tabIndex={0}
               className="print-card group flex w-[43vw] shrink-0 snap-start flex-col sm:w-auto"
             >
               <div className="relative h-28 overflow-hidden border-b-2 sm:h-56 border-ink">
@@ -35,7 +37,7 @@ export function Hackathons() {
                     alt=""
                     aria-hidden="true"
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full scale-125 object-cover blur-xl grayscale transition-all duration-500 group-hover:grayscale-0"
+                    className="absolute inset-0 h-full w-full scale-125 object-cover blur-xl grayscale transition-all duration-500 group-hover:grayscale-0 group-focus:grayscale-0"
                   />
                 )}
                 <img
@@ -44,7 +46,7 @@ export function Hackathons() {
                   loading="lazy"
                   style={{ objectPosition: item.pos ?? 'center' }}
                   className={cx(
-                    'relative h-full w-full grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0',
+                    'relative h-full w-full grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0 group-focus:scale-105 group-focus:grayscale-0',
                     item.fit === 'contain' ? 'object-contain' : 'object-cover'
                   )}
                 />

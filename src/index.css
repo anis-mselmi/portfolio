@@ -943,3 +943,37 @@
     transform: none;
   }
 }
+
+/* ── Tap feedback on touch screens ───────────────────────────────
+   Hover effects are mouse-only so scrolling never triggers them; a tap
+   focuses the element instead and shows the same effect. */
+.print-card:focus,
+.brand-tile:focus,
+.halftone:focus {
+  outline: none;
+}
+.print-card:focus-visible,
+.brand-tile:focus-visible,
+.halftone:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.print-card:focus {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--accent);
+}
+.brand-tile:focus {
+  color: var(--brand, var(--accent));
+  border-color: var(--ink);
+  transform: translate(-3px, -3px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.halftone:focus {
+  filter: grayscale(0) contrast(1);
+}
+.halftone:focus img {
+  transform: scale(1.04);
+}
+.halftone:focus::after {
+  opacity: 0;
+}
