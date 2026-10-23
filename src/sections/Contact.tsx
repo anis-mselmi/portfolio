@@ -51,7 +51,7 @@ export function Contact() {
   };
 
   const inputCls =
-    'w-full border border-ink bg-paper px-3 py-2.5 font-sans text-sm text-ink outline-none transition-colors placeholder:text-muted focus:bg-white focus:ring-2 focus:ring-accent';
+    'w-full border border-ink bg-paper px-2.5 py-2 font-sans text-[13px] text-ink sm:px-3 sm:py-2.5 sm:text-sm outline-none transition-colors placeholder:text-muted focus:bg-white focus:ring-2 focus:ring-accent';
 
   return (
     <section id="contact" className="section">
@@ -62,10 +62,10 @@ export function Contact() {
           standfirst={ui.sections.contact.standfirst}
         />
 
-        <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid gap-5 sm:gap-8 lg:grid-cols-[1.3fr_1fr]">
           {/* Correspondence form */}
-          <form onSubmit={submit} className="print-card p-6 sm:p-8">
-            <div className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={submit} className="print-card p-4 sm:p-8">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <label className="block">
                 <span className="meta">{ui.contact.nameLabel}</span>
                 <input className={inputCls} value={form.name} onChange={set('name')} placeholder={ui.contact.namePlaceholder} />
@@ -75,16 +75,16 @@ export function Contact() {
                 <input className={inputCls} type="email" value={form.email} onChange={set('email')} placeholder={ui.contact.emailPlaceholder} />
               </label>
             </div>
-            <label className="mt-4 block">
+            <label className="mt-3 block sm:mt-4">
               <span className="meta">{ui.contact.subjectLabel}</span>
               <input className={inputCls} value={form.subject} onChange={set('subject')} placeholder={ui.contact.subjectPlaceholder} />
             </label>
-            <label className="mt-4 block">
+            <label className="mt-3 block sm:mt-4">
               <span className="meta">{ui.contact.messageLabel}</span>
-              <textarea className={inputCls} rows={6} value={form.message} onChange={set('message')} placeholder={ui.contact.messagePlaceholder} />
+              <textarea className={`${inputCls} h-24 sm:h-auto`} rows={6} value={form.message} onChange={set('message')} placeholder={ui.contact.messagePlaceholder} />
             </label>
 
-            <button type="submit" disabled={status === 'sending'} className="btn btn-accent mt-5 w-full justify-center disabled:opacity-60">
+            <button type="submit" disabled={status === 'sending'} className="btn btn-accent mt-4 w-full sm:mt-5 justify-center disabled:opacity-60">
               {status === 'sending' ? ui.contact.sending : ui.contact.send}
             </button>
 
@@ -106,16 +106,16 @@ export function Contact() {
 
           {/* Directory */}
           <div>
-            <div className="meta mb-3 border-b-2 border-ink pb-2">{ui.contact.directory}</div>
+            <div className="meta mb-3 hidden border-b-2 border-ink pb-2 sm:block">{ui.contact.directory}</div>
             <div className="divide-y divide-ink/20 border border-ink">
               {directory.map((row) => {
                 const Icon = row.icon;
                 const content = (
-                  <div className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-card">
+                  <div className="group flex items-center gap-3 px-3 py-2 transition-colors sm:px-4 sm:py-3 hover:bg-card">
                     <Icon size={16} className="shrink-0 text-accent" />
                     <div className="min-w-0">
-                      <div className="meta">{row.label}</div>
-                      <div className="truncate text-sm font-medium">{row.value}</div>
+                      <div className="meta hidden sm:block">{row.label}</div>
+                      <div className="truncate text-[13px] font-medium sm:text-sm">{row.value}</div>
                     </div>
                   </div>
                 );
@@ -132,7 +132,7 @@ export function Contact() {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              className="lede mt-6 italic"
+              className="lede mt-6 hidden italic sm:block"
             >
               {ui.contact.quote}
             </motion.p>

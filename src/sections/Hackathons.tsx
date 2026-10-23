@@ -14,7 +14,7 @@ export function Hackathons() {
           standfirst={ui.sections.hackathons.standfirst}
         />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="-mx-[4vw] flex snap-x snap-mandatory scroll-px-[4vw] gap-3 overflow-x-auto px-[4vw] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {hackathons.map((item, i) => (
             <motion.article
               key={item.title}
@@ -22,9 +22,9 @@ export function Hackathons() {
               whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, margin: '0px 0px -8% 0px' }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}
-              className="print-card group flex flex-col"
+              className="print-card group flex w-[43vw] shrink-0 snap-start flex-col sm:w-auto"
             >
-              <div className="relative h-56 overflow-hidden border-b-2 border-ink">
+              <div className="relative h-28 overflow-hidden border-b-2 sm:h-56 border-ink">
                 {item.fit === 'contain' && (
                   // Fills the band with a blurred copy so a portrait poster has no empty bars.
                   <img
@@ -45,15 +45,15 @@ export function Hackathons() {
                     item.fit === 'contain' ? 'object-contain' : 'object-cover'
                   )}
                 />
-                <span className="absolute left-0 top-0 bg-accent px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-paper">
+                <span className="absolute left-0 top-0 bg-accent px-1.5 py-0.5 font-mono text-[9px] font-bold sm:px-2.5 sm:py-1 sm:text-xs uppercase tracking-wider text-paper">
                   ★ {item.badge}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col p-4">
+              <div className="flex flex-1 flex-col p-2.5 sm:p-4">
                 <div className="meta text-accent-deep">{ui.hackathons.dispatch} {String(i + 1).padStart(2, '0')}</div>
-                <h3 className="headline mt-1 text-xl leading-tight">{item.title}</h3>
-                <p className="mt-2 flex-1 text-sm text-ink-soft">{item.desc}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <h3 className="headline mt-1 break-words text-sm leading-tight sm:text-xl">{item.title}</h3>
+                <p className="mt-1 line-clamp-4 flex-1 text-[11px] leading-snug text-ink-soft sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-normal">{item.desc}</p>
+                <div className="mt-4 hidden flex-wrap gap-1.5 sm:flex">
                   {item.tags.map((t) => (
                     <span key={t} className="tag">{t}</span>
                   ))}

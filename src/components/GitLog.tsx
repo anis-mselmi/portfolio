@@ -56,13 +56,13 @@ export function GitLog({
       </div>
 
       <div className="term-body">
-        <div className="mb-4">
+        <div className="mb-3 sm:mb-4">
           <Prompt path={path} />
           <span>{cmd}</span>
         </div>
 
         {commits.map((c, i) => (
-          <div key={c.title} className="git-commit pb-5 last:pb-1">
+          <div key={c.title} className="git-commit pb-3.5 last:pb-1 sm:pb-5">
             <span className="git-node" aria-hidden>
               *
             </span>
@@ -74,7 +74,7 @@ export function GitLog({
             </div>
             <div className="git-title">{c.title}</div>
             <div className="git-meta mt-1">{c.meta}</div>
-            <div className="git-body mt-2 max-w-2xl">{c.body}</div>
+            <div className="git-body mt-1.5 max-w-2xl sm:mt-2">{c.body}</div>
           </div>
         ))}
 

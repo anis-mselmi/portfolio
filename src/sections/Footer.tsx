@@ -7,9 +7,9 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t-2 border-ink">
-      <div className="shell py-10">
-        <div className="flex flex-col items-center gap-6 text-center">
-          <div className="headline text-3xl">Anis<span className="text-accent">.</span>Mselmi</div>
+      <div className="shell py-7 sm:py-10">
+        <div className="flex flex-col items-center gap-4 text-center sm:gap-6">
+          <div className="headline text-2xl sm:text-3xl">Anis<span className="text-accent">.</span>Mselmi</div>
 
           <div className="flex items-center gap-3">
             <a href={PROFILE.github} target="_blank" rel="noreferrer" className="border border-ink p-2.5 transition-colors hover:bg-ink hover:text-paper" aria-label="GitHub">

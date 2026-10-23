@@ -8,7 +8,6 @@ import { Education } from './sections/Education';
 import { Experience } from './sections/Experience';
 import { Projects } from './sections/Projects';
 import { Hackathons } from './sections/Hackathons';
-import { Languages } from './sections/Languages';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
 
@@ -28,7 +27,6 @@ export default function App() {
           <Experience />
           <Projects />
           <Hackathons />
-          <Languages />
           <Contact />
         </main>
         <Footer />

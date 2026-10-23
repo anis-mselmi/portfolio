@@ -101,7 +101,7 @@ export function Skills() {
         />
 
         {/* Official logos, centered and fitted into one grid */}
-        <div className="mx-auto grid max-w-4xl grid-cols-4 justify-items-center gap-x-6 gap-y-12 sm:grid-cols-6 md:grid-cols-7">
+        <div className="mx-auto grid max-w-4xl grid-cols-6 justify-items-center gap-x-2 gap-y-3 sm:gap-x-6 sm:gap-y-12 sm:grid-cols-6 md:grid-cols-7">
           {TOOLS.map((icon, i) => (
             <BrandTile key={icon.title} icon={icon} delay={(i % 7) * 0.03} />
           ))}

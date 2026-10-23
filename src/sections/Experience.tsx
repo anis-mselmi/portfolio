@@ -38,8 +38,8 @@ export function Experience() {
   }));
 
   const trailer = (
-    <div className="mt-2 border-t border-[rgba(236,229,212,0.12)] pt-4">
-      <div className="mb-3">
+    <div className="mt-2 border-t border-[rgba(236,229,212,0.12)] pt-3 sm:pt-4">
+      <div className="mb-2 sm:mb-3">
         <span className="term-user">anis@portfolio</span>
         <span className="term-punct">:</span>
         <span className="term-path">~/experience</span>

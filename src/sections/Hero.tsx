@@ -72,13 +72,13 @@ export function Hero() {
         <hr className="rule mt-5" />
 
         {/* Lede grid */}
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Left: editorial lede */}
           <motion.div {...fade(0.18)}>
             <span className="meta">{ui.hero.dateline}</span>
             <p className="lede dropcap mt-3">{ui.hero.lede}</p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
               <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn btn-solid">
                 <Github size={16} /> GitHub
               </a>
@@ -105,7 +105,7 @@ export function Hero() {
             </div>
 
             {/* By the numbers */}
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t-2 border-ink pt-5">
+            <div className="mt-6 grid grid-cols-3 gap-4 border-t-2 border-ink pt-4 sm:mt-8 sm:pt-5">
               <Stat end={TOTAL_CERTS} suffix="+" label={ui.hero.statCerts} />
               <Stat end={HACKATHONS.length} suffix="+" label={ui.hero.statWins} />
               <Stat end={8} suffix="+" label={ui.hero.statProjects} />
@@ -117,7 +117,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.25 }}
-            className="print-card self-start p-2.5"
+            className="print-card mx-auto w-full max-w-[17rem] self-start p-2 sm:max-w-none sm:p-2.5"
           >
             <div className="halftone overflow-hidden">
               <img src={HERO_IMG} alt="Anis Mselmi" className="w-full object-cover" loading="eager" />

@@ -9,7 +9,7 @@ interface SectionHeaderProps {
 /** Numbered editorial section header with a drawing rule. */
 export function SectionHeader({ index, title, standfirst }: SectionHeaderProps) {
   return (
-    <div className="mb-10">
+    <div className="mb-6 sm:mb-10">
       <div className="flex items-baseline gap-4">
         <span className="kicker whitespace-nowrap">N°{index}</span>
         <motion.hr
@@ -22,7 +22,7 @@ export function SectionHeader({ index, title, standfirst }: SectionHeaderProps) 
         />
       </div>
       <motion.h2
-        className="headline mt-4 text-[clamp(2.2rem,5.5vw,4rem)]"
+        className="headline mt-3 text-[1.9rem] sm:mt-4 sm:text-[clamp(2.2rem,5.5vw,4rem)]"
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -31,7 +31,7 @@ export function SectionHeader({ index, title, standfirst }: SectionHeaderProps) 
         {title}
       </motion.h2>
       {standfirst && (
-        <p className="lede mt-3 max-w-3xl italic">{standfirst}</p>
+        <p className="lede mt-2 max-w-3xl italic sm:mt-3">{standfirst}</p>
       )}
     </div>
   );
