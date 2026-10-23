@@ -17,7 +17,7 @@ export const PROFILE: Profile = {
   location: 'Khzema Ouest, Sousse, Tunisia',
   email: 'anismselmi490@gmail.com',
   github: 'https://github.com/anis-mselmi',
-  linkedin: 'https://www.linkedin.com/in/anis-mselmi-441b39326/',
+  linkedin: 'https://www.linkedin.com/in/anis-mselmi/',
   x: 'https://x.com/anismsell',
   // Read-only Google Drive view link. Edit the Doc in place — the link stays the same.
   cv: 'https://docs.google.com/document/d/1xWY5GQe9aXmcVKnHEvEuuF1BacYiZBB_nB13NWiQdlg/preview',
@@ -78,18 +78,10 @@ export const EDUCATION: EducationItem[] = [
   {
     title: 'AI Engineering Student',
     school: 'École Polytechnique de Sousse',
-    years: '2025 – 2028',
+    years: '2023 – 2028',
     detail:
       'Focused on Artificial Intelligence, Machine Learning, and Large Language Models (LLMs). Hands-on building intelligent Python models, RAG pipelines, and conversational agents.',
     icon: 'cpu',
-  },
-  {
-    title: 'Integrated Preparatory Studies',
-    school: 'École Polytechnique de Sousse',
-    years: '2023 – 2025',
-    detail:
-      'Underwent rigorous training in Mathematics, Physics, and foundational engineering principles to develop strong Analytical and Problem-Solving capabilities.',
-    icon: 'compass',
   },
   {
     title: 'High School Diploma (Baccalauréat)',
@@ -105,13 +97,6 @@ export const EDUCATION: EducationItem[] = [
 // (language / database) and any impact metrics (terminals, sync frequency)
 // where marked — kept honest rather than invented.
 export const WORK_EXPERIENCE: ExperienceItem[] = [
-  {
-    role: 'Intern',
-    org: 'Syntecxhub',
-    period: 'Sep 2026 – Oct 2026',
-    points: ['Contributed to AI-focused work involving machine learning and practical AI applications.'],
-    tags: ['Artificial Intelligence', 'Machine Learning', 'AI Applications'],
-  },
   {
     role: 'Summer Intern',
     org: 'Digicoser',

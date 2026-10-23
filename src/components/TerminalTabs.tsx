@@ -1,0 +1,207 @@
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { cx } from '../lib/utils';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+
+export interface TermEntry {
+  /** File name shown on the tab and in the `cat` command. */
+  file: string;
+  title: string;
+  org: string;
+  when: string;
+  body?: ReactNode;
+  points?: string[];
+  tags?: string[];
+  current?: boolean;
+  logo?: { src: string; alt: string };
+  badge?: { src: string; alt: string; label: string };
+}
+
+const TYPE_MS = 28;
+
+const hashtag = (s: string) =>
+  '#' +
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+function Prompt({ path, children }: { path: string; children?: ReactNode }) {
+  return (
+    <p className="tt-prompt">
+      <span className="tt-user">anis@portfolio</span>
+      <span className="tt-punct">:</span>
+      <span className="tt-path">~/{path}</span>
+      <span className="tt-punct">$ </span>
+      {children}
+    </p>
+  );
+}
+
+/**
+ * A compact terminal with one tab per entry. Switching tabs types `cat <file>`
+ * and then reveals the file; every panel shares one grid cell, so the window is
+ * always as tall as its longest entry and never jumps.
+ */
+export function TerminalTabs({
+  path,
+  entries,
+  currentLabel,
+}: {
+  path: string;
+  entries: TermEntry[];
+  currentLabel: string;
+}) {
+  const uid = useId();
+  const reduced = usePrefersReducedMotion();
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [active, setActive] = useState(Math.max(0, entries.findIndex((e) => e.current)));
+  const [seen, setSeen] = useState(false);
+  const [typed, setTyped] = useState(0);
+
+  const command = `cat ${entries[active].file}`;
+  const done = typed >= command.length;
+
+  // Type the command once the window is on screen, and again on every tab switch.
+  useEffect(() => {
+    if (!seen) return;
+    if (reduced) {
+      setTyped(command.length);
+      return;
+    }
+    setTyped(0);
+    let n = 0;
+    const id = window.setInterval(() => {
+      n += 1;
+      setTyped(n);
+      if (n >= command.length) window.clearInterval(id);
+    }, TYPE_MS);
+    return () => window.clearInterval(id);
+  }, [command, seen, reduced]);
+
+  const select = (i: number) => {
+    setActive(i);
+    tabRefs.current[i]?.focus();
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const last = entries.length - 1;
+    if (e.key === 'ArrowRight') select(active === last ? 0 : active + 1);
+    else if (e.key === 'ArrowLeft') select(active === 0 ? last : active - 1);
+    else if (e.key === 'Home') select(0);
+    else if (e.key === 'End') select(last);
+    else return;
+    e.preventDefault();
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+      onViewportEnter={() => setSeen(true)}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="tt"
+    >
+      {/* Title bar */}
+      <div className="tt-bar">
+        <span className="tt-dots" aria-hidden>
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="tt-bar-title">bash — anis@portfolio: ~/{path}</span>
+        <span className="tt-bar-count">{entries.length} files</span>
+      </div>
+
+      {/* One tab per entry */}
+      <div className="tt-tabs" role="tablist" aria-label={path}>
+        {entries.map((e, i) => (
+          <button
+            key={e.file}
+            ref={(el) => {
+              tabRefs.current[i] = el;
+            }}
+            id={`${uid}-tab-${i}`}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            aria-controls={`${uid}-panel-${i}`}
+            tabIndex={i === active ? 0 : -1}
+            onClick={() => setActive(i)}
+            onKeyDown={onKeyDown}
+            className={cx('tt-tab', i === active && 'is-active')}
+          >
+            {e.logo && <img src={e.logo.src} alt="" aria-hidden loading="lazy" />}
+            <span>{e.file}</span>
+            {e.current && <span className="tt-live" aria-hidden />}
+          </button>
+        ))}
+      </div>
+
+      <div className="tt-body">
+        <Prompt path={path}>
+          <span className="tt-cmd">{command.slice(0, typed)}</span>
+          {!done && <span className="tt-cursor" aria-hidden />}
+        </Prompt>
+
+        {/* All panels share one cell: the window takes the tallest one's height */}
+        <div className="tt-stack">
+          {entries.map((e, i) => (
+            <section
+              key={e.file}
+              id={`${uid}-panel-${i}`}
+              role="tabpanel"
+              aria-labelledby={`${uid}-tab-${i}`}
+              className={cx('tt-panel', i === active && 'is-active', i === active && done && 'is-shown')}
+            >
+              <div className="tt-head">
+                {e.logo && (
+                  <span className="tt-logo">
+                    <img src={e.logo.src} alt={e.logo.alt} loading="lazy" />
+                  </span>
+                )}
+                <div className="min-w-0 flex-1">
+                  <h3 className="tt-title">{e.title}</h3>
+                  <p className="tt-meta">
+                    <span className="tt-org">{e.org}</span>
+                    <span className="tt-punct"> · </span>
+                    <span className="tt-when">{e.when}</span>
+                  </p>
+                </div>
+                {e.current && <span className="tt-status">● {currentLabel}</span>}
+              </div>
+
+              {e.body && <p className="tt-text">{e.body}</p>}
+              {e.points && e.points.length > 0 && (
+                <ul className="tt-points">
+                  {e.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              )}
+
+              {(e.tags?.length || e.badge) && (
+                <div className="tt-foot">
+                  {e.tags && e.tags.length > 0 && (
+                    <span className="tt-tags">{e.tags.map(hashtag).join('  ')}</span>
+                  )}
+                  {e.badge && (
+                    <span className="tt-badge" title={e.badge.alt}>
+                      <span className="tt-ok">✔</span> {e.badge.label}
+                      <img src={e.badge.src} alt={e.badge.alt} loading="lazy" />
+                    </span>
+                  )}
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
+
+        <Prompt path={path}>{done && <span className="tt-cursor" aria-hidden />}</Prompt>
+      </div>
+    </motion.div>
+  );
+}

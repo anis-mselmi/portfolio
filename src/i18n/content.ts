@@ -90,22 +90,12 @@ function buildBundle(lang: Lang) {
     {
       title: t('AI Engineering Student', 'Étudiant en ingénierie IA'),
       school: 'École Polytechnique de Sousse',
-      years: '2025 – 2028',
+      years: '2023 – 2028',
       detail: t(
         'Focused on Artificial Intelligence, Machine Learning, and Large Language Models (LLMs). Hands-on building intelligent Python models, RAG pipelines, and conversational agents.',
         "Spécialisé en intelligence artificielle, apprentissage automatique et grands modèles de langage (LLM). Construction pratique de modèles Python intelligents, de pipelines RAG et d'agents conversationnels."
       ),
       icon: 'cpu',
-    },
-    {
-      title: t('Integrated Preparatory Studies', 'Cycle préparatoire intégré'),
-      school: 'École Polytechnique de Sousse',
-      years: '2023 – 2025',
-      detail: t(
-        'Underwent rigorous training in Mathematics, Physics, and foundational engineering principles to develop strong Analytical and Problem-Solving capabilities.',
-        "Formation rigoureuse en mathématiques, physique et principes fondamentaux de l'ingénierie afin de développer de solides capacités d'analyse et de résolution de problèmes."
-      ),
-      icon: 'compass',
     },
     {
       title: t('High School Diploma (Baccalauréat)', 'Baccalauréat'),
@@ -120,18 +110,6 @@ function buildBundle(lang: Lang) {
   ];
 
   const work: ExperienceItem[] = [
-    {
-      role: t('Intern', 'Stagiaire'),
-      org: 'Syntecxhub',
-      period: t('Sep 2026 – Oct 2026', 'Sept. 2026 – Oct. 2026'),
-      points: [
-        t(
-          'Contributed to AI-focused work involving machine learning and practical AI applications.',
-          "Contribution à des travaux axés sur l'IA, notamment l'apprentissage automatique et des applications pratiques de l'intelligence artificielle."
-        ),
-      ],
-      tags: ['Artificial Intelligence', 'Machine Learning', 'AI Applications'],
-    },
     {
       role: t('Summer Intern', "Stagiaire d'été"),
       org: 'Digicoser',
@@ -553,6 +531,8 @@ function buildBundle(lang: Lang) {
     } as Record<string, string>,
     education: {
       current: t('In progress', 'En cours'),
+      accredited: t('Accredited', 'Accrédité'),
+      eurAce: t('EUR-ACE® accredited engineering programme', 'Formation d’ingénieur accréditée EUR-ACE®'),
     },
     experience: {
       position: t('Position №', 'Poste №'),

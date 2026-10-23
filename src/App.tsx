@@ -8,6 +8,7 @@ import { Education } from './sections/Education';
 import { Experience } from './sections/Experience';
 import { Projects } from './sections/Projects';
 import { Hackathons } from './sections/Hackathons';
+import { Footer } from './sections/Footer';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Projects />
           <Hackathons />
         </main>
+        <Footer />
       </div>
     </div>
   );

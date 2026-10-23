@@ -1,19 +1,45 @@
 import { SectionHeader } from '../components/SectionHeader';
-import { sectionIndex } from '../lib/utils';
-import { TicketCards, type TicketEntry } from '../components/TicketCards';
+import { assetUrl, sectionIndex } from '../lib/utils';
+import { TerminalTabs, type TermEntry } from '../components/TerminalTabs';
 import { useContent } from '../i18n/content';
+
+/** Logo and terminal file name per institution, matched on the school name. */
+const SCHOOLS: Array<{ match: RegExp; file: string; logo: string }> = [
+  {
+    match: /polytechnique/i,
+    file: 'polytechnique.md',
+    logo: assetUrl('/assets/images/schools/polytechnique-seal.webp'),
+  },
+  {
+    match: /lumi[eè]res/i,
+    file: 'lycee-lumieres.md',
+    logo: assetUrl('/assets/images/schools/lumieres-crest.webp'),
+  },
+];
 
 export function Education() {
   const { education, ui } = useContent();
 
-  const entries: TicketEntry[] = education.map((item, i) => ({
-    mark: item.years.split('–')[0].trim(),
-    when: item.years,
-    title: item.title,
-    org: item.school,
-    body: item.detail,
-    current: i === 0,
-  }));
+  const entries: TermEntry[] = education.map((item, i) => {
+    const school = SCHOOLS.find((s) => s.match.test(item.school));
+    return {
+      file: school?.file ?? `entry-${i + 1}.md`,
+      when: item.years,
+      title: item.title,
+      org: item.school,
+      body: item.detail,
+      current: i === 0,
+      logo: school && { src: school.logo, alt: item.school },
+      // École Polytechnique's engineering programme is EUR-ACE accredited.
+      badge: /polytechnique/i.test(item.school)
+        ? {
+            src: assetUrl('/assets/images/schools/eur-ace.webp'),
+            alt: ui.education.eurAce,
+            label: ui.education.accredited,
+          }
+        : undefined,
+    };
+  });
 
   return (
     <section id="education" className="section">
@@ -23,7 +49,7 @@ export function Education() {
           title={ui.sections.education.title}
           standfirst={ui.sections.education.standfirst}
         />
-        <TicketCards entries={entries} currentLabel={ui.education.current} />
+        <TerminalTabs path="academic" entries={entries} currentLabel={ui.education.current} />
       </div>
     </section>
   );
