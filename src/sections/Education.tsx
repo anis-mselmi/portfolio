@@ -1,16 +1,18 @@
 import { SectionHeader } from '../components/SectionHeader';
 import { sectionIndex } from '../lib/utils';
-import { GitLog, type Commit } from '../components/GitLog';
+import { TicketCards, type TicketEntry } from '../components/TicketCards';
 import { useContent } from '../i18n/content';
 
 export function Education() {
   const { education, ui } = useContent();
 
-  const commits: Commit[] = education.map((item, i) => ({
+  const entries: TicketEntry[] = education.map((item, i) => ({
+    mark: item.years.split('–')[0].trim(),
+    when: item.years,
     title: item.title,
-    refs: i === 0 ? 'HEAD -> main, origin/main' : undefined,
-    meta: `${item.school}  ·  ${item.years}`,
+    org: item.school,
     body: item.detail,
+    current: i === 0,
   }));
 
   return (
@@ -21,7 +23,7 @@ export function Education() {
           title={ui.sections.education.title}
           standfirst={ui.sections.education.standfirst}
         />
-        <GitLog path="academic" cmd="git log --graph --stat" commits={commits} />
+        <TicketCards entries={entries} currentLabel={ui.education.current} />
       </div>
     </section>
   );
