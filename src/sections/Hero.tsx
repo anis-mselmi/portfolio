@@ -41,8 +41,6 @@ export function Hero() {
   return (
     <header id="hero" className="section !pt-8">
       <div className="shell">
-        <hr className="rule-double" />
-
         {/* Nameplate */}
         <motion.h1
           {...fade(0.05)}
