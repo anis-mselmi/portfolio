@@ -111,6 +111,22 @@ function buildBundle(lang: Lang) {
 
   const work: ExperienceItem[] = [
     {
+      role: t('Summer Intern', 'Stagiaire d’été'),
+      org: 'ACTIA Engineering Services',
+      period: t('Early Summer 2026', 'Début d’été 2026'),
+      points: [
+        t(
+          'Joined the Engineering Services division of the ACTIA Group, which designs embedded hardware and software solutions for the mobility and industry sectors.',
+          "Intégration de la division Engineering Services du Groupe ACTIA, qui conçoit des solutions matérielles embarquées et des services logiciels pour la mobilité et l'industrie."
+        ),
+        t(
+          'Worked alongside engineering teams across the product cycle — software and system engineering, testing and validation — in an ISO 9001 / ISO 27001 certified environment.',
+          "Travail aux côtés des équipes d'ingénierie sur tout le cycle produit — ingénierie logicielle et système, tests et validation — dans un environnement certifié ISO 9001 / ISO 27001."
+        ),
+      ],
+      tags: ['Embedded Systems', 'Mobility', 'Software Engineering', 'Validation'],
+    },
+    {
       role: t('Summer Intern', "Stagiaire d'été"),
       org: 'Digicoser',
       period: t('Jul 2026 – Sep 2026', 'Juil. 2026 – Sept. 2026'),

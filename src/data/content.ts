@@ -99,6 +99,16 @@ export const EDUCATION: EducationItem[] = [
 export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
     role: 'Summer Intern',
+    org: 'ACTIA Engineering Services',
+    period: 'Early Summer 2026',
+    points: [
+      'Joined the Engineering Services division of the ACTIA Group, which designs embedded hardware and software solutions for the mobility and industry sectors.',
+      'Worked alongside engineering teams across the product cycle — software and system engineering, testing and validation — in an ISO 9001 / ISO 27001 certified environment.',
+    ],
+    tags: ['Embedded Systems', 'Mobility', 'Software Engineering', 'Validation'],
+  },
+  {
+    role: 'Summer Intern',
     org: 'Digicoser',
     period: 'Jul 2026 – Sep 2026',
     points: [

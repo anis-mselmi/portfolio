@@ -13,7 +13,8 @@ export interface TermEntry {
   points?: string[];
   tags?: string[];
   current?: boolean;
-  logo?: { src: string; alt: string };
+  /** `wide` for full horizontal logos (name + mark) instead of a square emblem. */
+  logo?: { src: string; alt: string; wide?: boolean };
   badge?: { src: string; alt: string; label: string };
 }
 
@@ -49,15 +50,19 @@ export function TerminalTabs({
   path,
   entries,
   currentLabel,
+  tabIcons = true,
 }: {
   path: string;
   entries: TermEntry[];
   currentLabel: string;
+  /** Show each entry's logo on its tab. */
+  tabIcons?: boolean;
 }) {
   const uid = useId();
   const reduced = usePrefersReducedMotion();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const [active, setActive] = useState(Math.max(0, entries.findIndex((e) => e.current)));
+  // Always open on the first tab; the current entry is marked by its live dot instead.
+  const [active, setActive] = useState(0);
   const [seen, setSeen] = useState(false);
   const [typed, setTyped] = useState(0);
 
@@ -134,7 +139,9 @@ export function TerminalTabs({
             onKeyDown={onKeyDown}
             className={cx('tt-tab', i === active && 'is-active')}
           >
-            {e.logo && <img src={e.logo.src} alt="" aria-hidden loading="lazy" />}
+            {tabIcons && e.logo && (
+              <img src={e.logo.src} alt="" aria-hidden loading="lazy" className={cx(e.logo.wide && 'is-wide')} />
+            )}
             <span>{e.file}</span>
             {e.current && <span className="tt-live" aria-hidden />}
           </button>
@@ -159,7 +166,7 @@ export function TerminalTabs({
             >
               <div className="tt-head">
                 {e.logo && (
-                  <span className="tt-logo">
+                  <span className={cx('tt-logo', e.logo.wide && 'is-wide')}>
                     <img src={e.logo.src} alt={e.logo.alt} loading="lazy" />
                   </span>
                 )}

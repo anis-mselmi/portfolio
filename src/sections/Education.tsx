@@ -20,6 +20,7 @@ const SCHOOLS: Array<{ match: RegExp; file: string; logo: string }> = [
 export function Education() {
   const { education, ui } = useContent();
 
+  // Data lists the newest first; the terminal shows them oldest first (Lycée, then Polytechnique).
   const entries: TermEntry[] = education.map((item, i) => {
     const school = SCHOOLS.find((s) => s.match.test(item.school));
     return {
@@ -39,7 +40,7 @@ export function Education() {
           }
         : undefined,
     };
-  });
+  }).reverse();
 
   return (
     <section id="education" className="section">

@@ -1,7 +1,14 @@
 import { SectionHeader } from '../components/SectionHeader';
-import { sectionIndex } from '../lib/utils';
+import { assetUrl, sectionIndex } from '../lib/utils';
 import { TerminalTabs, type TermEntry } from '../components/TerminalTabs';
 import { useContent } from '../i18n/content';
+
+/** Company logos (and an optional short tab name), matched on the organisation name. */
+const COMPANY_LOGOS: Array<{ match: RegExp; src: string; wide?: boolean; file?: string }> = [
+  { match: /digicoser/i, src: assetUrl('/assets/images/companies/digicoser.webp'), wide: true },
+  { match: /verdanova/i, src: assetUrl('/assets/images/companies/verdanova.webp') },
+  { match: /actia/i, src: assetUrl('/assets/images/companies/actia.webp'), wide: true, file: 'actia.log' },
+];
 
 const toFile = (org: string) =>
   org
@@ -12,14 +19,18 @@ const toFile = (org: string) =>
 export function Experience() {
   const { work, ui } = useContent();
 
-  const entries: TermEntry[] = work.map((job) => ({
-    file: toFile(job.org),
-    when: job.period,
-    title: job.role,
-    org: job.org,
-    points: job.points,
-    tags: job.tags,
-  }));
+  const entries: TermEntry[] = work.map((job) => {
+    const logo = COMPANY_LOGOS.find((l) => l.match.test(job.org));
+    return {
+      file: logo?.file ?? toFile(job.org),
+      when: job.period,
+      title: job.role,
+      org: job.org,
+      points: job.points,
+      tags: job.tags,
+      logo: logo && { src: logo.src, alt: job.org, wide: logo.wide },
+    };
+  });
 
   return (
     <section id="experience" className="section">
@@ -29,7 +40,7 @@ export function Experience() {
           title={ui.sections.experience.title}
           standfirst={ui.sections.experience.standfirst}
         />
-        <TerminalTabs path="experience" entries={entries} currentLabel={ui.experience.active} />
+        <TerminalTabs path="experience" entries={entries} currentLabel={ui.experience.active} tabIcons={false} />
       </div>
     </section>
   );
