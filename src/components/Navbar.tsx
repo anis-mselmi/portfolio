@@ -5,7 +5,7 @@ import { NAV_ITEMS, cx } from '../lib/utils';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useContent } from '../i18n/content';
 
-const IDS = ['hero', ...NAV_ITEMS.filter((i) => !('href' in i)).map((i) => i.id)];
+const IDS = NAV_ITEMS.map((i) => i.id);
 
 /** Sticky editorial masthead bar (appears after scrolling past the nameplate). */
 export function Navbar() {
@@ -24,6 +24,11 @@ export function Navbar() {
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
+    // Home is the top of the page.
+    if (id === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     const el = document.getElementById(id);
     if (!el) return;
     // Land the section's heading just below the fixed navbar, accounting for

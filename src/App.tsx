@@ -3,7 +3,6 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { Ticker } from './components/Ticker';
 import { Hero } from './sections/Hero';
-import { Skills } from './sections/Skills';
 import { Education } from './sections/Education';
 import { Experience } from './sections/Experience';
 import { Projects } from './sections/Projects';
@@ -21,10 +20,9 @@ export default function App() {
         <Hero />
         <Ticker />
         <main>
-          <Skills />
-          <Education />
           <Experience />
           <Projects />
+          <Education />
           <Hackathons />
         </main>
         <Footer />

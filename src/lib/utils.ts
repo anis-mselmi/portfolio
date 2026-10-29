@@ -13,10 +13,10 @@ export function assetUrl(path: string): string {
 }
 
 export const NAV_ITEMS = [
-  { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
+  { id: 'hero', label: 'Home' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
   { id: 'hackathons', label: 'Achievements' },
 ] as const;
 

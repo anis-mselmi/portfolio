@@ -395,6 +395,7 @@ function buildBundle(lang: Lang) {
 
   const ui = {
     nav: {
+      hero: t('Home', 'Accueil'),
       skills: t('Skills', 'Compétences'),
       education: t('Education', 'Formation'),
       experience: t('Experience', 'Expérience'),
