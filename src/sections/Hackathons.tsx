@@ -50,8 +50,9 @@ export function Hackathons() {
                     item.fit === 'contain' ? 'object-contain' : 'object-cover'
                   )}
                 />
-                {/* Award stamp: solid, outlined and lifted so it reads over any photo; kept at the bottom, away from faces. */}
-                <span className="absolute bottom-1.5 left-1.5 border-2 border-ink bg-accent px-1.5 py-0.5 font-mono text-[10.5px] font-extrabold uppercase leading-tight tracking-wide text-paper shadow-[2px_2px_0_0_#17130d] sm:bottom-3 sm:left-3 sm:px-3 sm:py-1.5 sm:text-sm sm:shadow-[3px_3px_0_0_#17130d]">
+                {/* Award stamp: solid, outlined and lifted so it reads over any photo; kept at the bottom, away from faces.
+                    One line always: on phones the type scales with the card so long labels still fit. */}
+                <span className="absolute bottom-1.5 left-1.5 whitespace-nowrap border-2 border-ink bg-accent px-1.5 py-0.5 font-mono text-[clamp(8px,2.45vw,10.5px)] font-extrabold uppercase leading-tight tracking-normal text-paper shadow-[2px_2px_0_0_#17130d] sm:bottom-3 sm:left-3 sm:px-3 sm:py-1.5 sm:text-sm sm:tracking-wide sm:shadow-[3px_3px_0_0_#17130d]">
                   ★ {item.badge}
                 </span>
               </div>
