@@ -4,7 +4,6 @@ import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS, cx } from '../lib/utils';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useContent } from '../i18n/content';
-import { LangToggle } from './LangToggle';
 
 const IDS = ['hero', ...NAV_ITEMS.filter((i) => !('href' in i)).map((i) => i.id)];
 
@@ -65,11 +64,9 @@ export function Navbar() {
                   <span className="text-muted">{String(i + 1).padStart(2, '0')}</span> {ui.nav[item.id]}
                 </a>
               ))}
-              <LangToggle className="ml-1" />
             </nav>
 
             <div className="flex items-center gap-2 md:hidden">
-              <LangToggle />
               <button
                 onClick={() => setOpen((v) => !v)}
                 className="border-1.5 border border-ink p-1.5"

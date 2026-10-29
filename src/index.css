@@ -557,18 +557,53 @@
       height: 3.2rem;
     }
   }
+  /* What was done there: secondary line under the school / company */
   .tt-title {
-    color: var(--t-fg);
-    font-weight: 700;
-    font-size: 0.92rem;
-    line-height: 1.25;
+    color: var(--t-path);
+    font-weight: 500;
+    font-size: 0.74rem;
+    line-height: 1.3;
   }
   .tt-meta {
     margin-top: 0.15rem;
     font-size: 0.66rem;
   }
+  /* School / company: the headline of each entry */
+  .tt-orgline {
+    margin-bottom: 0.15rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1.25;
+  }
+  @media (min-width: 640px) {
+    .tt-orgline {
+      font-size: 1.08rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .tt-orgline {
+      margin-bottom: 0.25rem;
+      font-size: 1.4rem;
+    }
+  }
   .tt-org {
-    color: var(--t-path);
+    color: var(--t-fg);
+  }
+  /* The organisation name opens the institution's website */
+  a.tt-org {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 2px;
+    transition: text-decoration-color 0.15s ease;
+  }
+  @media (hover: hover) {
+    a.tt-org:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .tt-link:focus-visible {
+    outline: 2px solid var(--t-path);
+    outline-offset: 2px;
   }
   .tt-when {
     color: var(--t-amber);
@@ -589,7 +624,7 @@
       height: 2.75rem;
     }
     .tt-title {
-      font-size: 1.08rem;
+      font-size: 0.85rem;
     }
     .tt-meta {
       font-size: 0.74rem;
@@ -711,7 +746,7 @@
       border-radius: 8px;
     }
     .tt-title {
-      font-size: 1.4rem;
+      font-size: 1rem;
     }
     .tt-meta {
       margin-top: 0.3rem;

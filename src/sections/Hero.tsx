@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Github, Linkedin, FileText, CalendarDays } from 'lucide-react';
-import { PROFILE, HACKATHONS } from '../data/content';
+import { PROFILE } from '../data/content';
 import { assetUrl } from '../lib/utils';
 import { Stat } from '../components/Stat';
 import { useContent } from '../i18n/content';
@@ -22,6 +22,9 @@ function XIcon({ size = 16 }: { size?: number }) {
   );
 }
 const TOTAL_CERTS = 24;
+// Headline counts; the sections below show only a selection.
+const TOTAL_WINS = 10;
+const TOTAL_PROJECTS = 8;
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
@@ -93,8 +96,8 @@ export function Hero() {
             {/* By the numbers */}
             <div className="mt-6 grid grid-cols-3 gap-4 border-t-2 border-ink pt-4 text-center sm:mt-8 sm:pt-5 sm:text-left">
               <Stat end={TOTAL_CERTS} suffix="+" label={ui.hero.statCerts} />
-              <Stat end={HACKATHONS.length} suffix="+" label={ui.hero.statWins} />
-              <Stat end={8} suffix="+" label={ui.hero.statProjects} />
+              <Stat end={TOTAL_WINS} suffix="+" label={ui.hero.statWins} />
+              <Stat end={TOTAL_PROJECTS} suffix="+" label={ui.hero.statProjects} />
             </div>
           </motion.div>
 

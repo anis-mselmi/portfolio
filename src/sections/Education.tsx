@@ -4,16 +4,18 @@ import { TerminalTabs, type TermEntry } from '../components/TerminalTabs';
 import { useContent } from '../i18n/content';
 
 /** Logo and terminal file name per institution, matched on the school name. */
-const SCHOOLS: Array<{ match: RegExp; file: string; logo: string }> = [
+const SCHOOLS: Array<{ match: RegExp; file: string; logo: string; url: string }> = [
   {
     match: /polytechnique/i,
     file: 'polytechnique.md',
     logo: assetUrl('/assets/images/schools/polytechnique-seal.webp'),
+    url: 'https://www.polytecsousse.tn/',
   },
   {
     match: /lumi[eè]res/i,
     file: 'lycee-lumieres.md',
     logo: assetUrl('/assets/images/schools/lumieres-crest.webp'),
+    url: 'https://lpl.tn/',
   },
 ];
 
@@ -30,6 +32,7 @@ export function Education() {
       org: item.school,
       body: item.detail,
       current: i === 0,
+      url: school?.url,
       logo: school && { src: school.logo, alt: item.school },
       // École Polytechnique's engineering programme is EUR-ACE accredited.
       badge: /polytechnique/i.test(item.school)

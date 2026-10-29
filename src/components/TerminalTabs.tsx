@@ -16,6 +16,8 @@ export interface TermEntry {
   /** `wide` for full horizontal logos (name + mark) instead of a square emblem. */
   logo?: { src: string; alt: string; wide?: boolean };
   badge?: { src: string; alt: string; label: string };
+  /** Website the organisation name links to. */
+  url?: string;
 }
 
 const TYPE_MS = 28;
@@ -171,10 +173,24 @@ export function TerminalTabs({
                   </span>
                 )}
                 <div className="min-w-0 flex-1">
+                  {/* School / company first, then what was done there */}
+                  <p className="tt-orgline">
+                    {e.url ? (
+                      <a
+                        href={e.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={i === active ? 0 : -1}
+                        className="tt-org tt-link"
+                      >
+                        {e.org} ↗
+                      </a>
+                    ) : (
+                      <span className="tt-org">{e.org}</span>
+                    )}
+                  </p>
                   <h3 className="tt-title">{e.title}</h3>
                   <p className="tt-meta">
-                    <span className="tt-org">{e.org}</span>
-                    <span className="tt-punct"> · </span>
                     <span className="tt-when">{e.when}</span>
                   </p>
                 </div>

@@ -118,16 +118,6 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     ],
     tags: ['Docker', 'REST API', 'Data Sync', 'Integration'],
   },
-  {
-    role: 'Summer Intern',
-    org: 'Verdanova Solutions',
-    period: 'Jun 2026 – Sep 2026',
-    points: [
-      'Design and build AI features across the stack — from data preparation to model integration.',
-      'Apply LLM and RAG techniques to turn business requirements into reliable, knowledge-grounded systems.',
-    ],
-    tags: ['AI', 'LLMs', 'RAG', 'Python'],
-  },
 ];
 
 // Volunteering / Bénévolat — IEEE-focused. Descriptions kept minimal
@@ -377,55 +367,33 @@ export const NVIDIA_CERTIFICATES: Certificate[] = [
 
 export const HACKATHONS: Hackathon[] = [
   {
-    title: 'AURA 1.0 congress',
-    image: '/assets/images/hackathons/1762176420191.jpg',
-    badge: '1st Place',
-    desc: 'Designed and programmed an autonomous robot to navigate complex mazes under tight time constraints.',
-    tags: ['Java', 'Robotics', 'Arduino', 'Embedded Systems'],
+    title: 'IEEE WIE ACT 4.0 Technical Challenge',
+    image: '/assets/images/hackathons/1765748484658.jpg',
+    badge: '4th Place',
+    desc: 'Built a full-stack app to help women in agriculture in Tunisia during the IEEE WIE ACT 4.0.',
+    tags: ['Blockchain', 'Solidity', 'React', 'Node.js'],
   },
   {
     title: 'Innovate_For_Society_V7',
     image: '/assets/images/hackathons/1765310387653.jpg',
     pos: 'center 25%',
-    badge: 'Top 2',
+    badge: '2nd Place',
     desc: 'Finished in the top 2 at the healthcare-themed hackathon of the Forum de Convergence ENISo-Entreprises. Entry was selective: only shortlisted teams were accepted to compete.',
     tags: ['Healthcare', 'Innovation', 'Pitching', 'Team Work'],
   },
   {
     title: '𝐀𝐈 𝐂𝐚𝐦𝐞𝐫𝐚 𝐂𝐡𝐚𝐥𝐥𝐞𝐧𝐠𝐞 𝟐𝟎𝟐𝟓',
     image: '/assets/images/hackathons/1765102509130.jpg',
-    badge: 'Best Innovation',
+    badge: 'Selected Participant',
     desc: 'Built a real-time smart parking locator app to reduce traffic congestion in urban areas.',
     tags: ['Python', 'Computer Vision', 'IoT', 'Flask'],
   },
   {
-    title: 'Space Hack competetion',
-    image: '/assets/images/hackathons/1765725484606.jpg',
-    badge: '1st Place',
-    desc: 'Developed a predictive model to forecast energy consumption using historical weather data.',
-    tags: ['Machine Learning', 'PyTorch', 'Pandas', 'scikit-learn'],
-  },
-  {
-    title: 'IEEE Congress Challenge',
-    image: '/assets/images/hackathons/1765748484658.jpg',
-    badge: 'Special Prize',
-    desc: 'Built a full-stack app to help women in agriculture in Tunisia during the IEEE WIE ACT 4.0.',
-    tags: ['Blockchain', 'Solidity', 'React', 'Node.js'],
-  },
-  {
-    title: 'WIE Wave 2.0',
-    image: '/assets/images/hackathons/wie-wave-2.jpg',
-    fit: 'contain',
-    badge: '1st Place',
-    desc: 'Won first place in the ideathon with team MindMakers at the IEEE WIE Wave 2.0 event.',
-    tags: ['Ideathon', 'Pitching', 'Innovation', 'Team Work'],
-  },
-  {
-    title: 'ideathon 4.0',
-    image: '/assets/images/hackathons/ideathon.jpg',
-    badge: '6th Place',
-    desc: 'Led a team of 4 to build an automated sorting machine prototype, winning the overall competition.',
-    tags: ['Python', 'Computer Vision', 'Hardware', 'Team Lead'],
+    title: 'TSYP 13 SSCS Technical Challenge',
+    image: '/assets/images/hackathons/tsyp13-sscs.jpg',
+    badge: '3rd Place',
+    desc: 'Built DeepPulse with the EPS IEEE Student Branch: a wearable PCB that monitors vital signs, for the IEEE SSCS "VitalWear" challenge at TSYP 13 in Hammamet.',
+    tags: ['PCB Design', 'Wearables', 'Embedded Systems', 'Healthcare'],
   },
 ];
 

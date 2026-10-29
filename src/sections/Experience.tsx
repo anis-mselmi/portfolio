@@ -3,11 +3,21 @@ import { assetUrl, sectionIndex } from '../lib/utils';
 import { TerminalTabs, type TermEntry } from '../components/TerminalTabs';
 import { useContent } from '../i18n/content';
 
-/** Company logos (and an optional short tab name), matched on the organisation name. */
-const COMPANY_LOGOS: Array<{ match: RegExp; src: string; wide?: boolean; file?: string }> = [
-  { match: /digicoser/i, src: assetUrl('/assets/images/companies/digicoser.webp'), wide: true },
-  { match: /verdanova/i, src: assetUrl('/assets/images/companies/verdanova.webp') },
-  { match: /actia/i, src: assetUrl('/assets/images/companies/actia.webp'), wide: true, file: 'actia.log' },
+/** Company logos, websites (and an optional short tab name), matched on the organisation name. */
+const COMPANY_LOGOS: Array<{ match: RegExp; src: string; url: string; wide?: boolean; file?: string }> = [
+  {
+    match: /digicoser/i,
+    src: assetUrl('/assets/images/companies/digicoser.webp'),
+    url: 'https://digicoser.com/',
+    wide: true,
+  },
+  {
+    match: /actia/i,
+    src: assetUrl('/assets/images/companies/actia.webp'),
+    url: 'https://www.actia.com/',
+    wide: true,
+    file: 'actia.log',
+  },
 ];
 
 const toFile = (org: string) =>
@@ -28,6 +38,7 @@ export function Experience() {
       org: job.org,
       points: job.points,
       tags: job.tags,
+      url: logo?.url,
       logo: logo && { src: logo.src, alt: job.org, wide: logo.wide },
     };
   });

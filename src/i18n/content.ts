@@ -146,22 +146,6 @@ function buildBundle(lang: Lang) {
       ],
       tags: ['Docker', 'REST API', 'Data Sync', 'Integration'],
     },
-    {
-      role: t('Summer Intern', 'Stagiaire d’été'),
-      org: 'Verdanova Solutions',
-      period: t('Jun 2026 – Sep 2026', 'Juin 2026 – Sept. 2026'),
-      points: [
-        t(
-          'Design and build AI features across the stack — from data preparation to model integration.',
-          "Conception et développement de fonctionnalités d'IA sur toute la chaîne — de la préparation des données à l'intégration des modèles."
-        ),
-        t(
-          'Apply LLM and RAG techniques to turn business requirements into reliable, knowledge-grounded systems.',
-          'Application des techniques LLM et RAG pour transformer les besoins métier en systèmes fiables et ancrés dans la connaissance.'
-        ),
-      ],
-      tags: ['AI', 'LLMs', 'RAG', 'Python'],
-    },
   ];
 
   const volunteering: VolunteerItem[] = [
@@ -367,20 +351,20 @@ function buildBundle(lang: Lang) {
 
   const hackathons: Hackathon[] = [
     {
-      title: 'AURA 1.0 congress',
-      image: '/assets/images/hackathons/1762176420191.jpg',
-      badge: t('1st Place', '1re place'),
+      title: 'IEEE WIE ACT 4.0 Technical Challenge',
+      image: '/assets/images/hackathons/1765748484658.jpg',
+      badge: t('4th Place', '4e place'),
       desc: t(
-        'Designed and programmed an autonomous robot to navigate complex mazes under tight time constraints.',
-        "Conception et programmation d'un robot autonome capable de naviguer dans des labyrinthes complexes sous fortes contraintes de temps."
+        'Built a full-stack app to help women in agriculture in Tunisia during the IEEE WIE ACT 4.0.',
+        "Développement d'une application full-stack pour aider les femmes agricultrices en Tunisie lors de l'IEEE WIE ACT 4.0."
       ),
-      tags: ['Java', 'Robotics', 'Arduino', 'Embedded Systems'],
+      tags: ['Blockchain', 'Solidity', 'React', 'Node.js'],
     },
     {
       title: 'Innovate_For_Society_V7',
       image: '/assets/images/hackathons/1765310387653.jpg',
       pos: 'center 25%',
-      badge: t('Top 2', 'Top 2'),
+      badge: t('2nd Place', '2e place'),
       desc: t(
         'Finished in the top 2 at the healthcare-themed hackathon of the Forum de Convergence ENISo-Entreprises. Entry was selective: only shortlisted teams were accepted to compete.',
         "Classement dans le top 2 du hackathon sur le thème de la santé, organisé lors du Forum de Convergence ENISo-Entreprises. L'accès était sélectif : seules les équipes présélectionnées ont été admises à concourir."
@@ -390,7 +374,7 @@ function buildBundle(lang: Lang) {
     {
       title: '𝐀𝐈 𝐂𝐚𝐦𝐞𝐫𝐚 𝐂𝐡𝐚𝐥𝐥𝐞𝐧𝐠𝐞 𝟐𝟎𝟐𝟓',
       image: '/assets/images/hackathons/1765102509130.jpg',
-      badge: t('Best Innovation', 'Meilleure innovation'),
+      badge: t('Selected Participant', 'Participant sélectionné'),
       desc: t(
         'Built a real-time smart parking locator app to reduce traffic congestion in urban areas. Entry was selective, through a competitive acceptance process.',
         "Développement d'une application de localisation de parking intelligente en temps réel pour réduire les embouteillages urbains. L'accès était sélectif, via un processus d'acceptation compétitif."
@@ -398,46 +382,14 @@ function buildBundle(lang: Lang) {
       tags: ['Python', 'Computer Vision', 'IoT', 'Flask'],
     },
     {
-      title: 'Space Hack competetion',
-      image: '/assets/images/hackathons/1765725484606.jpg',
-      badge: t('1st Place', '1re place'),
+      title: 'TSYP 13 SSCS Technical Challenge',
+      image: '/assets/images/hackathons/tsyp13-sscs.jpg',
+      badge: t('3rd Place', '3e place'),
       desc: t(
-        'Developed a predictive model to forecast energy consumption using historical weather data.',
-        "Développement d'un modèle prédictif pour estimer la consommation d'énergie à partir de données météorologiques historiques."
+        'Built DeepPulse with the EPS IEEE Student Branch: a wearable PCB that monitors vital signs, for the IEEE SSCS "VitalWear" challenge at TSYP 13 in Hammamet.',
+        "Conception de DeepPulse avec la branche étudiante IEEE de l'EPS : un PCB portable de suivi des signes vitaux, pour le défi IEEE SSCS « VitalWear » au TSYP 13 à Hammamet."
       ),
-      tags: ['Machine Learning', 'PyTorch', 'Pandas', 'scikit-learn'],
-    },
-    {
-      title: 'IEEE Congress Challenge',
-      image: '/assets/images/hackathons/1765748484658.jpg',
-      badge: t('Special Prize', 'Prix spécial'),
-      desc: t(
-        'Built a full-stack app to help women in agriculture in Tunisia during the IEEE WIE ACT 4.0.',
-        "Développement d'une application full-stack pour aider les femmes agricultrices en Tunisie lors de l'IEEE WIE ACT 4.0."
-      ),
-      tags: ['Blockchain', 'Solidity', 'React', 'Node.js'],
-    },
-    {
-      title: 'WIE Wave 2.0',
-      image: '/assets/images/hackathons/wie-wave-2.jpg',
-      fit: 'contain',
-      badge: t('1st Place', '1re place'),
-      desc: t(
-        'Won first place in the ideathon with team MindMakers at the IEEE WIE Wave 2.0 event.',
-        "Première place à l'ideathon avec l'équipe MindMakers lors de l'événement IEEE WIE Wave 2.0."
-      ),
-      tags: ['Ideathon', 'Pitching', 'Innovation', 'Team Work'],
-    },
-    {
-      title: 'ideathon 4.0',
-      image: '/assets/images/hackathons/ideathon.jpg',
-      pos: 'center 25%',
-      badge: t('6th Place', '6e place'),
-      desc: t(
-        'Led a team of 4 to build an automated sorting machine prototype, winning the overall competition.',
-        "Direction d'une équipe de 4 personnes pour construire un prototype de machine de tri automatisée, remportant la compétition."
-      ),
-      tags: ['Python', 'Computer Vision', 'Hardware', 'Team Lead'],
+      tags: ['PCB Design', 'Wearables', 'Embedded Systems', 'Healthcare'],
     },
   ];
 
@@ -447,7 +399,7 @@ function buildBundle(lang: Lang) {
       education: t('Education', 'Formation'),
       experience: t('Experience', 'Expérience'),
       projects: t('Projects', 'Projets'),
-      hackathons: t('Hackathons', 'Hackathons'),
+      hackathons: t('Achievements', 'Réalisations'),
       certificates: t('Certs', 'Certifs'),
       languages: t('Languages', 'Langues'),
       contact: t('Book a Call', 'Rendez-vous'),
@@ -489,10 +441,10 @@ function buildBundle(lang: Lang) {
         ),
       },
       hackathons: {
-        title: t('Press Clippings', 'Coupures de presse'),
+        title: t('Recognition Earned', 'Distinctions obtenues'),
         standfirst: t(
-          'Reports from the field — hackathon victories, robotics, and prototype innovation.',
-          'Reportages du terrain — victoires en hackathon, robotique et prototypes innovants.'
+          'Competition podiums, hands-on leadership, and technology built to serve real communities.',
+          'Podiums en compétition, leadership sur le terrain et technologies au service de vraies communautés.'
         ),
       },
       languages: {
