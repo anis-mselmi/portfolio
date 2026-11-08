@@ -113,7 +113,7 @@ function buildBundle(lang: Lang) {
     {
       role: t('Awarded Internship', 'Stage obtenu sur sélection'),
       org: 'ACTIA Engineering Services',
-      period: t('Early Summer 2026', 'Début d’été 2026'),
+      period: t('October 2025', 'Octobre 2025'),
       points: [
         t(
           'Joined the Engineering Services division of the ACTIA Group, which designs embedded hardware and software solutions for the mobility and industry sectors.',
@@ -278,7 +278,7 @@ function buildBundle(lang: Lang) {
       tags: ['Python', 'Computer Vision', 'YOLO', 'Multi-Object Tracking'],
       image: '/assets/images/projects/marsad.webp',
       fit: 'cover',
-      link: 'https://github.com/anis-mselmi/Marsad',
+      link: 'https://www.linkedin.com/feed/update/urn:li:activity:7524871720399257601/',
     },
     {
       name: 'CertTrack',

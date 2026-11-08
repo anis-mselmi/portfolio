@@ -100,7 +100,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
     role: 'Awarded Internship',
     org: 'ACTIA Engineering Services',
-    period: 'Early Summer 2026',
+    period: 'October 2025',
     points: [
       'Joined the Engineering Services division of the ACTIA Group, which designs embedded hardware and software solutions for the mobility and industry sectors.',
       'Worked alongside engineering teams across the product cycle — software and system engineering, testing and validation — in an ISO 9001 / ISO 27001 certified environment.',
@@ -256,7 +256,7 @@ export const PROJECTS: Project[] = [
     tags: ['Python', 'Computer Vision', 'YOLO', 'Multi-Object Tracking'],
     image: '/assets/images/projects/marsad.webp',
     fit: 'cover',
-    link: 'https://github.com/anis-mselmi/Marsad',
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7524871720399257601/',
   },
   {
     name: 'CertTrack',
