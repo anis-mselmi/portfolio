@@ -102,8 +102,8 @@ function buildBundle(lang: Lang) {
       school: 'Lycée Les Lumières Sousse',
       years: '2022 – 2023',
       detail: t(
-        'Completed secondary education with a science-focused curriculum, establishing a solid foundation in Mathematics and Sciences.',
-        'Études secondaires achevées avec un cursus scientifique, établissant des bases solides en mathématiques et en sciences.'
+        'Graduated with honors from a science-focused curriculum, building a solid foundation in Mathematics and Sciences.',
+        'Diplômé avec mention à l’issue d’un cursus scientifique, avec des bases solides en mathématiques et en sciences.'
       ),
       icon: 'cap',
     },

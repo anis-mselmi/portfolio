@@ -88,7 +88,7 @@ export const EDUCATION: EducationItem[] = [
     school: 'Lycée Les Lumières Sousse',
     years: '2022 – 2023',
     detail:
-      'Completed secondary education with a science-focused curriculum, establishing a solid foundation in Mathematics and Sciences.',
+      'Graduated with honors from a science-focused curriculum, building a solid foundation in Mathematics and Sciences.',
     icon: 'cap',
   },
 ];
