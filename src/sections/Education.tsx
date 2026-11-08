@@ -53,7 +53,7 @@ export function Education() {
           title={ui.sections.education.title}
           standfirst={ui.sections.education.standfirst}
         />
-        <TerminalTabs path="academic" entries={entries} currentLabel={ui.education.current} />
+        <TerminalTabs path="academic" entries={entries} currentLabel={ui.education.current} stacked />
       </div>
     </section>
   );

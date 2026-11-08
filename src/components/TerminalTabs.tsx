@@ -53,12 +53,15 @@ export function TerminalTabs({
   entries,
   currentLabel,
   tabIcons = true,
+  stacked = false,
 }: {
   path: string;
   entries: TermEntry[];
   currentLabel: string;
   /** Show each entry's logo on its tab. */
   tabIcons?: boolean;
+  /** No tabs: `cat` every file at once and list the entries one after another. */
+  stacked?: boolean;
 }) {
   const uid = useId();
   const reduced = usePrefersReducedMotion();
@@ -68,7 +71,11 @@ export function TerminalTabs({
   const [seen, setSeen] = useState(false);
   const [typed, setTyped] = useState(0);
 
-  const command = `cat ${entries[active].file}`;
+  // Every file shares the same extension here, so a glob keeps the prompt short on phones.
+  const command = stacked
+    ? `cat *${entries[0].file.slice(entries[0].file.lastIndexOf('.'))}`
+    : `cat ${entries[active].file}`;
+  const isOpen = (i: number) => stacked || i === active;
   const done = typed >= command.length;
 
   // Type the command once the window is on screen, and again on every tab switch.
@@ -124,31 +131,33 @@ export function TerminalTabs({
       </div>
 
       {/* One tab per entry */}
-      <div className="tt-tabs" role="tablist" aria-label={path}>
-        {entries.map((e, i) => (
-          <button
-            key={e.file}
-            ref={(el) => {
-              tabRefs.current[i] = el;
-            }}
-            id={`${uid}-tab-${i}`}
-            type="button"
-            role="tab"
-            aria-selected={i === active}
-            aria-controls={`${uid}-panel-${i}`}
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-            onKeyDown={onKeyDown}
-            className={cx('tt-tab', i === active && 'is-active')}
-          >
-            {tabIcons && e.logo && (
-              <img src={e.logo.src} alt="" aria-hidden loading="lazy" className={cx(e.logo.wide && 'is-wide')} />
-            )}
-            <span>{e.file}</span>
-            {e.current && <span className="tt-live" aria-hidden />}
-          </button>
-        ))}
-      </div>
+      {!stacked && (
+        <div className="tt-tabs" role="tablist" aria-label={path}>
+          {entries.map((e, i) => (
+            <button
+              key={e.file}
+              ref={(el) => {
+                tabRefs.current[i] = el;
+              }}
+              id={`${uid}-tab-${i}`}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              aria-controls={`${uid}-panel-${i}`}
+              tabIndex={i === active ? 0 : -1}
+              onClick={() => setActive(i)}
+              onKeyDown={onKeyDown}
+              className={cx('tt-tab', i === active && 'is-active')}
+            >
+              {tabIcons && e.logo && (
+                <img src={e.logo.src} alt="" aria-hidden loading="lazy" className={cx(e.logo.wide && 'is-wide')} />
+              )}
+              <span>{e.file}</span>
+              {e.current && <span className="tt-live" aria-hidden />}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="tt-body">
         <Prompt path={path}>
@@ -156,15 +165,16 @@ export function TerminalTabs({
           {!done && <span className="tt-cursor" aria-hidden />}
         </Prompt>
 
-        {/* All panels share one cell: the window takes the tallest one's height */}
-        <div className="tt-stack">
+        {/* Tabbed: all panels share one cell, so the window takes the tallest one's height.
+            Stacked: the entries simply follow one another. */}
+        <div className={cx('tt-stack', stacked && 'is-list')}>
           {entries.map((e, i) => (
             <section
               key={e.file}
               id={`${uid}-panel-${i}`}
-              role="tabpanel"
-              aria-labelledby={`${uid}-tab-${i}`}
-              className={cx('tt-panel', i === active && 'is-active', i === active && done && 'is-shown')}
+              role={stacked ? undefined : 'tabpanel'}
+              aria-labelledby={stacked ? undefined : `${uid}-tab-${i}`}
+              className={cx('tt-panel', isOpen(i) && 'is-active', isOpen(i) && done && 'is-shown')}
             >
               <div className="tt-head">
                 {e.logo && (
@@ -180,7 +190,7 @@ export function TerminalTabs({
                         href={e.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        tabIndex={i === active ? 0 : -1}
+                        tabIndex={isOpen(i) ? 0 : -1}
                         className="tt-org tt-link"
                       >
                         {e.org} ↗

@@ -88,7 +88,7 @@ function buildBundle(lang: Lang) {
 
   const education: EducationItem[] = [
     {
-      title: t('AI Engineering Student', 'Étudiant en ingénierie IA'),
+      title: t('Data Science and AI', 'Science des données et IA'),
       school: 'École Polytechnique de Sousse',
       years: '2023 – 2028',
       detail: t(
@@ -111,7 +111,7 @@ function buildBundle(lang: Lang) {
 
   const work: ExperienceItem[] = [
     {
-      role: t('Summer Intern', 'Stagiaire d’été'),
+      role: t('Awarded Internship', 'Stage obtenu sur sélection'),
       org: 'ACTIA Engineering Services',
       period: t('Early Summer 2026', 'Début d’été 2026'),
       points: [
@@ -125,26 +125,6 @@ function buildBundle(lang: Lang) {
         ),
       ],
       tags: ['Embedded Systems', 'Mobility', 'Software Engineering', 'Validation'],
-    },
-    {
-      role: t('Summer Intern', "Stagiaire d'été"),
-      org: 'Digicoser',
-      period: t('Jul 2026 – Sep 2026', 'Juil. 2026 – Sept. 2026'),
-      points: [
-        t(
-          'Engineered an idempotent synchronization pipeline from MaxStore to FleetPOS, guaranteeing replay-safe, consistent data transfer.',
-          "Conception d'un pipeline de synchronisation idempotent de MaxStore vers FleetPOS, garantissant un transfert de données cohérent et rejouable en toute sécurité."
-        ),
-        t(
-          'Consumed and exposed REST APIs with retry and exponential back-off for resilient, fault-tolerant integration.',
-          "Consommation et exposition d'API REST avec relance et back-off exponentiel pour une intégration résiliente et tolérante aux pannes."
-        ),
-        t(
-          'Containerized the services with Docker for reproducible builds and streamlined deployment.',
-          'Conteneurisation des services avec Docker pour des builds reproductibles et un déploiement simplifié.'
-        ),
-      ],
-      tags: ['Docker', 'REST API', 'Data Sync', 'Integration'],
     },
   ];
 
@@ -290,15 +270,15 @@ function buildBundle(lang: Lang) {
       link: 'https://github.com/anis-mselmi/SmartParkTN-D-tection-automatique-des-plaques-tunisiennes-ALPR-pour-parking',
     },
     {
-      name: 'ChessTrack-AI',
+      name: 'Marsad',
       desc: t(
-        'Tracks physical chess games with computer vision, recognizing moves and analyzing positions with Stockfish.',
-        'Suit des parties d’échecs physiques par vision par ordinateur, reconnaît les coups et analyse les positions avec Stockfish.'
+        'Tracks every player, goalkeeper and referee in broadcast football footage, telling the teams apart by kit, keeping one ID per person and mapping the play onto a live minimap.',
+        "Suit chaque joueur, gardien et arbitre dans des images de football télévisées, distingue les équipes par leur maillot, garde un identifiant par personne et projette le jeu sur une mini-carte en direct."
       ),
-      tags: ['Python', 'Computer Vision', 'YOLO11', 'Stockfish'],
-      image: '/assets/images/projects/chesstrack-ai.jpg',
+      tags: ['Python', 'Computer Vision', 'YOLO', 'Multi-Object Tracking'],
+      image: '/assets/images/projects/marsad.webp',
       fit: 'cover',
-      link: 'https://github.com/anis-mselmi/ChessTrack-AI',
+      link: 'https://github.com/anis-mselmi/Marsad',
     },
     {
       name: 'CertTrack',

@@ -6,12 +6,6 @@ import { useContent } from '../i18n/content';
 /** Company logos, websites (and an optional short tab name), matched on the organisation name. */
 const COMPANY_LOGOS: Array<{ match: RegExp; src: string; url: string; wide?: boolean; file?: string }> = [
   {
-    match: /digicoser/i,
-    src: assetUrl('/assets/images/companies/digicoser.webp'),
-    url: 'https://digicoser.com/',
-    wide: true,
-  },
-  {
     match: /actia/i,
     src: assetUrl('/assets/images/companies/actia.webp'),
     url: 'https://www.actia.com/',

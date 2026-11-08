@@ -514,6 +514,23 @@
     opacity: 1;
     transform: none;
   }
+  /* Stacked: every entry in one window, split by a dashed rule */
+  .tt-stack.is-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .tt-stack.is-list .tt-panel + .tt-panel {
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.16);
+    transition-delay: 0.12s;
+  }
+  @media (min-width: 1024px) {
+    .tt-stack.is-list .tt-panel + .tt-panel {
+      margin-top: 1.4rem;
+      padding-top: 1.4rem;
+    }
+  }
 
   .tt-head {
     display: flex;

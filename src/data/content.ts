@@ -76,7 +76,7 @@ export const ABOUT: AboutItem[] = [
 
 export const EDUCATION: EducationItem[] = [
   {
-    title: 'AI Engineering Student',
+    title: 'Data Science and AI',
     school: 'École Polytechnique de Sousse',
     years: '2023 – 2028',
     detail:
@@ -98,7 +98,7 @@ export const EDUCATION: EducationItem[] = [
 // where marked — kept honest rather than invented.
 export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
-    role: 'Summer Intern',
+    role: 'Awarded Internship',
     org: 'ACTIA Engineering Services',
     period: 'Early Summer 2026',
     points: [
@@ -106,17 +106,6 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
       'Worked alongside engineering teams across the product cycle — software and system engineering, testing and validation — in an ISO 9001 / ISO 27001 certified environment.',
     ],
     tags: ['Embedded Systems', 'Mobility', 'Software Engineering', 'Validation'],
-  },
-  {
-    role: 'Summer Intern',
-    org: 'Digicoser',
-    period: 'Jul 2026 – Sep 2026',
-    points: [
-      'Engineered an idempotent synchronization pipeline from MaxStore to FleetPOS, guaranteeing replay-safe, consistent data transfer.',
-      'Consumed and exposed REST APIs with retry and exponential back-off for resilient, fault-tolerant integration.',
-      'Containerized the services with Docker for reproducible builds and streamlined deployment.',
-    ],
-    tags: ['Docker', 'REST API', 'Data Sync', 'Integration'],
   },
 ];
 
@@ -262,12 +251,12 @@ export const PROJECTS: Project[] = [
     link: 'https://github.com/anis-mselmi/SmartParkTN-D-tection-automatique-des-plaques-tunisiennes-ALPR-pour-parking',
   },
   {
-    name: 'ChessTrack-AI',
-    desc: 'Tracks physical chess games with computer vision, recognizing moves and analyzing positions with Stockfish.',
-    tags: ['Python', 'Computer Vision', 'YOLO11', 'Stockfish'],
-    image: '/assets/images/projects/chesstrack-ai.jpg',
+    name: 'Marsad',
+    desc: 'Tracks every player, goalkeeper and referee in broadcast football footage, telling the teams apart by kit, keeping one ID per person and mapping the play onto a live minimap.',
+    tags: ['Python', 'Computer Vision', 'YOLO', 'Multi-Object Tracking'],
+    image: '/assets/images/projects/marsad.webp',
     fit: 'cover',
-    link: 'https://github.com/anis-mselmi/ChessTrack-AI',
+    link: 'https://github.com/anis-mselmi/Marsad',
   },
   {
     name: 'CertTrack',
