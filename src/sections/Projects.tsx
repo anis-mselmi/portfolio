@@ -31,7 +31,7 @@ export function Projects() {
               transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}
               className="print-card group flex w-[43vw] shrink-0 snap-start flex-col sm:w-auto"
             >
-              <div className="relative aspect-[16/11] overflow-hidden border-b-2 border-ink">
+              <div className="relative h-28 overflow-hidden border-b-2 border-ink sm:h-56">
                 <img
                   src={assetUrl(project.image)}
                   alt={project.name}
@@ -45,8 +45,8 @@ export function Projects() {
               </div>
               <div className="flex flex-1 flex-col p-2.5 sm:p-4">
                 <div className="meta text-accent-deep">{ui.projects.dispatch} {String(i + 1).padStart(2, '0')}</div>
-                <h3 className="headline mt-1 break-words text-sm leading-tight sm:text-2xl">{project.name}</h3>
-                <p className="mt-1 line-clamp-4 flex-1 text-[11px] leading-snug text-ink-soft sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-normal">{project.desc}</p>
+                <h3 className="headline mt-1 min-h-[2.5em] break-words text-sm leading-tight sm:min-h-0 sm:text-xl">{project.name}</h3>
+                <p className="mt-1 line-clamp-4 min-h-[5.5em] flex-1 text-[11px] leading-snug text-ink-soft sm:mt-2 sm:line-clamp-none sm:text-sm sm:leading-normal">{project.desc}</p>
                 <div className="mt-4 hidden flex-wrap gap-1.5 sm:flex">
                   {project.tags.map((t) => (
                     <span key={t} className="tag">{t}</span>
