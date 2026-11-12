@@ -256,7 +256,7 @@ export const PROJECTS: Project[] = [
     tags: ['Python', 'Computer Vision', 'YOLO', 'Multi-Object Tracking'],
     image: '/assets/images/projects/marsad.webp',
     fit: 'cover',
-    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7524871720399257601/',
+    link: 'https://github.com/anis-mselmi/project-review',
   },
   {
     name: 'CertTrack',
