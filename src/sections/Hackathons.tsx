@@ -17,7 +17,7 @@ export function Hackathons() {
           standfirst={ui.sections.hackathons.standfirst}
         />
 
-        <div className="-mx-[4vw] flex snap-x snap-mandatory scroll-px-[4vw] gap-3 overflow-x-auto px-[4vw] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+        <div className="-mx-[4vw] flex snap-x snap-mandatory scroll-px-[4vw] gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[4vw] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {hackathons.map((item, i) => (
             <motion.article
               key={item.title}
@@ -27,7 +27,7 @@ export function Hackathons() {
               transition={{ duration: 0.5, delay: (i % 3) * 0.1 }}
               // Focusable so a tap reveals the photo on touch screens (hover is mouse-only).
               tabIndex={0}
-              className="print-card group flex w-[43vw] shrink-0 snap-start flex-col sm:w-auto"
+              className="print-card group flex w-[43vw] shrink-0 snap-start select-none flex-col sm:w-auto sm:select-text"
             >
               <div className="relative h-28 overflow-hidden border-b-2 sm:h-56 border-ink">
                 {item.fit === 'contain' && (
