@@ -124,7 +124,7 @@ function buildBundle(lang: Lang) {
     {
       role: t('Summer Intern', "Stagiaire d'été"),
       org: 'Digicoser',
-      period: t('Jul 2026 – Sep 2026', 'Juil. 2026 – Sept. 2026'),
+      period: t('Jul 2026 – Aug 2026', 'Juil. 2026 – Août 2026'),
       points: [
         t(
           'Engineered an idempotent synchronization pipeline from MaxStore to FleetPOS, guaranteeing replay-safe, consistent data transfer.',

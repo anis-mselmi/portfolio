@@ -107,7 +107,7 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
     role: 'Summer Intern',
     org: 'Digicoser',
-    period: 'Jul 2026 – Sep 2026',
+    period: 'Jul 2026 – Aug 2026',
     points: [
       'Engineered an idempotent synchronization pipeline from MaxStore to FleetPOS, guaranteeing replay-safe, consistent data transfer.',
     ],
