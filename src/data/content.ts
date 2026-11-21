@@ -103,7 +103,14 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
     points: [
       'Joined the Engineering Services division of the ACTIA Group, which designs embedded hardware and software solutions for the mobility and industry sectors.',
     ],
-    tags: ['Embedded Systems', 'Mobility', 'Software Engineering', 'Validation'],
+  },
+  {
+    role: 'Summer Intern',
+    org: 'Digicoser',
+    period: 'Jul 2026 – Sep 2026',
+    points: [
+      'Engineered an idempotent synchronization pipeline from MaxStore to FleetPOS, guaranteeing replay-safe, consistent data transfer.',
+    ],
   },
 ];
 

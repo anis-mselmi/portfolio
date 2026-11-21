@@ -12,6 +12,12 @@ const COMPANY_LOGOS: Array<{ match: RegExp; src: string; url: string; wide?: boo
     wide: true,
     file: 'actia.log',
   },
+  {
+    match: /digicoser/i,
+    src: assetUrl('/assets/images/companies/digicoser.webp'),
+    url: 'https://digicoser.com/',
+    wide: true,
+  },
 ];
 
 const toFile = (org: string) =>
@@ -45,7 +51,7 @@ export function Experience() {
           title={ui.sections.experience.title}
           standfirst={ui.sections.experience.standfirst}
         />
-        <TerminalTabs path="experience" entries={entries} currentLabel={ui.experience.active} tabIcons={false} />
+        <TerminalTabs path="experience" entries={entries} currentLabel={ui.experience.active} tabIcons={false} stacked />
       </div>
     </section>
   );

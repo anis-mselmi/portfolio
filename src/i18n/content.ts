@@ -120,7 +120,17 @@ function buildBundle(lang: Lang) {
           "Intégration de la division Engineering Services du Groupe ACTIA, qui conçoit des solutions matérielles embarquées et des services logiciels pour la mobilité et l'industrie."
         ),
       ],
-      tags: ['Embedded Systems', 'Mobility', 'Software Engineering', 'Validation'],
+    },
+    {
+      role: t('Summer Intern', "Stagiaire d'été"),
+      org: 'Digicoser',
+      period: t('Jul 2026 – Sep 2026', 'Juil. 2026 – Sept. 2026'),
+      points: [
+        t(
+          'Engineered an idempotent synchronization pipeline from MaxStore to FleetPOS, guaranteeing replay-safe, consistent data transfer.',
+          "Conception d'un pipeline de synchronisation idempotent de MaxStore vers FleetPOS, garantissant un transfert de données cohérent et rejouable en toute sécurité."
+        ),
+      ],
     },
   ];
 
