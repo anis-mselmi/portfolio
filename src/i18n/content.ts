@@ -452,8 +452,8 @@ function buildBundle(lang: Lang) {
     hero: {
       folio: t('Vol. I · The Engineering Broadsheet', "Vol. I · Le Journal de l'Ingénieur"),
       kicker: t(
-        'Computer Vision & Spring Boot Engineering Student',
-        'Élève ingénieur en vision par ordinateur & Spring Boot'
+        'Data Science and Software Engineering Student',
+        'Élève ingénieur en science des données et génie logiciel'
       ),
       dateline: t('Sousse, Tunisia — Special Report', 'Sousse, Tunisie — Reportage spécial'),
       lede: t(
