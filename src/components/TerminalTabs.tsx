@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { cx } from '../lib/utils';
+import { WinBar } from './WinBar';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 export interface TermEntry {
@@ -112,22 +113,15 @@ export function TerminalTabs({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -10% 0px' }}
       onViewportEnter={() => setSeen(true)}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="tt"
     >
-      {/* Title bar */}
-      <div className="tt-bar">
-        <span className="tt-dots" aria-hidden>
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="tt-bar-title">bash — anis@portfolio: ~/{path}</span>
-        <span className="tt-bar-count">{entries.length} files</span>
+      {/* Title bar and Finder-style info strip */}
+      <WinBar>~/{path}</WinBar>
+      <div className="win-info">
+        <span>{entries.length} {entries.length === 1 ? 'item' : 'items'}</span>
+        <span>anis@portfolio</span>
       </div>
 
       {/* One tab per entry */}

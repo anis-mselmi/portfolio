@@ -267,10 +267,10 @@ function buildBundle(lang: Lang) {
     {
       name: 'SmartPark',
       desc: t(
-        'Automates parking access by scanning car license plates.',
-        "Automatise l'accès au parking en scannant les plaques d'immatriculation."
+        'Reads Tunisian number plates from gate camera video, even at night or in the rain, grants access by profile (VIP, subscriber, blocklist), bills each stay by the second, and answers staff questions through a local RAG assistant.',
+        'Lit les plaques tunisiennes depuis la vidéo des caméras d’entrée, même de nuit ou sous la pluie, accorde l’accès selon le profil (VIP, abonné, liste noire), facture chaque stationnement à la seconde et répond aux questions du personnel via un assistant RAG local.'
       ),
-      tags: ['AI', 'Computer Vision', 'ALPR'],
+      tags: ['Computer Vision', 'YOLOv8', 'OCR', 'RAG'],
       image: '/assets/images/projects/smartpark.webp',
       fit: 'cover',
       link: 'https://github.com/anis-mselmi/SmartParkTN-D-tection-automatique-des-plaques-tunisiennes-ALPR-pour-parking',
@@ -289,10 +289,10 @@ function buildBundle(lang: Lang) {
     {
       name: 'CertTrack',
       desc: t(
-        'A Spring Boot app for managing professional certifications.',
-        'Une application Spring Boot pour gérer les certifications professionnelles.'
+        'Tracks certifications and skills in one self-contained Spring Boot 3 app: a JWT-secured REST API documented in Swagger, a dashboard with a progress summary, and zero-setup H2 for development that switches to PostgreSQL in production.',
+        'Suit certifications et compétences dans une seule application Spring Boot 3 autonome : une API REST sécurisée par JWT et documentée avec Swagger, un tableau de bord avec un récapitulatif, et H2 sans configuration en développement, remplacé par PostgreSQL en production.'
       ),
-      tags: ['Java', 'Spring Boot', 'REST API'],
+      tags: ['Java', 'Spring Boot', 'JWT', 'PostgreSQL'],
       image: '/assets/images/projects/java-web-app.png',
       fit: 'cover',
       link: 'https://github.com/anis-mselmi/CertTrack',
@@ -358,7 +358,7 @@ function buildBundle(lang: Lang) {
       tags: ['Healthcare', 'Innovation', 'Pitching', 'Team Work'],
     },
     {
-      title: '𝐀𝐈 𝐂𝐚𝐦𝐞𝐫𝐚 𝐂𝐡𝐚𝐥𝐥𝐞𝐧𝐠𝐞 𝟐𝟎𝟐𝟓',
+      title: 'AI Camera Challenge 2025',
       image: '/assets/images/hackathons/1765102509130.jpg',
       badge: t('Selected Participant', 'Participant sélectionné'),
       desc: t(

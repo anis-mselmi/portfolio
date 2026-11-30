@@ -8,21 +8,27 @@ export default {
   },
   theme: {
     extend: {
+      // A 90s Macintosh desktop: platinum chrome, white documents, true black.
       colors: {
-        paper: '#f2eee4',
-        'paper-2': '#eae3d3',
-        card: '#faf8f2',
-        ink: '#17130d',
-        'ink-soft': '#463f31',
-        muted: '#867c69',
-        accent: '#dd3a1b',
-        'accent-deep': '#b32c11',
-        line: '#17130d',
+        desk: '#6b6fb8',
+        'desk-2': '#5f63ad',
+        platinum: '#dddddd',
+        'platinum-2': '#bbbbbb',
+        shade: '#888888',
+        paper: '#ffffff',
+        card: '#ffffff',
+        ink: '#000000',
+        'ink-soft': '#333333',
+        muted: '#666666',
+        accent: '#3333aa',
+        'accent-deep': '#222288',
+        hilite: '#ccccff',
+        sticky: '#fff3a0',
       },
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        sans: ['Archivo', 'system-ui', 'sans-serif'],
-        mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
+        pixel: ['"Pixelify Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Atkinson Hyperlegible"', 'Geneva', 'system-ui', 'sans-serif'],
+        mono: ['"Anonymous Pro"', 'Monaco', 'ui-monospace', 'monospace'],
       },
       keyframes: {
         ticker: {

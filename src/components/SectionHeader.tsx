@@ -1,37 +1,34 @@
-import { motion } from 'framer-motion';
-
 interface SectionHeaderProps {
-  index: string; // e.g. "01"
+  /** Kept for callers; the desktop layout doesn't number its folders. */
+  index?: string;
   title: string;
   standfirst?: string;
 }
 
-/** Numbered editorial section header with a drawing rule. */
-export function SectionHeader({ index, title, standfirst }: SectionHeaderProps) {
+/** A folder on the desktop: icon, white name label, and a one-line note. */
+export function SectionHeader({ title, standfirst }: SectionHeaderProps) {
   return (
-    <div className="mb-6 sm:mb-10">
-      <div className="flex items-baseline gap-4">
-        <span className="kicker whitespace-nowrap">N°{index}</span>
-        <motion.hr
-          className="rule flex-1"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          style={{ transformOrigin: 'left' }}
-        />
+    <div className="mb-5 sm:mb-8">
+      <div className="flex items-center gap-3">
+        <svg
+          width="40"
+          height="32"
+          viewBox="0 0 20 16"
+          shapeRendering="crispEdges"
+          className="shrink-0 drop-shadow-[2px_2px_0_#000]"
+          aria-hidden
+        >
+          <path fill="#000" d="M0 1h8l1 2h11v13H0z" />
+          <path fill="#fff" d="M1 2h6l1 2h11v2H1z" />
+          <path fill="#ccccff" d="M1 6h18v9H1z" />
+          <path fill="#000" d="M1 6h18v1H1z" />
+        </svg>
+        <h2 className="folder-label text-[1.55rem] sm:text-[2.4rem]">{title}</h2>
       </div>
-      <motion.h2
-        className="headline mt-3 text-[1.9rem] sm:mt-4 sm:text-[clamp(2.2rem,5.5vw,4rem)]"
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.55 }}
-      >
-        {title}
-      </motion.h2>
       {standfirst && (
-        <p className="lede mt-2 max-w-3xl italic sm:mt-3">{standfirst}</p>
+        <p className="mt-3 max-w-2xl text-[0.95rem] sm:text-[1.05rem]">
+          <span className="folder-note">{standfirst}</span>
+        </p>
       )}
     </div>
   );

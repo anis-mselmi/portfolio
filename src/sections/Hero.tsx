@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
-import { Github, Linkedin, FileText, CalendarDays } from 'lucide-react';
+import { Github, Linkedin, FileText, CalendarDays, type LucideIcon } from 'lucide-react';
 import { PROFILE } from '../data/content';
-import { assetUrl } from '../lib/utils';
+import { assetUrl, cx } from '../lib/utils';
 import { Stat } from '../components/Stat';
+import { WinBar } from '../components/WinBar';
 import { useContent } from '../i18n/content';
 
 const HERO_IMG = assetUrl('/assets/images/profile/anis.jpg');
@@ -11,14 +12,12 @@ const TOTAL_CERTS = 24;
 // Headline counts; the sections below show only a selection.
 const TOTAL_WINS = 10;
 const TOTAL_PROJECTS = 8;
+const MAX_STAT = Math.max(TOTAL_CERTS, TOTAL_WINS, TOTAL_PROJECTS);
 
-const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
-});
+/** Low frame-rate easing: the window grows in a few hard steps, like a 90s zoom. */
+const stepped = (n: number) => (t: number) => Math.min(1, Math.ceil(t * n) / n);
 
-export function Hero() {
+export function Hero({ ready = true }: { ready?: boolean }) {
   const { ui } = useContent();
   // encodeURIComponent (not URLSearchParams) so spaces become %20 — some mail
   // apps show a literal "+" otherwise.
@@ -27,70 +26,77 @@ export function Hero() {
     `?subject=${encodeURIComponent(ui.contact.mailSubject)}` +
     `&body=${encodeURIComponent(ui.contact.mailBody)}`;
 
+  const icons: Array<{ href: string; label: string; Icon: LucideIcon; doc?: boolean; external?: boolean }> = [
+    { href: PROFILE.github, label: 'GitHub', Icon: Github, external: true },
+    { href: PROFILE.linkedin, label: 'LinkedIn', Icon: Linkedin, external: true },
+    { href: PROFILE.cv, label: ui.hero.cv, Icon: FileText, doc: true, external: true },
+    { href: bookingHref, label: ui.contact.cta, Icon: CalendarDays },
+  ];
+
   return (
-    <header id="hero" className="section !pt-8">
-      <div className="shell">
-        {/* Nameplate */}
-        <motion.h1
-          {...fade(0.05)}
-          className="headline mt-5 text-center text-[clamp(3rem,13vw,10rem)] leading-[0.86]"
+    <header id="hero" className="section !pb-10 !pt-[calc(var(--menubar-h)+1.75rem)] sm:!pb-14 sm:!pt-[calc(var(--menubar-h)+3rem)]">
+      <div className="shell grid gap-6 lg:grid-cols-[1fr_auto] lg:gap-10">
+        {/* The "About" window zooms open on load */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.15 }}
+          animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.15 }}
+          transition={{ duration: 0.42, ease: stepped(6) }}
+          style={{ transformOrigin: '90% 10%' }}
+          className="win"
         >
-          Anis Mselmi
-        </motion.h1>
+          <WinBar>About Anis</WinBar>
+          <div className="grid gap-6 p-4 sm:grid-cols-[1fr_15rem] sm:gap-8 sm:p-7 lg:grid-cols-[1fr_17rem]">
+            <div className="min-w-0">
+              <h1 className="pixel text-[clamp(2.6rem,10vw,5.6rem)] font-bold leading-[0.95] tracking-[-0.01em]">
+                Anis Mselmi
+              </h1>
+              <p className="mt-3 inline-block bg-hilite px-2 py-0.5 text-[1rem] font-bold sm:text-[1.15rem]">
+                {ui.hero.kicker}
+              </p>
+              <p className="mt-4 max-w-[34rem] text-[1.02rem] leading-relaxed text-ink-soft sm:text-[1.12rem]">
+                {ui.hero.lede}
+              </p>
 
-        <motion.p {...fade(0.12)} className="kicker mt-4 text-center">
-          {ui.hero.kicker}
-        </motion.p>
-
-        <hr className="rule mt-5" />
-
-        {/* Lede grid */}
-        <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-          {/* Left: editorial lede */}
-          <motion.div {...fade(0.18)}>
-            <p className="lede dropcap">{ui.hero.lede}</p>
-
-            <div className="mt-5 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
-              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn btn-solid">
-                <Github size={16} /> GitHub
-              </a>
-              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="btn btn-linkedin">
-                <Linkedin size={16} /> LinkedIn
-              </a>
-              <a
-                href={PROFILE.cv}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-accent"
-              >
-                <FileText size={16} /> {ui.hero.cv}
-              </a>
-              <a href={bookingHref} className="btn">
-                <CalendarDays size={16} /> {ui.contact.cta}
-              </a>
+              {/* Usage chart, like "About This Computer" */}
+              <div className="mt-6 grid gap-2.5 border-t border-ink pt-4 sm:mt-7">
+                <Stat end={TOTAL_CERTS} suffix="+" label={ui.hero.statCerts} share={TOTAL_CERTS / MAX_STAT} />
+                <Stat end={TOTAL_WINS} suffix="+" label={ui.hero.statWins} share={TOTAL_WINS / MAX_STAT} />
+                <Stat end={TOTAL_PROJECTS} suffix="+" label={ui.hero.statProjects} share={TOTAL_PROJECTS / MAX_STAT} />
+              </div>
             </div>
 
-            {/* By the numbers */}
-            <div className="mt-6 grid grid-cols-3 gap-4 border-t-2 border-ink pt-4 text-center sm:mt-8 sm:pt-5 sm:text-left">
-              <Stat end={TOTAL_CERTS} suffix="+" label={ui.hero.statCerts} />
-              <Stat end={TOTAL_WINS} suffix="+" label={ui.hero.statWins} />
-              <Stat end={TOTAL_PROJECTS} suffix="+" label={ui.hero.statProjects} />
-            </div>
-          </motion.div>
+            {/* Portrait on a black-and-white monitor; a tap or hover shows colour */}
+            <figure className="well mx-auto w-full max-w-[11.5rem] self-start p-1.5 sm:max-w-none">
+              <div className="mono-photo-wrap overflow-hidden border border-ink" tabIndex={0} aria-label="Anis Mselmi">
+                <img src={HERO_IMG} alt="Anis Mselmi" className="mono-photo block w-full object-cover" loading="eager" />
+              </div>
+            </figure>
+          </div>
+        </motion.div>
 
-          {/* Right: halftone portrait plate */}
-          <motion.figure
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.25 }}
-            className="print-card mx-auto w-full max-w-[17rem] self-start p-2 sm:max-w-none sm:p-2.5"
-          >
-            {/* Focusable so a tap shows the colour photo on touch screens */}
-            <div className="halftone overflow-hidden" tabIndex={0} aria-label="Anis Mselmi">
-              <img src={HERO_IMG} alt="Anis Mselmi" className="w-full object-cover" loading="eager" />
-            </div>
-          </motion.figure>
-        </div>
+        {/* Desktop icons */}
+        <motion.nav
+          aria-label="Links"
+          initial="hidden"
+          animate={ready ? 'shown' : 'hidden'}
+          variants={{ shown: { transition: { delayChildren: 0.45, staggerChildren: 0.08 } } }}
+          className="grid grid-cols-4 justify-items-center gap-2 lg:grid-cols-1 lg:content-start lg:gap-6"
+        >
+          {icons.map(({ href, label, Icon, doc, external }) => (
+            <motion.a
+              key={label}
+              href={href}
+              {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+              variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.01 } } }}
+              className="desk-icon"
+            >
+              <span className={cx('desk-icon-art', doc && 'is-doc')}>
+                <Icon size={doc ? 20 : 24} strokeWidth={2} />
+              </span>
+              <span className="desk-icon-label">{label}</span>
+            </motion.a>
+          ))}
+        </motion.nav>
       </div>
     </header>
   );

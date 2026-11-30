@@ -1,112 +1,127 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { NAV_ITEMS, cx } from '../lib/utils';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useContent } from '../i18n/content';
 
 const IDS = NAV_ITEMS.map((i) => i.id);
 
-/** Sticky editorial masthead bar (appears after scrolling past the nameplate). */
+/** Original pixel mark for the menu bar: a tiny floppy disk. */
+function DiskMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden>
+      <path fill="currentColor" d="M1 1h12l2 2v12H1z" />
+      <path fill="var(--paper)" d="M4 2h7v4H4zM3 9h10v5H3z" />
+      <path fill="currentColor" d="M8 3h2v2H8zM4 10h8v1H4zM4 12h6v1H4z" />
+    </svg>
+  );
+}
+
+/** Day and time, as the menu bar clock shows it. */
+function useClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 15_000);
+    return () => window.clearInterval(id);
+  }, []);
+  const day = now.toLocaleDateString('en-US', { weekday: 'short' });
+  const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  return { day, time };
+}
+
+/** Fixed menu bar: section menus on wide screens, one pull-down menu on phones. */
 export function Navbar() {
   const { ui } = useContent();
   const active = useActiveSection(IDS);
   const [open, setOpen] = useState(false);
-  const [shown, setShown] = useState(false);
+  const { day, time } = useClock();
+  const menuRef = useRef<HTMLDivElement>(null);
 
+  // Close the pull-down on an outside tap or Escape.
   useEffect(() => {
-    const onScroll = () => setShown(window.scrollY > 320);
-    onScroll();
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onScroll = () => setOpen(false);
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [open]);
 
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
-    // Home is the top of the page.
     if (id === 'hero') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     const el = document.getElementById(id);
     if (!el) return;
-    // Land the section's heading just below the fixed navbar, accounting for
-    // both the navbar height and the section's own top padding.
-    const navH = document.querySelector('header.fixed')?.getBoundingClientRect().height ?? 0;
-    const style = getComputedStyle(el);
-    const padTop = parseFloat(style.paddingTop) || 0;
-    const top = el.getBoundingClientRect().top + window.scrollY - navH - 16 + padTop;
+    // Land the section's heading just below the menu bar.
+    const barH = document.querySelector('.menubar')?.getBoundingClientRect().height ?? 0;
+    const padTop = parseFloat(getComputedStyle(el).paddingTop) || 0;
+    const top = el.getBoundingClientRect().top + window.scrollY - barH - 14 + padTop;
     window.scrollTo({ top, behavior: 'smooth' });
   };
 
   return (
-    <AnimatePresence>
-      {shown && (
-        <motion.header
-          initial={{ y: -70 }}
-          animate={{ y: 0 }}
-          exit={{ y: -70 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 top-0 z-50 border-b-2 border-ink bg-paper/95 backdrop-blur-sm"
+    <header className="menubar">
+      <div ref={menuRef} className="relative flex md:hidden">
+        <button
+          type="button"
+          className="menubar-item"
+          aria-expanded={open}
+          aria-haspopup="menu"
+          onClick={() => setOpen((v) => !v)}
         >
-          <div className="shell flex items-center justify-between py-2.5">
-            <a href="#hero" onClick={go('hero')} className="headline text-xl tracking-tight">
-              Anis<span className="text-accent">.</span>Mselmi
-            </a>
-
-            <nav className="hidden items-center gap-5 md:flex">
-              {NAV_ITEMS.map((item, i) => (
+          <DiskMark />
+          Anis Mselmi
+          <span aria-hidden className="text-[10px]">▾</span>
+        </button>
+        {open && (
+          <nav className="menu" aria-label="Sections">
+            {NAV_ITEMS.map((item, i) => (
+              <div key={item.id}>
+                {i === 1 && <hr />}
                 <a
-                  key={item.id}
                   href={`#${item.id}`}
                   onClick={go(item.id)}
-                  className={cx(
-                    'link-underline font-mono text-xs uppercase tracking-widest transition-colors',
-                    active === item.id ? 'text-accent' : 'text-ink hover:text-accent'
-                  )}
+                  className={cx('!pl-8', active === item.id && 'is-active')}
                 >
-                  <span className="text-muted">{String(i + 1).padStart(2, '0')}</span> {ui.nav[item.id]}
+                  {ui.nav[item.id]}
                 </a>
-              ))}
-            </nav>
+              </div>
+            ))}
+          </nav>
+        )}
+      </div>
 
-            <div className="flex items-center gap-2 md:hidden">
-              <button
-                onClick={() => setOpen((v) => !v)}
-                className="border-1.5 border border-ink p-1.5"
-                aria-label="Menu"
-              >
-                {open ? <X size={18} /> : <Menu size={18} />}
-              </button>
-            </div>
-          </div>
+      <a href="#hero" onClick={go('hero')} className="menubar-item hidden md:inline-flex" aria-label="Home">
+        <DiskMark />
+      </a>
+      <nav className="hidden md:flex" aria-label="Sections">
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            onClick={go(item.id)}
+            className={cx('menubar-item', active === item.id && 'is-active')}
+          >
+            {ui.nav[item.id]}
+          </a>
+        ))}
+      </nav>
 
-          <AnimatePresence>
-            {open && (
-              <motion.nav
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="overflow-hidden border-t border-ink bg-paper md:hidden"
-              >
-                <div className="shell grid grid-cols-2 gap-px py-2">
-                  {NAV_ITEMS.map((item, i) => (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      onClick={go(item.id)}
-                      className="py-2 font-mono text-xs uppercase tracking-widest"
-                    >
-                      <span className="text-accent">{String(i + 1).padStart(2, '0')}</span> {ui.nav[item.id]}
-                    </a>
-                  ))}
-                </div>
-              </motion.nav>
-            )}
-          </AnimatePresence>
-        </motion.header>
-      )}
-    </AnimatePresence>
+      <span className="menubar-item menubar-clock" aria-label={`${day} ${time}`}>
+        <span className="hidden sm:inline">{day}&nbsp;</span>
+        {time}
+      </span>
+    </header>
   );
 }

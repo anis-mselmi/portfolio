@@ -1,27 +1,27 @@
 import { useContent } from '../i18n/content';
 
 const ITEMS = [
-  'JAVA', 'PYTHON', 'MACHINE LEARNING', 'RAG PIPELINES', 'LLMs', 'PYTORCH',
-  'DEEP LEARNING', 'DOCKER', 'CI/CD', 'LINUX', 'GIT', 'SPRING BOOT',
-  'COMPUTER VISION', 'SCIKIT-LEARN', 'SQL', 'DATA ENGINEERING',
-  'PROMPT ENGINEERING', 'CUDA', 'TRANSFORMERS',
+  'Java', 'Python', 'Machine Learning', 'RAG pipelines', 'LLMs', 'PyTorch',
+  'Deep Learning', 'Docker', 'CI/CD', 'Linux', 'Git', 'Spring Boot',
+  'Computer Vision', 'scikit-learn', 'SQL', 'Data Engineering',
+  'Prompt Engineering', 'CUDA', 'Transformers',
 ];
 
-/** Newspaper-style running headline ticker. */
+/** A platinum strip listing the tools, like a control strip at the screen edge. */
 export function Ticker() {
   const { ui } = useContent();
   return (
-    <div className="border-y-2 border-ink bg-ink text-paper">
+    <div className="border-y border-ink bg-platinum shadow-[inset_0_1px_#fff,inset_0_-1px_#888]">
       <div className="flex items-stretch overflow-hidden">
-        <span className="flex shrink-0 items-center bg-accent px-2.5 font-mono text-[0.6rem] font-bold uppercase tracking-wider text-paper sm:px-4 sm:text-xs sm:tracking-widest">
-          {ui.ticker.label}
+        <span className="pixel flex shrink-0 items-center border-r border-ink bg-ink px-3 text-[0.8rem] font-semibold text-paper sm:px-4 sm:text-sm">
+          {ui.ticker.label.replace(/\s*▸\s*/, '')}
         </span>
-        <div className="relative flex-1 overflow-hidden py-1.5 sm:py-2">
+        <div className="relative flex-1 overflow-hidden py-1 sm:py-1.5">
           <div className="ticker-track">
             {[...ITEMS, ...ITEMS].map((t, i) => (
-              <span key={i} className="flex shrink-0 items-center font-mono text-[0.6rem] tracking-wider sm:text-xs sm:tracking-widest">
-                <span className="px-3.5 sm:px-6">{t}</span>
-                <span className="text-[0.55rem] text-accent sm:text-xs">✦</span>
+              <span key={i} className="flex shrink-0 items-center font-mono text-[0.78rem] sm:text-sm">
+                <span className="px-3 sm:px-5">{t}</span>
+                <span aria-hidden className="text-shade">◆</span>
               </span>
             ))}
           </div>

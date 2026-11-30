@@ -3,23 +3,30 @@
 @tailwind utilities;
 
 /* ═══════════════════════════════════════════════════════════════
-   THE ENGINEERING BROADSHEET — an editorial / print-periodical
-   aesthetic. Warm newsprint, ink black, one sharp vermilion accent,
-   Fraunces display serif, hairline rules, ledger tables, halftone.
+   A 90s MACINTOSH DESKTOP — a dithered periwinkle desktop, a white
+   menu bar with a clock, and every section opening as a platinum
+   window: pinstriped title bars, close and zoom boxes, 1px black
+   outlines, hard drop shadows. Cards stay inactive windows until
+   you point at them.
    ═══════════════════════════════════════════════════════════════ */
 
 @layer base {
   :root {
-    --paper: #f2eee4;
-    --paper-2: #eae3d3;
-    --card: #faf8f2;
-    --ink: #17130d;
-    --ink-soft: #463f31;
-    --muted: #867c69;
-    --accent: #dd3a1b;
-    --accent-deep: #b32c11;
-    --rule: rgba(23, 19, 13, 0.16);
-    --rule-strong: rgba(23, 19, 13, 0.5);
+    --desk: #6b6fb8;
+    --desk-2: #5f63ad;
+    --platinum: #dddddd;
+    --platinum-2: #bbbbbb;
+    --shade: #888888;
+    --paper: #ffffff;
+    --ink: #000000;
+    --ink-soft: #333333;
+    --muted: #666666;
+    --accent: #3333aa;
+    --hilite: #ccccff;
+    --sticky: #fff3a0;
+    --menubar-h: 30px;
+    --pixel: 'Pixelify Sans', system-ui, sans-serif;
+    --mono: 'Anonymous Pro', Monaco, ui-monospace, monospace;
   }
 
   * {
@@ -28,40 +35,61 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: calc(var(--menubar-h) + 24px);
+    /* The CRT bezel behind the screen's rounded top corners */
+    background: #000;
   }
 
   body {
     margin: 0;
-    background-color: var(--paper);
+    /* Two-tone dither, the way 8-bit desktops faked a mid-tone */
+    background-color: var(--desk);
+    background-image: conic-gradient(
+      var(--desk-2) 25%,
+      var(--desk) 0 50%,
+      var(--desk-2) 0 75%,
+      var(--desk) 0
+    );
+    background-size: 4px 4px;
     color: var(--ink);
-    font-family: 'Archivo', system-ui, sans-serif;
+    font-family: 'Atkinson Hyperlegible', Geneva, system-ui, sans-serif;
     font-size: 16px;
-    line-height: 1.55;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--paper);
+    background: var(--hilite);
+    color: var(--ink);
   }
 
+  /* Platinum scroll bar: checkered track, bevelled thumb */
   ::-webkit-scrollbar {
-    width: 12px;
+    width: 16px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--paper-2);
+    background-color: var(--platinum);
+    background-image: conic-gradient(#bbb 25%, #ddd 0 50%, #bbb 0 75%, #ddd 0);
+    background-size: 2px 2px;
+    border-left: 1px solid var(--ink);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--ink);
-    border: 3px solid var(--paper-2);
+    background: var(--platinum);
+    border: 1px solid var(--ink);
+    box-shadow:
+      inset 1px 1px #fff,
+      inset -1px -1px var(--shade);
   }
 
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
   }
 }
 
@@ -73,322 +101,420 @@
   }
 
   .section {
-    padding: 5rem 0;
-    scroll-margin-top: 90px;
+    padding: 3.5rem 0;
+    scroll-margin-top: calc(var(--menubar-h) + 12px);
   }
 
-  /* ── Type ──────────────────────────────────────────────────── */
-  .headline {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 800;
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    font-optical-sizing: auto;
+  .pixel {
+    font-family: var(--pixel);
   }
 
-  .kicker {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--accent-deep);
+  /* ── Menu bar ──────────────────────────────────────────────── */
+  .menubar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--menubar-h);
+    display: flex;
+    align-items: stretch;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+    border-radius: 8px 8px 0 0;
+    font-family: var(--pixel);
+    font-size: 15px;
+    font-weight: 600;
+    user-select: none;
   }
-
-  .meta {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .lede {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: clamp(1.15rem, 2.1vw, 1.6rem);
-    line-height: 1.45;
-    color: var(--ink-soft);
-  }
-
-  /* Drop cap on the opening editorial paragraph */
-  .dropcap::first-letter {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 900;
-    float: left;
-    font-size: 4.4rem;
-    line-height: 0.72;
-    padding: 0.35rem 0.6rem 0 0;
-    color: var(--accent);
-  }
-
-  /* ── Rules ─────────────────────────────────────────────────── */
-  .rule {
-    border: 0;
-    border-top: 1px solid var(--rule-strong);
-  }
-  .rule-thin {
-    border: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .rule-double {
-    height: 5px;
-    border-top: 1px solid var(--ink);
-    border-bottom: 3px solid var(--ink);
-  }
-
-  /* ── Print card: hard offset shadow (brutalist-editorial) ───── */
-  .print-card {
-    background: var(--card);
-    border: 1.5px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
-    transition:
-      transform 0.18s ease,
-      box-shadow 0.18s ease;
-  }
-  @media (hover: hover) {
-    .print-card:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 10px 10px 0 var(--accent);
-    }
-  }
-
-  .flat-cell {
-    background: var(--card);
-    border: 1px solid var(--rule-strong);
-    transition: background 0.2s ease, border-color 0.2s ease;
-  }
-  .flat-cell:hover {
-    border-color: var(--ink);
-    background: #fff;
-  }
-
-  /* ── Tags / labels ─────────────────────────────────────────── */
-  .tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 0.18rem 0.5rem;
-    border: 1px solid var(--ink);
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  .tag-accent {
-    background: var(--accent);
-    color: var(--paper);
-    border-color: var(--accent);
-  }
-
-  /* ── Buttons ───────────────────────────────────────────────── */
-  .btn {
+  .menubar-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.7rem 1.15rem;
-    border: 1.5px solid var(--ink);
+    gap: 0.4rem;
+    padding: 0 0.8rem;
+    white-space: nowrap;
+    cursor: default;
+  }
+  button.menubar-item,
+  a.menubar-item {
     cursor: pointer;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
-    box-shadow: 4px 4px 0 var(--ink);
   }
-  .btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--accent);
-  }
-  .btn:active {
-    transform: translate(0, 0);
-    box-shadow: 2px 2px 0 var(--ink);
-  }
-  .btn-solid {
+  /* Highlighted like a pulled-down menu title */
+  .menubar-item.is-active,
+  .menubar-item[aria-expanded='true'] {
     background: var(--ink);
     color: var(--paper);
   }
-  .btn-accent {
-    background: var(--accent);
-    color: var(--paper);
-    border-color: var(--accent);
+  @media (hover: hover) {
+    a.menubar-item:hover,
+    button.menubar-item:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
   }
-  .btn-linkedin {
-    background: #0a66c2;
-    color: #fff;
-    border-color: #0a66c2;
+  .menubar-clock {
+    margin-left: auto;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* ── Brand tiles: official logos, ink at rest → brand on hover ─ */
-  .brand-tile {
+  /* Pull-down menu */
+  .menu {
+    position: absolute;
+    top: calc(var(--menubar-h) - 1px);
+    left: 0;
+    min-width: 13rem;
+    padding: 0.25rem 0;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-family: var(--pixel);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.4rem 1rem;
+  }
+  .menu a.is-active::before {
+    content: '✓';
+    position: absolute;
+    left: 0.75rem;
+  }
+  .menu a {
     position: relative;
+  }
+  .menu a:active,
+  .menu a:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+    outline: none;
+  }
+  @media (hover: hover) {
+    .menu a:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+  .menu hr {
+    margin: 0.25rem 0;
+    border: 0;
+    border-top: 1px dotted var(--shade);
+  }
+
+  /* ── Windows ───────────────────────────────────────────────── */
+  .win {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  @media (min-width: 640px) {
+    .win {
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+  }
+
+  /* Title bar: pinstripes either side of a centred title */
+  .win-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 22px;
+    padding: 0 6px;
+    background: var(--platinum);
+    border-bottom: 1px solid var(--ink);
+    box-shadow: inset 1px 1px #fff;
+  }
+  .win-bar::before {
+    content: '';
+    position: absolute;
+    inset: 5px 6px 4px;
+    background: repeating-linear-gradient(#fff 0 1px, var(--shade) 1px 2px);
+    transition: opacity 0.12s steps(2);
+  }
+  .win-title {
+    position: relative;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 0 0.5rem;
+    background: var(--platinum);
+    font-family: var(--pixel);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 22px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .win-close,
+  .win-zoom {
+    position: relative;
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    background: var(--platinum);
+    border: 1px solid var(--ink);
+    box-shadow:
+      inset 1px 1px #fff,
+      inset -1px -1px var(--shade),
+      0 0 0 2px var(--platinum);
+  }
+  .win-zoom::after {
+    content: '';
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--ink);
+  }
+  @media (min-width: 640px) {
+    .win-bar {
+      height: 24px;
+    }
+    .win-title {
+      font-size: 14px;
+      line-height: 24px;
+    }
+  }
+
+  /* Finder-style info strip under the title bar */
+  .win-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--platinum);
+    border-bottom: 1px solid var(--ink);
+    box-shadow: inset 0 -1px var(--shade);
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* Cards are inactive windows until pointed at, then they come to the front */
+  @media (hover: hover) {
+    .win-card:not(:hover):not(:focus-visible) .win-bar::before {
+      opacity: 0;
+    }
+    .win-card:not(:hover):not(:focus-visible) .win-title {
+      color: var(--muted);
+    }
+    .win-card:not(:hover):not(:focus-visible) .win-close,
+    .win-card:not(:hover):not(:focus-visible) .win-zoom {
+      visibility: hidden;
+    }
+  }
+  /* An award's placing stays dark even while its window is inactive */
+  .win-award .win-title {
+    color: var(--ink) !important;
+    background: var(--sticky);
+    border-inline: 1px solid var(--ink);
+  }
+  /* Narrow swipe cards on phones: drop the boxes so the title has room */
+  @media (max-width: 639px) {
+    .win-card .win-close,
+    .win-card .win-zoom {
+      display: none;
+    }
+    .win-card .win-title {
+      padding: 0 0.3rem;
+      font-size: 12px;
+    }
+    .win-award .win-title {
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+  }
+  .win-card:focus {
+    outline: none;
+  }
+  .win-card:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* Inset well for pictures, like a bevelled image frame */
+  .well {
+    border: 1px solid var(--ink);
+    box-shadow:
+      inset 1px 1px var(--shade),
+      inset -1px -1px #fff;
+    background: var(--platinum);
+  }
+
+  /* ── Folder label (section headers on the desktop) ─────────── */
+  .folder-label {
+    display: inline-block;
+    padding: 0.05rem 0.55rem 0.15rem;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-family: var(--pixel);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .folder-note {
+    display: inline;
+    padding: 0.15rem 0.4rem;
+    background: var(--paper);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    line-height: 1.85;
+  }
+
+  /* ── Desktop icons (hero links) ────────────────────────────── */
+  .desk-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: 5.5rem;
+    text-align: center;
+    cursor: pointer;
+  }
+  .desk-icon-art {
     display: grid;
     place-items: center;
-    width: 66px;
-    height: 66px;
+    width: 48px;
+    height: 48px;
     color: var(--ink);
-    background: var(--card);
-    border: 1.5px solid var(--rule-strong);
-    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease,
-      box-shadow 0.2s ease;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  /* Document icon with a folded corner */
+  .desk-icon-art.is-doc {
+    width: 40px;
+    clip-path: polygon(0 0, 70% 0, 100% 24%, 100% 100%, 0 100%);
+    box-shadow: none;
+    background:
+      linear-gradient(225deg, var(--ink) 0 17%, var(--platinum) 17% 24%, transparent 24%),
+      var(--paper);
+  }
+  .desk-icon-label {
+    padding: 0 0.3rem;
+    background: var(--paper);
+    font-family: var(--pixel);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  /* Selected icon: darkened art, inverted label */
+  .desk-icon:active .desk-icon-art,
+  .desk-icon:focus-visible .desk-icon-art {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .desk-icon:active .desk-icon-label,
+  .desk-icon:focus-visible .desk-icon-label {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .desk-icon:focus-visible {
+    outline: none;
   }
   @media (hover: hover) {
-    .brand-tile:hover {
-      color: var(--brand, var(--accent));
-      border-color: var(--ink);
-      transform: translate(-3px, -3px);
-      box-shadow: 4px 4px 0 var(--ink);
+    .desk-icon:hover .desk-icon-art {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .desk-icon:hover .desk-icon-art.is-doc {
+      background:
+        linear-gradient(225deg, var(--paper) 0 17%, var(--shade) 17% 24%, transparent 24%),
+        var(--ink);
+    }
+    .desk-icon:hover .desk-icon-label {
+      background: var(--ink);
+      color: var(--paper);
     }
   }
-  .brand-tile svg {
-    width: 30px;
-    height: 30px;
-    fill: currentColor;
-    transition: transform 0.2s ease;
-  }
-  @media (hover: hover) {
-    .brand-tile:hover svg {
-      transform: scale(1.08);
-    }
+  .desk-icon:active .desk-icon-art.is-doc,
+  .desk-icon:focus-visible .desk-icon-art.is-doc {
+    background:
+      linear-gradient(225deg, var(--paper) 0 17%, var(--shade) 17% 24%, transparent 24%),
+      var(--ink);
   }
 
-  /* ── Certificate cards (brand-themed per issuer) ───────────── */
-  .cert-card {
+  /* ── "About This Computer" usage bars (hero stats) ─────────── */
+  .meter {
+    height: 12px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+  }
+  .meter > span {
     display: block;
-    border: 1.5px solid;
-    border-left-width: 4px;
-    border-left-color: var(--brand);
-    padding: 0.95rem 1.15rem 1.05rem;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .cert-card:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 6px 6px 0 var(--brand);
-  }
-  .cert-card:focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
-  }
-  .cert-issuer {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    opacity: 0.75;
-  }
-  .cert-date {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.66rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    opacity: 0.65;
-  }
-  .cert-title {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 700;
-    font-size: 1.14rem;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    margin-top: 0.65rem;
-    text-wrap: balance;
-  }
-  .cert-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 0.7rem;
-  }
-  .cert-chip {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.58rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 0.14rem 0.45rem;
-    border: 1px solid var(--brand);
-    color: var(--brand);
-  }
-  .cert-verify {
-    display: inline-flex;
-    align-items: center;
-    margin-top: 0.85rem;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--brand);
+    height: 100%;
+    background: var(--accent);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.35);
   }
 
-  /* ── Terminal: one tab per entry, the command types itself ──────── */
+  /* ── Platinum push button ──────────────────────────────────── */
+  .pbtn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--platinum);
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    box-shadow:
+      inset 1px 1px #fff,
+      inset -1px -1px var(--shade);
+  }
+  .pbtn:active {
+    background: var(--shade);
+    box-shadow:
+      inset 1px 1px var(--ink-soft),
+      inset -1px -1px var(--platinum-2);
+  }
+
+  /* ── Tags: tiny platinum labels ────────────────────────────── */
+  .tag {
+    padding: 0.05rem 0.4rem;
+    border: 1px solid var(--ink);
+    background: var(--platinum);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  /* ── Terminal windows (Experience / Education) ─────────────── */
   .tt {
-    --t-bg: #141009;
-    --t-bar: #1e1810;
-    --t-fg: #f5efe0;
-    --t-dim: #a89e83;
-    --t-body: #e2dac5;
-    --t-user: #a9c97a;
-    --t-path: #7fb0cf;
-    --t-amber: #e6b24a;
-    background: var(--t-bg);
+    --t-fg: #000;
+    --t-dim: #555;
+    --t-body: #1a1a1a;
+    --t-user: #006b1b;
+    --t-path: #2a2aa8;
+    --t-amber: #7a4a00;
+    background: var(--paper);
     color: var(--t-fg);
-    border: 1.5px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
-    font-family: 'Space Mono', ui-monospace, monospace;
-    font-size: 0.74rem;
-    line-height: 1.55;
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
   }
   @media (min-width: 640px) {
     .tt {
-      font-size: 0.84rem;
-      box-shadow: 7px 7px 0 var(--ink);
+      font-size: 0.9rem;
+      box-shadow: 3px 3px 0 var(--ink);
     }
   }
 
-  /* Title bar */
-  .tt-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem 0.8rem;
-    background: var(--t-bar);
-    color: var(--t-dim);
-    font-size: 0.56rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .tt-dots {
-    display: inline-flex;
-    gap: 0.35rem;
-  }
-  .tt-dots i {
-    width: 0.55rem;
-    height: 0.55rem;
-    border: 1px solid rgba(236, 229, 212, 0.35);
-  }
-  .tt-dots i:first-child {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-  .tt-bar-title {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  .tt-bar-count {
-    flex-shrink: 0;
-  }
-  @media (min-width: 640px) {
-    .tt-bar {
-      padding: 0.55rem 1.1rem;
-      font-size: 0.64rem;
-    }
-  }
-
-  /* Tabs */
+  /* Tabs (only when an entry list isn't stacked) */
   .tt-tabs {
     display: flex;
     overflow-x: auto;
-    background: var(--t-bar);
-    border-bottom: 1px solid rgba(236, 229, 212, 0.12);
+    padding: 0.4rem 0.6rem 0;
+    gap: 0.25rem;
+    background: var(--platinum);
+    border-bottom: 1px solid var(--ink);
     scrollbar-width: none;
   }
   .tt-tabs::-webkit-scrollbar {
@@ -400,61 +526,36 @@
     align-items: center;
     gap: 0.45rem;
     flex-shrink: 0;
-    padding: 0.5rem 0.85rem;
-    border-right: 1px solid rgba(236, 229, 212, 0.1);
-    color: var(--t-dim);
+    margin-bottom: -1px;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--ink);
+    border-radius: 5px 5px 0 0;
+    background: var(--platinum-2);
+    color: var(--ink-soft);
     font: inherit;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     white-space: nowrap;
-    transition: color 0.2s ease, background 0.2s ease;
   }
   .tt-tab img {
     width: 1rem;
     height: 1rem;
-    border-radius: 3px;
-    background: #fff;
     object-fit: cover;
   }
-  /* Full horizontal logos keep their shape on the tab */
   .tt-tab img.is-wide {
     width: auto;
-    height: 1rem;
-    padding: 0 0.15rem;
     object-fit: contain;
   }
   .tt-tab.is-active {
-    background: var(--t-bg);
-    color: var(--t-fg);
-  }
-  /* Accent rule on the open tab */
-  .tt-tab.is-active::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: var(--accent);
-  }
-  .tt-tab:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
-  }
-  @media (hover: hover) {
-    .tt-tab:not(.is-active):hover {
-      color: var(--t-fg);
-      background: rgba(236, 229, 212, 0.05);
-    }
+    background: var(--paper);
+    border-bottom-color: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
   }
   .tt-live {
     width: 0.4rem;
     height: 0.4rem;
     border-radius: 999px;
     background: var(--accent);
-  }
-  @media (min-width: 640px) {
-    .tt-tab {
-      padding: 0.6rem 1.1rem;
-      font-size: 0.74rem;
-    }
   }
 
   /* Body */
@@ -473,6 +574,7 @@
   }
   .tt-user {
     color: var(--t-user);
+    font-weight: 700;
   }
   .tt-path {
     color: var(--t-path);
@@ -482,12 +584,12 @@
   }
   .tt-cursor {
     display: inline-block;
-    width: 0.55ch;
+    width: 0.6ch;
     height: 1.05em;
     margin-left: 1px;
-    background: var(--accent);
+    background: var(--ink);
     transform: translateY(0.18em);
-    animation: tt-blink 1.1s steps(1) infinite;
+    animation: tt-blink 1s steps(1) infinite;
   }
   @keyframes tt-blink {
     50% {
@@ -504,17 +606,15 @@
     grid-area: 1 / 1;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.2s steps(3);
   }
   .tt-panel.is-active {
     visibility: visible;
   }
   .tt-panel.is-shown {
     opacity: 1;
-    transform: none;
   }
-  /* Stacked: every entry in one window, split by a dashed rule */
+  /* Stacked: every entry in one window, split by a dotted rule */
   .tt-stack.is-list {
     display: flex;
     flex-direction: column;
@@ -522,13 +622,13 @@
   .tt-stack.is-list .tt-panel + .tt-panel {
     margin-top: 0.9rem;
     padding-top: 0.9rem;
-    border-top: 1px dashed rgba(255, 255, 255, 0.16);
+    border-top: 1px dotted var(--shade);
     transition-delay: 0.12s;
   }
   @media (min-width: 1024px) {
     .tt-stack.is-list .tt-panel + .tt-panel {
-      margin-top: 1.4rem;
-      padding-top: 1.4rem;
+      margin-top: 1.3rem;
+      padding-top: 1.3rem;
     }
   }
 
@@ -545,15 +645,14 @@
     width: 2.25rem;
     height: 2.25rem;
     overflow: hidden;
-    border-radius: 6px;
     background: #fff;
+    border: 1px solid var(--ink);
   }
   .tt-logo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  /* Wide tile for full logos (mark + name) */
   .tt-logo.is-wide {
     width: auto;
     padding: 0.2rem 0.45rem;
@@ -571,47 +670,46 @@
   }
   @media (min-width: 1024px) {
     .tt-logo.is-wide img {
-      height: 3.2rem;
+      height: 3rem;
     }
   }
   /* What was done there: secondary line under the school / company */
   .tt-title {
     color: var(--t-path);
-    font-weight: 500;
-    font-size: 0.74rem;
+    font-weight: 400;
+    font-size: 0.8rem;
     line-height: 1.3;
   }
   .tt-meta {
     margin-top: 0.15rem;
-    font-size: 0.66rem;
+    font-size: 0.74rem;
   }
   /* School / company: the headline of each entry */
   .tt-orgline {
     margin-bottom: 0.15rem;
+    font-family: var(--pixel);
     font-weight: 700;
-    font-size: 0.92rem;
-    line-height: 1.25;
+    font-size: 1rem;
+    line-height: 1.2;
   }
   @media (min-width: 640px) {
     .tt-orgline {
-      font-size: 1.08rem;
+      font-size: 1.2rem;
     }
   }
   @media (min-width: 1024px) {
     .tt-orgline {
       margin-bottom: 0.25rem;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
     }
   }
   .tt-org {
     color: var(--t-fg);
   }
-  /* The organisation name opens the institution's website */
   a.tt-org {
     text-decoration: underline;
     text-decoration-color: transparent;
-    text-underline-offset: 2px;
-    transition: text-decoration-color 0.15s ease;
+    text-underline-offset: 3px;
   }
   @media (hover: hover) {
     a.tt-org:hover {
@@ -619,7 +717,7 @@
     }
   }
   .tt-link:focus-visible {
-    outline: 2px solid var(--t-path);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
   .tt-when {
@@ -627,13 +725,13 @@
   }
   .tt-status {
     flex-shrink: 0;
-    padding: 0.1rem 0.45rem;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-size: 0.56rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--ink);
+    background: var(--sticky);
+    color: var(--ink);
+    font-family: var(--pixel);
+    font-size: 0.72rem;
+    font-weight: 600;
   }
   @media (min-width: 640px) {
     .tt-logo {
@@ -641,14 +739,14 @@
       height: 2.75rem;
     }
     .tt-title {
-      font-size: 0.85rem;
+      font-size: 0.92rem;
     }
     .tt-meta {
-      font-size: 0.74rem;
+      font-size: 0.82rem;
     }
     .tt-status {
       margin-left: auto;
-      font-size: 0.6rem;
+      font-size: 0.8rem;
     }
   }
 
@@ -666,11 +764,10 @@
     padding-left: 1.2rem;
   }
   .tt-points li::before {
-    content: '+';
+    content: '▸';
     position: absolute;
-    left: 0.15rem;
+    left: 0.1rem;
     color: var(--accent);
-    font-weight: 700;
   }
   /* Phones: keep each line of output short */
   @media (max-width: 639px) {
@@ -694,15 +791,13 @@
     gap: 0.4rem 1rem;
     margin-top: 0.7rem;
     color: var(--t-dim);
-    font-size: 0.66rem;
+    font-size: 0.72rem;
   }
   .tt-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.6rem;
+    font-size: 0.72rem;
   }
   .tt-ok {
     color: var(--t-user);
@@ -712,66 +807,40 @@
     width: auto;
   }
   @media (min-width: 640px) {
-    .tt-foot {
-      font-size: 0.72rem;
+    .tt-foot,
+    .tt-badge {
+      font-size: 0.8rem;
     }
     .tt-badge img {
       height: 17px;
     }
   }
 
-  /* Desktop: full-size terminal, like a real window */
+  /* Desktop: full-size document window */
   @media (min-width: 1024px) {
     .tt {
-      font-size: 0.95rem;
-      line-height: 1.65;
-      box-shadow: 8px 8px 0 var(--ink);
-    }
-    .tt-bar {
-      gap: 0.75rem;
-      padding: 0.7rem 1.4rem;
-      font-size: 0.7rem;
-    }
-    .tt-dots {
-      gap: 0.45rem;
-    }
-    .tt-dots i {
-      width: 0.7rem;
-      height: 0.7rem;
-    }
-    .tt-tab {
-      gap: 0.6rem;
-      padding: 0.75rem 1.5rem;
-      font-size: 0.85rem;
-    }
-    .tt-tab img {
-      width: 1.25rem;
-      height: 1.25rem;
+      font-size: 1rem;
+      line-height: 1.6;
     }
     .tt-body {
-      padding: 1.5rem 1.8rem 1.4rem;
+      padding: 1.4rem 1.8rem 1.3rem;
     }
     .tt-stack {
-      margin: 1.1rem 0 1.1rem;
+      margin: 1rem 0;
     }
     .tt-head {
       gap: 0.6rem 1rem;
     }
     .tt-logo {
-      width: 3.6rem;
-      height: 3.6rem;
-      border-radius: 8px;
+      width: 3.4rem;
+      height: 3.4rem;
     }
     .tt-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
     }
     .tt-meta {
       margin-top: 0.3rem;
-      font-size: 0.85rem;
-    }
-    .tt-status {
-      font-size: 0.68rem;
-      padding: 0.2rem 0.6rem;
+      font-size: 0.92rem;
     }
     .tt-text,
     .tt-points {
@@ -783,10 +852,10 @@
     }
     .tt-foot {
       margin-top: 1rem;
-      font-size: 0.82rem;
+      font-size: 0.9rem;
     }
     .tt-badge {
-      font-size: 0.7rem;
+      font-size: 0.9rem;
     }
     .tt-badge img {
       height: 22px;
@@ -799,205 +868,62 @@
     }
     .tt-panel {
       transition: none;
-      transform: none;
     }
   }
 
   @media (max-width: 639px) {
-    /* Shared page rhythm and type */
     .section {
-      padding: 3rem 0;
-      scroll-margin-top: 70px;
+      padding: 2.5rem 0;
     }
-    .lede {
-      font-size: 1.05rem;
-      line-height: 1.45;
-    }
-    .dropcap::first-letter {
-      font-size: 3.4rem;
-      padding: 0.3rem 0.45rem 0 0;
-    }
-    .btn {
-      gap: 0.35rem;
-      font-size: 0.68rem;
-      letter-spacing: 0.05em;
-      padding: 0.55rem 0.6rem;
-      box-shadow: 3px 3px 0 var(--ink);
-    }
-
-    /* Skills: smaller logos so the grid fits six across */
-    .brand-tile {
-      width: 46px;
-      height: 46px;
-    }
-    .brand-tile svg {
-      width: 22px;
-      height: 22px;
-    }
-  }
-
-  /* Live-status blip */
-  .live-dot {
-    position: relative;
-    display: inline-flex;
-    height: 0.5rem;
-    width: 0.5rem;
-  }
-  .live-dot::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    background: var(--accent);
-    opacity: 0.6;
-    animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-  .live-dot::after {
-    content: '';
-    position: relative;
-    height: 0.5rem;
-    width: 0.5rem;
-    border-radius: 9999px;
-    background: var(--accent);
-  }
-  @keyframes live-ping {
-    75%,
-    100% {
-      transform: scale(2.2);
-      opacity: 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .live-dot::before {
-      animation: none;
-    }
-  }
-
-  /* ── Editorial link underline ──────────────────────────────── */
-  .link-underline {
-    background-image: linear-gradient(var(--accent), var(--accent));
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 0% 2px;
-    transition: background-size 0.25s ease;
-  }
-  .link-underline:hover {
-    background-size: 100% 2px;
   }
 }
 
-/* ── View Transitions (Spotlight) ────────────────────────────── */
-@media (prefers-reduced-motion: no-preference) {
-  /* The accent tab-fill morphs its box as it slides between records */
-  ::view-transition-group(active-record) {
-    animation-duration: 0.36s;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  /* The feature stage swaps content with a soft vertical crossfade */
-  ::view-transition-old(record-stage),
-  ::view-transition-new(record-stage) {
-    animation-duration: 0.4s;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    mix-blend-mode: normal;
-  }
-  ::view-transition-old(record-stage) {
-    animation-name: stage-out;
-  }
-  ::view-transition-new(record-stage) {
-    animation-name: stage-in;
-  }
+/* ── Black-and-white monitor photos: colour on hover / tap ────── */
+.mono-photo {
+  filter: grayscale(1) contrast(1.1);
+  transition: filter 0.2s steps(3);
 }
-@keyframes stage-out {
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
-@keyframes stage-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-/* ── Halftone print portrait ─────────────────────────────────── */
-.halftone {
+.mono-photo-wrap {
   position: relative;
-  filter: grayscale(1) contrast(1.05);
-  transition: filter 0.5s ease;
 }
-.halftone img {
-  transition: transform 0.5s ease;
-}
-.halftone::after {
+/* Fine dot screen over the picture, like a low-res display */
+.mono-photo-wrap::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(var(--ink) 22%, transparent 23%);
-  background-size: 4px 4px;
-  mix-blend-mode: screen;
-  opacity: 0.28;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.55) 30%, transparent 31%);
+  background-size: 3px 3px;
+  opacity: 0.35;
   pointer-events: none;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.2s steps(3);
 }
-/* Reveal full colour (and drop the print dots) on hover */
 @media (hover: hover) {
-  .halftone:hover {
-    filter: grayscale(0) contrast(1);
+  .group:hover .mono-photo,
+  .mono-photo-wrap:hover .mono-photo {
+    filter: none;
   }
-  .halftone:hover img {
-    transform: scale(1.04);
-  }
-  .halftone:hover::after {
+  .group:hover .mono-photo-wrap::after,
+  .mono-photo-wrap:hover::after {
     opacity: 0;
   }
 }
-
-/* ── Paper grain overlay ─────────────────────────────────────── */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.group:focus .mono-photo,
+.mono-photo-wrap:focus .mono-photo {
+  filter: none;
+}
+.group:focus .mono-photo-wrap::after,
+.mono-photo-wrap:focus::after {
+  opacity: 0;
+}
+.mono-photo-wrap:focus {
+  outline: none;
 }
 
-/* Faint vertical column rules for print texture */
-.column-rules {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent,
-    transparent calc(20% - 1px),
-    var(--rule) calc(20% - 1px),
-    var(--rule) 20%
-  );
-  opacity: 0.4;
-  mask-image: linear-gradient(180deg, transparent 0, #000 15%, #000 85%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 15%, #000 85%, transparent 100%);
-}
-
-/* ── Scroll progress (ink bar) ───────────────────────────────── */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 4px;
-  width: 0%;
-  z-index: 100;
-  background: var(--accent);
-}
-
-/* ── Ticker ──────────────────────────────────────────────────── */
+/* ── Stack strip (scrolling list of tools) ───────────────────── */
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker 30s linear infinite;
+  animation: ticker 40s linear infinite;
 }
 .ticker-track:hover {
   animation-play-state: paused;
@@ -1018,42 +944,47 @@
   .ticker-track {
     animation: none;
   }
-  .print-card:hover,
-  .btn:hover {
-    transform: none;
-  }
 }
 
-/* ── Tap feedback on touch screens ───────────────────────────────
-   Hover effects are mouse-only so scrolling never triggers them; a tap
-   focuses the element instead and shows the same effect. */
-.print-card:focus,
-.brand-tile:focus,
-.halftone:focus {
-  outline: none;
+/* ── Start-up greeting ───────────────────────────────────────── */
+.hello-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2rem;
+  padding: 1.5rem;
+  color: var(--ink);
+  /* Fine platinum dither, the grey of a machine starting up */
+  background-color: var(--platinum);
+  background-image: conic-gradient(#d2d2d2 25%, #e2e2e2 0 50%, #d2d2d2 0 75%, #e2e2e2 0);
+  background-size: 2px 2px;
+  cursor: pointer;
 }
-.print-card:focus-visible,
-.brand-tile:focus-visible,
-.halftone:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+.hello-word {
+  width: min(560px, 86vw);
+  height: auto;
+  overflow: visible;
 }
-.print-card:focus {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0 var(--accent);
+.hello-boot {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-size: 15px;
+  font-weight: 600;
 }
-.brand-tile:focus {
-  color: var(--brand, var(--accent));
-  border-color: var(--ink);
-  transform: translate(-3px, -3px);
-  box-shadow: 4px 4px 0 var(--ink);
+.hello-meter {
+  width: min(240px, 60vw);
 }
-.halftone:focus {
-  filter: grayscale(0) contrast(1);
+.hello-meter > span {
+  width: 0;
 }
-.halftone:focus img {
-  transform: scale(1.04);
-}
-.halftone:focus::after {
-  opacity: 0;
+.hello-skip {
+  position: absolute;
+  bottom: 1.5rem;
+  font-size: 13px;
+  color: var(--muted);
 }
