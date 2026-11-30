@@ -14,7 +14,7 @@ export function Projects() {
           standfirst={ui.sections.projects.standfirst}
         />
 
-        <div className="-mx-[4vw] flex snap-x snap-mandatory scroll-px-[4vw] gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[4vw] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-3">
+        <div className="-mx-[4vw] flex snap-x snap-mandatory scroll-px-[4vw] gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-[4vw] pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {projects.map((project) => (
             <a
               key={project.name}
@@ -35,7 +35,7 @@ export function Projects() {
                   style={{ objectFit: project.fit ?? 'cover' }}
                 />
               </div>
-              <div className="flex min-h-[8.2rem] flex-1 flex-col p-2.5 sm:min-h-0 sm:p-4 lg:min-h-[13.75rem]">
+              <div className="flex h-[8.2rem] flex-none flex-col overflow-hidden p-2.5 sm:flex-1 sm:h-auto sm:min-h-[17rem] sm:overflow-visible sm:p-4 lg:min-h-[13.75rem]">
                 <p className="line-clamp-5 min-h-[6.6em] flex-1 text-[12px] leading-snug text-ink-soft sm:line-clamp-none sm:min-h-0 sm:text-[0.95rem] sm:leading-normal">
                   {project.desc}
                 </p>

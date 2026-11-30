@@ -46,7 +46,7 @@ export function Hackathons() {
                   )}
                 />
               </div>
-              <div className="flex min-h-[8.2rem] flex-1 flex-col p-2.5 sm:min-h-0 sm:p-4 lg:min-h-[13.75rem]">
+              <div className="flex h-[8.2rem] flex-none flex-col overflow-hidden p-2.5 sm:flex-1 sm:h-auto sm:min-h-[17rem] sm:overflow-visible sm:p-4 lg:min-h-[13.75rem]">
                 <h3 className="pixel min-h-[2.4em] break-words text-[0.95rem] font-bold leading-tight sm:min-h-0 sm:text-[1.3rem]">
                   {item.title}
                 </h3>
