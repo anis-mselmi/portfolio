@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { NAV_ITEMS, cx } from '../lib/utils';
+import { Ambience } from '../lib/ambience';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useContent } from '../i18n/content';
 
@@ -13,6 +14,53 @@ function DiskMark() {
       <path fill="var(--paper)" d="M4 2h7v4H4zM3 9h10v5H3z" />
       <path fill="currentColor" d="M8 3h2v2H8zM4 10h8v1H4zM4 12h6v1H4z" />
     </svg>
+  );
+}
+
+/** Pixel speaker: sound waves while playing, a cross while silent. */
+function SpeakerIcon({ on }: { on: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden>
+      <path fill="currentColor" d="M1 5h3l4-4h1v14H8l-4-4H1z" />
+      {on ? (
+        <path fill="currentColor" d="M11 6h1v4h-1zM13 4h1v8h-1zM12 5h1v1h-1zM12 10h1v1h-1z" />
+      ) : (
+        <path
+          fill="currentColor"
+          d="M10 5h1v1h-1zM11 6h1v1h-1zM12 7h1v2h-1zM13 6h1v1h-1zM14 5h1v1h-1zM11 9h1v1h-1zM10 10h1v1h-1zM13 9h1v1h-1zM14 10h1v1h-1z"
+        />
+      )}
+    </svg>
+  );
+}
+
+/** Menu bar speaker that plays and stops the generated ambient loop. */
+function SoundButton() {
+  const [on, setOn] = useState(false);
+  const player = useRef<Ambience | null>(null);
+
+  // Stop the music if the page goes away mid-play.
+  useEffect(() => () => player.current?.stop(), []);
+
+  const toggle = () => {
+    // Created on the first press: browsers only allow sound after a click.
+    player.current ??= new Ambience();
+    if (on) player.current.stop();
+    else void player.current.start();
+    setOn(!on);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={on}
+      aria-label={on ? 'Stop the music' : 'Play underwater ambient music'}
+      title={on ? 'Stop the music' : 'Play music'}
+      className="menubar-item menubar-sound"
+    >
+      <SpeakerIcon on={on} />
+    </button>
   );
 }
 
@@ -118,6 +166,7 @@ export function Navbar() {
         ))}
       </nav>
 
+      <SoundButton />
       <span className="menubar-item menubar-clock" aria-label={`${day} ${time}`}>
         <span className="hidden sm:inline">{day}&nbsp;</span>
         {time}

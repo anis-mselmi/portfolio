@@ -37,7 +37,7 @@ const prefersLessMotion = () =>
 
 /**
  * Start-up greeting shown once per visit: "hello" writes itself, a progress
- * bar fills, then the screen clears to the desktop. Any click or key skips it.
+ * bar fills, then the screen clears to the desktop. It always plays through.
  * Calls onDone when the desktop is visible.
  */
 export function Hello({ onDone }: { onDone: () => void }) {
@@ -56,12 +56,9 @@ export function Hello({ onDone }: { onDone: () => void }) {
     const root = document.documentElement;
     root.style.overflow = 'hidden';
     const timer = window.setTimeout(() => setShow(false), HOLD_MS);
-    const skip = () => setShow(false);
-    window.addEventListener('keydown', skip);
     return () => {
       root.style.overflow = '';
       window.clearTimeout(timer);
-      window.removeEventListener('keydown', skip);
     };
   }, [show]);
 
@@ -72,7 +69,6 @@ export function Hello({ onDone }: { onDone: () => void }) {
           key="hello"
           className="hello-screen"
           aria-hidden
-          onClick={() => setShow(false)}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.32, ease: (t: number) => Math.ceil(t * 4) / 4 }}
         >
@@ -102,7 +98,6 @@ export function Hello({ onDone }: { onDone: () => void }) {
               />
             </span>
           </div>
-          <span className="hello-skip pixel">Click anywhere to skip</span>
         </motion.div>
       )}
     </AnimatePresence>

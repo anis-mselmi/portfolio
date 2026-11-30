@@ -12,7 +12,6 @@ const TOTAL_CERTS = 24;
 // Headline counts; the sections below show only a selection.
 const TOTAL_WINS = 10;
 const TOTAL_PROJECTS = 8;
-const MAX_STAT = Math.max(TOTAL_CERTS, TOTAL_WINS, TOTAL_PROJECTS);
 
 /** Low frame-rate easing: the window grows in a few hard steps, like a 90s zoom. */
 const stepped = (n: number) => (t: number) => Math.min(1, Math.ceil(t * n) / n);
@@ -57,18 +56,18 @@ export function Hero({ ready = true }: { ready?: boolean }) {
                 {ui.hero.lede}
               </p>
 
-              {/* Usage chart, like "About This Computer" */}
-              <div className="mt-6 grid gap-2.5 border-t border-ink pt-4 sm:mt-7">
-                <Stat end={TOTAL_CERTS} suffix="+" label={ui.hero.statCerts} share={TOTAL_CERTS / MAX_STAT} />
-                <Stat end={TOTAL_WINS} suffix="+" label={ui.hero.statWins} share={TOTAL_WINS / MAX_STAT} />
-                <Stat end={TOTAL_PROJECTS} suffix="+" label={ui.hero.statProjects} share={TOTAL_PROJECTS / MAX_STAT} />
+              {/* Three keyboard keys */}
+              <div className="mt-6 flex justify-center gap-3 border-t border-ink pb-2 pt-5 sm:mt-7 sm:justify-start sm:gap-4">
+                <Stat end={TOTAL_CERTS} suffix="+" label={ui.hero.statCerts} />
+                <Stat end={TOTAL_WINS} suffix="+" label={ui.hero.statWins} />
+                <Stat end={TOTAL_PROJECTS} suffix="+" label={ui.hero.statProjects} />
               </div>
             </div>
 
-            {/* Portrait on a black-and-white monitor; a tap or hover shows colour */}
-            <figure className="well mx-auto w-full max-w-[11.5rem] self-start p-1.5 sm:max-w-none">
-              <div className="mono-photo-wrap overflow-hidden border border-ink" tabIndex={0} aria-label="Anis Mselmi">
-                <img src={HERO_IMG} alt="Anis Mselmi" className="mono-photo block w-full object-cover" loading="eager" />
+            {/* Portrait, always in full colour */}
+            <figure className="well mx-auto w-full max-w-[14.5rem] self-start p-1.5 sm:max-w-none">
+              <div className="overflow-hidden border border-ink">
+                <img src={HERO_IMG} alt="Anis Mselmi" className="block w-full object-cover" loading="eager" />
               </div>
             </figure>
           </div>
