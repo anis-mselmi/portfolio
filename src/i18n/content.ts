@@ -428,10 +428,10 @@ function buildBundle(lang: Lang) {
         ),
       },
       hackathons: {
-        title: t('Recognition Earned', 'Distinctions obtenues'),
+        title: t('Top Achievements', 'Meilleures distinctions'),
         standfirst: t(
-          'Competition podiums, hands-on leadership, and technology built to serve real communities.',
-          'Podiums en compétition, leadership sur le terrain et technologies au service de vraies communautés.'
+          'My best results, hand-picked from 10+ wins: podium finishes and selective competitions.',
+          'Mes meilleurs résultats, choisis parmi plus de 10 victoires : podiums et compétitions sélectives.'
         ),
       },
       languages: {
@@ -487,6 +487,7 @@ function buildBundle(lang: Lang) {
     education: {
       current: t('In progress', 'En cours'),
       accredited: t('Accredited', 'Accrédité'),
+      honors: t('With honors', 'Avec mention'),
       eurAce: t('EUR-ACE® accredited engineering programme', 'Formation d’ingénieur accréditée EUR-ACE®'),
     },
     experience: {

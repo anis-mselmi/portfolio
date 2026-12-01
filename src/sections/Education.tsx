@@ -34,6 +34,8 @@ export function Education() {
       current: i === 0,
       url: school?.url,
       logo: school && { src: school.logo, alt: item.school },
+      // The Baccalauréat was earned with honors.
+      honor: /lumi[eè]res/i.test(item.school) ? ui.education.honors : undefined,
       // École Polytechnique's engineering programme is EUR-ACE accredited.
       badge: /polytechnique/i.test(item.school)
         ? {

@@ -19,6 +19,8 @@ export interface TermEntry {
   badge?: { src: string; alt: string; label: string };
   /** Website the organisation name links to. */
   url?: string;
+  /** Distinction shown as a gold seal next to the organisation name, e.g. "With honors". */
+  honor?: string;
 }
 
 const TYPE_MS = 28;
@@ -192,6 +194,7 @@ export function TerminalTabs({
                     ) : (
                       <span className="tt-org">{e.org}</span>
                     )}
+                    {e.honor && <span className="tt-honor">★ {e.honor}</span>}
                   </p>
                   <h3 className="tt-title">{e.title}</h3>
                   <p className="tt-meta">

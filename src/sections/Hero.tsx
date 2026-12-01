@@ -4,7 +4,6 @@ import { PROFILE } from '../data/content';
 import { assetUrl, cx } from '../lib/utils';
 import { Stat } from '../components/Stat';
 import { WinBar } from '../components/WinBar';
-import { clickSound } from '../lib/keyclick';
 import { useContent } from '../i18n/content';
 
 const HERO_IMG = assetUrl('/assets/images/profile/anis.jpg');
@@ -89,7 +88,6 @@ export function Hero({ ready = true }: { ready?: boolean }) {
               {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
               variants={{ hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: 0.01 } } }}
               className="desk-icon"
-              {...clickSound}
             >
               <span className={cx('desk-icon-art', doc && 'is-doc')}>
                 <Icon size={doc ? 20 : 24} strokeWidth={2} />
