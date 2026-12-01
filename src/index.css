@@ -1003,6 +1003,8 @@
   --key-side: #b9b2a1;
   --key-edge: #5e584b;
   display: grid;
+  cursor: pointer;
+  touch-action: manipulation;
   width: 4rem;
   aspect-ratio: 1;
   border: 1px solid var(--key-edge);

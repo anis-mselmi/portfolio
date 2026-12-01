@@ -1,12 +1,10 @@
 import type { CSSProperties } from 'react';
-import { BrainCircuit, MessageSquareCode, type LucideIcon } from 'lucide-react';
 import {
-  siApacheairflow,
   siDocker,
+  siFastapi,
   siGit,
-  siGithubactions,
+  siGithub,
   siHuggingface,
-  siLangchain,
   siLinux,
   siNvidia,
   siOllama,
@@ -17,44 +15,39 @@ import {
   siPytorch,
   siScikitlearn,
   siSpringboot,
+  siStreamlit,
   siTensorflow,
   type SimpleIcon,
 } from 'simple-icons';
 import { useContent } from '../i18n/content';
 
-/** Each skill with its logo: the tool's own mark, or the tool used for it. */
-const ITEMS: Array<{ label: string; icon: SimpleIcon | LucideIcon }> = [
+/** Each tool with its own official logo, named exactly as the logo. */
+const ITEMS: Array<{ label: string; icon: SimpleIcon }> = [
   { label: 'Java', icon: siOpenjdk },
   { label: 'Python', icon: siPython },
-  { label: 'Machine Learning', icon: BrainCircuit },
-  { label: 'RAG pipelines', icon: siLangchain },
-  { label: 'LLMs', icon: siOllama },
+  { label: 'Ollama', icon: siOllama },
   { label: 'PyTorch', icon: siPytorch },
-  { label: 'Deep Learning', icon: siTensorflow },
+  { label: 'TensorFlow', icon: siTensorflow },
+  { label: 'OpenCV', icon: siOpencv },
   { label: 'Docker', icon: siDocker },
-  { label: 'CI/CD', icon: siGithubactions },
   { label: 'Linux', icon: siLinux },
   { label: 'Git', icon: siGit },
+  { label: 'GitHub', icon: siGithub },
   { label: 'Spring Boot', icon: siSpringboot },
-  { label: 'Computer Vision', icon: siOpencv },
+  { label: 'FastAPI', icon: siFastapi },
+  { label: 'Streamlit', icon: siStreamlit },
   { label: 'scikit-learn', icon: siScikitlearn },
-  { label: 'SQL', icon: siPostgresql },
-  { label: 'Data Engineering', icon: siApacheairflow },
-  { label: 'Prompt Engineering', icon: MessageSquareCode },
-  { label: 'CUDA', icon: siNvidia },
-  { label: 'Transformers', icon: siHuggingface },
+  { label: 'PostgreSQL', icon: siPostgresql },
+  { label: 'NVIDIA CUDA', icon: siNvidia },
+  { label: 'Hugging Face', icon: siHuggingface },
 ];
 
-function Logo({ icon }: { icon: SimpleIcon | LucideIcon }) {
-  if ('path' in icon) {
-    return (
-      <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-[18px] sm:w-[18px]" fill="currentColor" aria-hidden>
-        <path d={icon.path} />
-      </svg>
-    );
-  }
-  const Icon = icon;
-  return <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2.2} aria-hidden />;
+function Logo({ icon }: { icon: SimpleIcon }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-[18px] sm:w-[18px]" fill="currentColor" aria-hidden>
+      <path d={icon.path} />
+    </svg>
+  );
 }
 
 /** A platinum strip of tool logos, like a control strip at the screen edge. */
@@ -74,8 +67,8 @@ export function Ticker() {
                 // The copy that makes the loop seamless is hidden from screen readers.
                 aria-hidden={i >= ITEMS.length || undefined}
                 title={label}
-                className="ticker-logo flex shrink-0 items-center gap-1.5 px-3 font-mono text-[0.74rem] sm:gap-2 sm:px-4 sm:text-[0.82rem]"
-                style={'hex' in icon ? ({ '--brand': `#${icon.hex}` } as CSSProperties) : undefined}
+                className="ticker-logo flex shrink-0 items-center whitespace-nowrap gap-1.5 px-3 font-mono text-[0.74rem] sm:gap-2 sm:px-4 sm:text-[0.82rem]"
+                style={{ '--brand': `#${icon.hex}` } as CSSProperties}
               >
                 <Logo icon={icon} />
                 <span>{label}</span>

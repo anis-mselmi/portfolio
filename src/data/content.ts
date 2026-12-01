@@ -18,8 +18,8 @@ export const PROFILE: Profile = {
   email: 'anismselmi490@gmail.com',
   github: 'https://github.com/anis-mselmi',
   linkedin: 'https://www.linkedin.com/in/anis-mselmi/',
-  // Read-only Google Drive view link. Edit the Doc in place — the link stays the same.
-  cv: 'https://docs.google.com/document/d/1xWY5GQe9aXmcVKnHEvEuuF1BacYiZBB_nB13NWiQdlg/preview',
+  // The PDF in public/; replace that file to update the résumé.
+  cv: '/Anis_Mselmi_CV.pdf',
 };
 
 export const ROLE_WORDS = [
