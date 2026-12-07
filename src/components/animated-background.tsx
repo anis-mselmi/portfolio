@@ -149,8 +149,7 @@ const AnimatedBackground = () => {
     // The keyboard and bongo cat would cover the text here, so fade them out.
     const fade = (opacity: number) => gsap.to(splineApp.canvas, { opacity, duration: 0.4 });
     ScrollTrigger.create({
-      trigger: "#education",
-      endTrigger: "#achievements",
+      trigger: "#achievements",
       start: "top 60%",
       end: "bottom 40%",
       onToggle: ({ isActive }) => fade(isActive ? 0 : 1),

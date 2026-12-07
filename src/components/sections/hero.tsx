@@ -11,7 +11,6 @@ import {
 import { usePreloader } from '../preloader';
 import { BlurIn, BoxReveal } from '../reveal-animations';
 import ScrollDownIcon from '../scroll-down-icon';
-import Image from 'next/image';
 import { SiGithub, SiLinkedin } from 'react-icons/si';
 import { config } from '@/data/config';
 
@@ -35,14 +34,6 @@ const HeroSection = () => {
 						<div className="flex flex-col">
 							<div>
 								<BlurIn delay={0.7}>
-									<Image
-										src="/assets/anis.jpg"
-										alt={config.author}
-										width={192}
-										height={192}
-										priority
-										className="h-20 w-20 md:h-24 md:w-24 rounded-full object-cover"
-									/>
 									<p
 										className={cn(
 											'md:self-start mt-4 font-thin text-md text-slate-500 dark:text-zinc-400',
@@ -60,7 +51,7 @@ const HeroSection = () => {
 											<h1
 												className={cn(
 													'-ml-[6px] leading-none font-thin text-transparent text-slate-800 text-left',
-													'font-thin text-6xl md:text-6xl lg:text-7xl xl:text-8xl',
+													'font-thin text-5xl md:text-6xl lg:text-7xl xl:text-8xl',
 													'cursor-default text-edge-outline font-display ',
 												)}
 											>

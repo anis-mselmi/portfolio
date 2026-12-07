@@ -7,7 +7,7 @@ import AnimatedBackground from "@/components/animated-background";
 import SkillsSection from "@/components/sections/skills";
 import Timeline from "@/components/sections/timeline";
 import AchievementsSection from "@/components/sections/achievements";
-import { EDUCATION, EXPERIENCE } from "@/data/constants";
+import { EXPERIENCE } from "@/data/constants";
 import ProjectsSection from "@/components/sections/projects";
 import ContactSection from "@/components/sections/contact";
 import HeroSection from "@/components/sections/hero";
@@ -21,7 +21,6 @@ function MainPage() {
         <SkillsSection />
         <Timeline id="experience" title="Experience" desc="My professional journey." items={EXPERIENCE} />
         <ProjectsSection />
-        <Timeline id="education" title="Education" desc="From science fundamentals to AI-focused engineering." items={EDUCATION} />
         <AchievementsSection />
         <ContactSection />
       </main>

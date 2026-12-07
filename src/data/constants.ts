@@ -63,9 +63,7 @@ export type TimelineItem = {
   url: string;
   logo: string;
   period: string;
-  description: string;
-  /** Distinction shown as a gold badge next to the place. */
-  honor?: string;
+  description: string[];
 };
 
 export const EXPERIENCE: TimelineItem[] = [
@@ -75,7 +73,11 @@ export const EXPERIENCE: TimelineItem[] = [
     url: "https://digicoser.com/",
     logo: "/assets/logos/digicoser.webp",
     period: "Jul 2026 - Aug 2026",
-    description: "Engineered an idempotent synchronization pipeline from MaxStore to FleetPOS, guaranteeing replay-safe, consistent data transfer.",
+    description: [
+      "Engineered an idempotent synchronization pipeline from MaxStore to FleetPOS, guaranteeing replay-safe, consistent data transfer.",
+      "Designed the sync to run securely over remote network links for a distributed fleet of POS terminals.",
+      "Built network-resilient API communication with retries and exponential back-off, staying 100% within quota.",
+    ],
   },
   {
     title: "Awarded Internship",
@@ -83,35 +85,19 @@ export const EXPERIENCE: TimelineItem[] = [
     url: "https://www.actia.com/",
     logo: "/assets/logos/actia.webp",
     period: "October 2025",
-    description: "Joined the Engineering Services division of the ACTIA Group, which designs embedded hardware and software solutions for the mobility and industry sectors.",
-  },
-];
-
-export const EDUCATION: TimelineItem[] = [
-  {
-    title: "Data Science and AI",
-    place: "École Polytechnique de Sousse",
-    url: "https://www.polytecsousse.tn/",
-    logo: "/assets/logos/polytechnique-seal.webp",
-    period: "2023 - 2028",
-    description: "Focused on Artificial Intelligence, Machine Learning, and Large Language Models (LLMs). Hands-on building intelligent Python models, RAG pipelines, and conversational agents.",
-  },
-  {
-    title: "High School Diploma (Baccalauréat)",
-    place: "Lycée Les Lumières Sousse",
-    url: "https://lpl.tn/",
-    logo: "/assets/logos/lumieres-crest.webp",
-    period: "2022 - 2023",
-    honor: "With honors",
-    description: "Graduated with honors from a science-focused curriculum, building a solid foundation in Mathematics and Sciences.",
+    description: [
+      "Joined the Engineering Services division of the ACTIA Group, which designs embedded hardware and software solutions for the mobility and industry sectors.",
+      "Earned the internship as a prize at the IEEE WIE ACT 4.0 Technical Challenge, where my team placed 4th.",
+      "The division works on embedded electronics for vehicle telematics, connectivity and telecommunications systems.",
+    ],
   },
 ];
 
 export const ACHIEVEMENTS = [
-  { title: "IEEE WIE ACT 4.0 Technical Challenge", badge: "4th Place", image: "/assets/awards/1765748484658.jpg", position: "center", description: "Built a full-stack app to help women in agriculture in Tunisia during the IEEE WIE ACT 4.0." },
-  { title: "Innovate_For_Society_V7", badge: "2nd Place", image: "/assets/awards/1765310387653.jpg", position: "center 25%", description: "Finished in the top 2 at the healthcare-themed hackathon of the Forum de Convergence ENISo-Entreprises. Only shortlisted teams were accepted to compete." },
-  { title: "AI Camera Challenge 2025", badge: "Selected Participant", image: "/assets/awards/1765102509130.jpg", position: "center", description: "Built a real-time smart parking locator app to reduce traffic congestion in urban areas. Entry was selective." },
-  { title: "TSYP 13 SSCS Technical Challenge", badge: "3rd Place", image: "/assets/awards/tsyp13-sscs.jpg", position: "center", description: "Built DeepPulse with the EPS IEEE Student Branch: a wearable PCB that monitors vital signs, for the IEEE SSCS VitalWear challenge in Hammamet." },
+  { title: "IEEE WIE ACT 4.0 Technical Challenge", place: "4th", label: "Place", color: "#a5b4fc", image: "/assets/awards/1765748484658.jpg", position: "center", description: "Built a full-stack app to help women in agriculture in Tunisia during the IEEE WIE ACT 4.0." },
+  { title: "Innovate_For_Society_V7", place: "2nd", label: "Place", color: "#e2e8f0", image: "/assets/awards/1765310387653.jpg", position: "center 25%", description: "Finished in the top 2 at the healthcare-themed hackathon of the Forum de Convergence ENISo-Entreprises. Only shortlisted teams were accepted to compete." },
+  { title: "AI Camera Challenge 2025", place: "Selected", label: "Participant", color: "#7dd3fc", image: "/assets/awards/1765102509130.jpg", position: "center", description: "Built a real-time smart parking locator app to reduce traffic congestion in urban areas. Entry was selective." },
+  { title: "TSYP 13 SSCS Technical Challenge", place: "3rd", label: "Place", color: "#f0a66b", image: "/assets/awards/tsyp13-sscs.jpg", position: "center", description: "Built DeepPulse with the EPS IEEE Student Branch: a wearable PCB that monitors vital signs, for the IEEE SSCS VitalWear challenge in Hammamet." },
 ];
 
 export const themeDisclaimers = {

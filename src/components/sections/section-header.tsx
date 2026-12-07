@@ -11,7 +11,7 @@ export const SectionHeader = ({ id, title, desc, className }: { id: string, titl
         <BoxReveal width="100%">
           <h2
             className={cn(
-              "text-4xl text-center md:text-7xl font-bold",
+              "text-3xl text-center md:text-7xl font-bold",
               "text-foreground"
             )}
           >
@@ -19,7 +19,7 @@ export const SectionHeader = ({ id, title, desc, className }: { id: string, titl
           </h2>
         </BoxReveal>
       </Link>
-      <p className="mx-auto line-clamp-4 max-w-3xl font-normal text-base text-center text-muted-foreground">
+      <p className="mx-auto line-clamp-4 max-w-3xl font-normal text-xs md:text-base text-center text-muted-foreground">
         {desc}
       </p>
     </div>

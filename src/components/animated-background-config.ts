@@ -8,8 +8,8 @@ export const STATES = {
       rotation: { x: 0, y: 0, z: 0 },
     },
     mobile: {
-      scale: { x: 0.30, y: 0.30, z: 0.30 },
-      position: { x: 0, y: -310, z: 0 },
+      scale: { x: 0.21, y: 0.21, z: 0.21 },
+      position: { x: 0, y: -260, z: 0 },
       rotation: { x: 0, y: 0, z: 0 },
     },
   },
@@ -84,8 +84,8 @@ export const STATES = {
       },
     },
     mobile: {
-      scale: { x: 0.3, y: 0.3, z: 0.3 },
-      position: { x: 0, y: 150, z: 0 },
+      scale: { x: 0.25, y: 0.25, z: 0.25 },
+      position: { x: 0, y: 95, z: 0 },
       rotation: {
         x: Math.PI,
         y: Math.PI / 3,
