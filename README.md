@@ -1,28 +1,10 @@
-# Portfolio
+# Anis Mselmi: 3D portfolio
 
-Personal portfolio built with React, Vite and TypeScript.
+Next.js site with an interactive 3D keyboard of skills.
 
-## Requirements
+- Content: `src/data/` (config, constants, projects)
+- Résumé: replace `public/assets/Anis_Mselmi_CV.pdf`
 
-- Node.js 18+
+## Credits
 
-## Setup
-
-```bash
-npm install
-```
-
-## Run
-
-```bash
-npm run dev
-```
-
-Open http://localhost:5173
-
-## Build
-
-```bash
-npm run build
-npm run preview
-```
+Built on the MIT-licensed [3D portfolio template](https://github.com/Naresh-Khatri/3d-portfolio) by Naresh Khatri, starting from [Adam Bhouri's version](https://github.com/Adam-BH/portfolio). See `LICENSE`.

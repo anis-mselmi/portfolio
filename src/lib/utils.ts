@@ -1,30 +1,8 @@
-/** Join class names, skipping falsy values. */
-export function cx(...parts: Array<string | false | null | undefined>): string {
-  return parts.filter(Boolean).join(' ');
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
 }
 
-/** Safely encode an asset path that may contain spaces or parentheses. */
-export function assetUrl(path: string): string {
-  // Encode each segment but keep slashes intact.
-  return path
-    .split('/')
-    .map((seg, i) => (i === 0 ? seg : encodeURIComponent(seg)))
-    .join('/');
-}
-
-export const NAV_ITEMS = [
-  { id: 'hero', label: 'Home' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'hackathons', label: 'Achievements' },
-] as const;
-
-/**
- * Editorial number shown in a section header ("N°04"), derived from NAV_ITEMS
- * so the sequence follows page order instead of drifting when sections move.
- */
-export function sectionIndex(id: string): string {
-  const at = NAV_ITEMS.findIndex((item) => item.id === id);
-  return String(at + 1).padStart(2, '0');
-}
+export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
