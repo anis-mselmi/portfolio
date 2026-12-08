@@ -144,7 +144,7 @@ const AnimatedBackground = () => {
     // Section transitions
     createSectionTimeline("#skills", "skills", "hero");
     createSectionTimeline("#projects", "projects", "skills", "top 70%");
-    createSectionTimeline("#contact", "contact", "projects", "top 30%");
+    createSectionTimeline("#contact", "contact", "projects", "top 80%"); // moves while the canvas is still faded out
 
     // The keyboard and bongo cat would cover the text here, so fade them out.
     const fade = (opacity: number) => gsap.to(splineApp.canvas, { opacity, duration: 0.4 });
@@ -193,26 +193,29 @@ const AnimatedBackground = () => {
     if (!splineApp) return { start: () => { }, stop: () => { } };
 
     let tweens: gsap.core.Tween[] = [];
-    const removePrevTweens = () => tweens.forEach((t) => t.kill());
+    let settleTimer: ReturnType<typeof setTimeout>;
+    const removePrevTweens = () => {
+      clearTimeout(settleTimer); // a pending stop() must not kill a new start()
+      tweens.forEach((t) => t.kill());
+      tweens = [];
+    };
 
     const start = () => {
       removePrevTweens();
-      Object.values(SKILLS)
-        .sort(() => Math.random() - 0.5)
-        .forEach((skill, idx) => {
-          const keycap = splineApp.findObjectByName(skill.name);
-          if (!keycap) return;
-          const t = gsap.to(keycap.position, {
-            y: Math.random() * 200 + 200,
-            duration: Math.random() * 2 + 2,
-            delay: idx * 0.6,
-            repeat: -1,
-            yoyo: true,
-            yoyoEase: "none",
-            ease: "elastic.out(1,0.3)",
-          });
-          tweens.push(t);
+      // Every key drifts up and down at its own height and pace.
+      Object.values(SKILLS).forEach((skill) => {
+        const keycap = splineApp.findObjectByName(skill.name);
+        if (!keycap) return;
+        const t = gsap.to(keycap.position, {
+          y: Math.random() * 250 + 150,
+          duration: Math.random() * 1.5 + 1.5,
+          delay: Math.random() * 1.2,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
         });
+        tweens.push(t);
+      });
     };
 
     const stop = () => {
@@ -222,13 +225,12 @@ const AnimatedBackground = () => {
         if (!keycap) return;
         const t = gsap.to(keycap.position, {
           y: 0,
-          duration: 4,
-          repeat: 1,
+          duration: 1.5,
           ease: "elastic.out(1,0.7)",
         });
         tweens.push(t);
       });
-      setTimeout(removePrevTweens, 1000);
+      settleTimer = setTimeout(removePrevTweens, 1600);
     };
 
     return { start, stop };
@@ -299,6 +301,14 @@ const AnimatedBackground = () => {
 
   }, [splineApp, isMobile]);
 
+  // Rest the 3D keyboard while the shooting game is open
+  useEffect(() => {
+    if (!splineApp) return;
+    const onGame = (e: Event) => ((e as CustomEvent<boolean>).detail ? splineApp.stop() : splineApp.play());
+    window.addEventListener("game-toggle", onGame);
+    return () => window.removeEventListener("game-toggle", onGame);
+  }, [splineApp]);
+
   // Handle keyboard text visibility based on theme and section
   useEffect(() => {
     if (!splineApp) return;
@@ -364,7 +374,7 @@ const AnimatedBackground = () => {
 
       teardownKeyboard = gsap.fromTo(
         kbd.rotation,
-        { y: 0, x: -Math.PI, z: 0 },
+        { y: 0, x: 0, z: 0 },
         {
           y: -Math.PI / 2,
           duration: 5,
@@ -378,6 +388,8 @@ const AnimatedBackground = () => {
       );
     }
 
+    // Set when the section changes again, so a fast scroll cannot run old steps late.
+    let cancelled = false;
     const manageAnimations = async () => {
       // Reset text if not in skills
       if (activeSection !== "skills") {
@@ -399,19 +411,23 @@ const AnimatedBackground = () => {
       // Handle Bongo Cat
       if (activeSection === "projects") {
         await sleep(300);
+        if (cancelled) return;
         bongoAnimationRef.current?.start();
       } else {
         await sleep(200);
+        if (cancelled) return;
         bongoAnimationRef.current?.stop();
       }
 
       // Handle Contact Section Animations
       if (activeSection === "contact") {
         await sleep(600);
+        if (cancelled) return;
         teardownKeyboard?.restart();
         keycapAnimationsRef.current?.start();
       } else {
         await sleep(600);
+        if (cancelled) return;
         teardownKeyboard?.pause();
         keycapAnimationsRef.current?.stop();
       }
@@ -420,6 +436,7 @@ const AnimatedBackground = () => {
     manageAnimations();
 
     return () => {
+      cancelled = true;
       rotateKeyboard?.kill();
       teardownKeyboard?.kill();
     };

@@ -19,6 +19,8 @@ const config = {
   social: {
     linkedin: "https://www.linkedin.com/in/anis-mselmi/",
     github: "https://github.com/anis-mselmi",
+    x: "https://x.com/anismsell",
+    instagram: "https://www.instagram.com/anis_mselmi/",
   },
 };
 export { config };

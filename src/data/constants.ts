@@ -8,7 +8,7 @@ export enum SkillNames {
   TS = "ts",
   PYTORCH = "html",
   OPENCV = "css",
-  REACT = "react",
+  CHATGPT = "react",
   SPRING = "vue",
   OLLAMA = "nextjs",
   FASTAPI = "tailwind",
@@ -18,10 +18,10 @@ export enum SkillNames {
   CUDA = "mongodb",
   GIT = "git",
   GITHUB = "github",
-  SQLITE = "prettier",
+  ORACLE = "prettier",
   STREAMLIT = "npm",
   HF = "firebase",
-  PYTHON = "wordpress",
+  CLAUDE = "wordpress",
   LINUX = "linux",
   DOCKER = "docker",
   MYSQL = "nginx",
@@ -35,7 +35,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
   [SkillNames.TS]: { name: "ts", label: "TypeScript", shortDescription: "JavaScript that catches mistakes early", color: "#007acc" },
   [SkillNames.PYTORCH]: { name: "html", label: "PyTorch", shortDescription: "Where the models get trained", color: "#ee4c2c" },
   [SkillNames.OPENCV]: { name: "css", label: "OpenCV", shortDescription: "Teaching computers to see", color: "#5c3ee8" },
-  [SkillNames.REACT]: { name: "react", label: "React", shortDescription: "Interfaces built from components", color: "#61dafb" },
+  [SkillNames.CHATGPT]: { name: "react", label: "ChatGPT", shortDescription: "A second opinion on tap", color: "#ffffff" },
   [SkillNames.SPRING]: { name: "vue", label: "Spring Boot", shortDescription: "The backend behind CertTrack", color: "#6db33f" },
   [SkillNames.OLLAMA]: { name: "nextjs", label: "Ollama", shortDescription: "LLMs running locally, no cloud", color: "#ffffff" },
   [SkillNames.FASTAPI]: { name: "tailwind", label: "FastAPI", shortDescription: "Python APIs, fast", color: "#009688" },
@@ -45,10 +45,10 @@ export const SKILLS: Record<SkillNames, Skill> = {
   [SkillNames.CUDA]: { name: "mongodb", label: "NVIDIA CUDA", shortDescription: "Putting the GPU to work", color: "#76b900" },
   [SkillNames.GIT]: { name: "git", label: "Git", shortDescription: "Undo button for code", color: "#f1502f" },
   [SkillNames.GITHUB]: { name: "github", label: "GitHub", shortDescription: "Come see my repositories", color: "#ffffff" },
-  [SkillNames.SQLITE]: { name: "prettier", label: "SQLite", shortDescription: "A whole database in one file", color: "#003b57" },
+  [SkillNames.ORACLE]: { name: "prettier", label: "Oracle", shortDescription: "SQL at enterprise scale", color: "#f80000" },
   [SkillNames.STREAMLIT]: { name: "npm", label: "Streamlit", shortDescription: "Python script in, web app out", color: "#ff4b4b" },
   [SkillNames.HF]: { name: "firebase", label: "Hugging Face", shortDescription: "Open models for everyone", color: "#ffd21e" },
-  [SkillNames.PYTHON]: { name: "wordpress", label: "Python", shortDescription: "My main language", color: "#3776ab" },
+  [SkillNames.CLAUDE]: { name: "wordpress", label: "Claude", shortDescription: "My AI pair programmer", color: "#d97757" },
   [SkillNames.LINUX]: { name: "linux", label: "Linux", shortDescription: "Ubuntu is home", color: "#ffffff" },
   [SkillNames.DOCKER]: { name: "docker", label: "Docker", shortDescription: "Works on my machine, and yours", color: "#2496ed" },
   [SkillNames.MYSQL]: { name: "nginx", label: "MySQL", shortDescription: "SELECT * FROM skills", color: "#4479a1" },
@@ -93,10 +93,10 @@ export const EXPERIENCE: TimelineItem[] = [
 ];
 
 export const ACHIEVEMENTS = [
-  { title: "IEEE WIE ACT 4.0 Technical Challenge", place: "4th", label: "Place", color: "#a5b4fc", image: "/assets/awards/1765748484658.jpg", position: "center", description: "Built a full-stack app to help women in agriculture in Tunisia during the IEEE WIE ACT 4.0." },
-  { title: "Innovate_For_Society_V7", place: "2nd", label: "Place", color: "#e2e8f0", image: "/assets/awards/1765310387653.jpg", position: "center 25%", description: "Finished in the top 2 at the healthcare-themed hackathon of the Forum de Convergence ENISo-Entreprises. Only shortlisted teams were accepted to compete." },
-  { title: "AI Camera Challenge 2025", place: "Selected", label: "Participant", color: "#7dd3fc", image: "/assets/awards/1765102509130.jpg", position: "center", description: "Built a real-time smart parking locator app to reduce traffic congestion in urban areas. Entry was selective." },
-  { title: "TSYP 13 SSCS Technical Challenge", place: "3rd", label: "Place", color: "#f0a66b", image: "/assets/awards/tsyp13-sscs.jpg", position: "center", description: "Built DeepPulse with the EPS IEEE Student Branch: a wearable PCB that monitors vital signs, for the IEEE SSCS VitalWear challenge in Hammamet." },
+  { title: "IEEE WIE ACT 4.0 Technical Challenge", color: "#7a4bd1", place: "4th", label: "Place", image: "/assets/awards/1765748484658.jpg", position: "center", description: "Built a full-stack app to help women in agriculture in Tunisia during the IEEE WIE ACT 4.0." },
+  { title: "Innovate_For_Society_V7", color: "#2767c9", place: "2nd", label: "Place", image: "/assets/awards/1765310387653.jpg", position: "center 25%", description: "Finished in the top 2 at the healthcare-themed hackathon of the Forum de Convergence ENISo-Entreprises. Only shortlisted teams were accepted to compete." },
+  { title: "AI Camera Challenge 2025", color: "#1d8254", place: "Selected", label: "Participant", image: "/assets/awards/1765102509130.jpg", position: "center", description: "Built a real-time smart parking locator app to reduce traffic congestion in urban areas. Entry was selective." },
+  { title: "TSYP 13 SSCS Technical Challenge", color: "#cf5414", place: "3rd", label: "Place", image: "/assets/awards/tsyp13-sscs.jpg", position: "center", description: "Built DeepPulse with the EPS IEEE Student Branch: a wearable PCB that monitors vital signs, for the IEEE SSCS VitalWear challenge in Hammamet." },
 ];
 
 export const themeDisclaimers = {

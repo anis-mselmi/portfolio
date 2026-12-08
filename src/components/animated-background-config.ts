@@ -64,7 +64,7 @@ export const STATES = {
       },
     },
     mobile: {
-      scale: { x: 0.3, y: 0.3, z: 0.3 },
+      scale: { x: 0.27, y: 0.27, z: 0.27 },
       position: { x: 0, y: -40, z: 0 },
       rotation: {
         x: 0,
@@ -95,8 +95,8 @@ export const STATES = {
   },
   contact: {
     desktop: {
-      scale: { x: 0.2, y: 0.2, z: 0.2 },
-      position: { x: 350, y: -250, z: 0 },
+      scale: { x: 0.17, y: 0.17, z: 0.17 },
+      position: { x: 390, y: -250, z: 0 },
       rotation: {
         x: 0,
         y: 0,
@@ -114,6 +114,9 @@ export const STATES = {
     },
   },
 };
+
+/** Overall keyboard size, on top of the per-section scales. */
+const KEYBOARD_SIZE = { desktop: 1.12, mobile: 1.05 };
 
 export const getKeyboardState = ({
   section,
@@ -139,13 +142,20 @@ export const getKeyboardState = ({
     const minScale = isMobile ? 0.5 : 0.5;
     const maxScale = isMobile ? 0.6 : 1.15;
 
-    return Math.min(Math.max(targetScale, minScale), maxScale);
+    return Math.min(Math.max(targetScale, minScale), maxScale) * KEYBOARD_SIZE[isMobile ? "mobile" : "desktop"];
   };
 
   const scaleOffset = getScaleOffset();
 
+  // Keep the keyboard in the column beside the contact form on narrower windows.
+  const position =
+    section === "contact" && !isMobile
+      ? { ...baseTransform.position, x: baseTransform.position.x * Math.min(window.innerWidth / 1440, 1) }
+      : baseTransform.position;
+
   return {
     ...baseTransform,
+    position,
     scale: {
       x: Math.abs(baseTransform.scale.x * scaleOffset),
       y: Math.abs(baseTransform.scale.y * scaleOffset),

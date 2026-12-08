@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import FunnyThemeToggle from "../theme/funny-theme-toggle";
 import { Button } from "../ui/button";
 import { config } from "@/data/config";
+import GameButton from "../game/game-button";
 import OnlineUsers from "../realtime/online-users";
 import { GitHubStarsButton } from "../ui/shadcn-io/github-stars-button";
 
@@ -56,6 +57,7 @@ const Header = ({ loader }: HeaderProps) => {
 
         <FunnyThemeToggle className="w-6 h-6 mr-4 hidden md:flex" />
         {process.env.NEXT_PUBLIC_WS_URL && <OnlineUsers />}
+        <GameButton />
         <GitHubStarsButton
           username={config.githubUsername}
           repo={config.githubRepo}
