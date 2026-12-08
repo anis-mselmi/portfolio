@@ -59,6 +59,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={[inter.variable, archivoBlack.variable, "font-display"].join(" ")} suppressHydrationWarning>
       <body>
+        {/* Every visit starts in dark mode: forget the last toggle before next-themes reads it. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{localStorage.removeItem("theme")}catch(e){}` }} />
         <Providers>
           <Header />
           {children}

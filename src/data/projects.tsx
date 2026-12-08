@@ -15,7 +15,8 @@ export type Project = {
   srcLight: string;
   skills: { frontend: Skill[]; backend: Skill[] };
   content: ReactNode;
-  live: string;
+  /** Opened by the Visit button; leave out to hide the button. */
+  live?: string;
 };
 
 const Details = ({ title, image, size, stack, children }: { title: string; image: string; size: [number, number]; stack: string; children: ReactNode }) => (
@@ -109,8 +110,6 @@ const projects: Project[] = [
       frontend: [skill("React", <SiReact />), skill("TypeScript", <SiTypescript />), skill("Tailwind CSS", <SiTailwindcss />)],
       backend: [skill("Django", <SiDjango />), skill("PostgreSQL", <SiPostgresql />), skill("Redis", <SiRedis />), skill("PyTorch", <SiPytorch />), skill("Docker", <SiDocker />)],
     },
-    // The repository is private, so this opens the deployed app.
-    live: "https://pow-platform-five.vercel.app",
     content: (
       <Details title="POW | Skills-Verified Hiring" image="/assets/projects/pow.webp" size={[1540, 855]} stack="React, TypeScript, Tailwind CSS, Django 5, PostgreSQL, Redis, Celery, PyTorch, LightGBM, Sentence Transformers, Docker, GitHub Actions.">
         <TypographyP>
