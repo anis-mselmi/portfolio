@@ -87,7 +87,6 @@ export const EXPERIENCE: TimelineItem[] = [
     period: "October 2025",
     description: [
       "Joined the Engineering Services division of the ACTIA Group, which designs embedded hardware and software solutions for the mobility and industry sectors.",
-      "Earned the internship as a prize at the IEEE WIE ACT 4.0 Technical Challenge, where my team placed 4th.",
       "The division works on embedded electronics for vehicle telematics, connectivity and telecommunications systems.",
     ],
   },

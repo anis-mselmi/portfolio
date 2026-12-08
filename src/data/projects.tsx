@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import Image from "next/image";
-import { SiFastify, SiGooglegemini, SiJsonwebtokens, SiNvidia, SiOllama, SiOpencv, SiOpenjdk, SiPostgresql, SiPython, SiReact, SiSpringboot, SiSqlite, SiStreamlit, SiSwagger, SiTailwindcss, SiTypescript } from "react-icons/si";
+import { SiDjango, SiDocker, SiJsonwebtokens, SiNvidia, SiOllama, SiOpencv, SiOpenjdk, SiPostgresql, SiPython, SiPytorch, SiReact, SiRedis, SiSpringboot, SiSqlite, SiStreamlit, SiSwagger, SiTailwindcss, SiTypescript } from "react-icons/si";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
 
 export type Skill = { title: string; bg: string; fg: string; icon: ReactNode };
@@ -101,25 +101,51 @@ const projects: Project[] = [
   },
   {
     id: "pow",
-    category: "Full Stack / AI",
+    category: "Full Stack / Machine Learning",
     title: "POW | Skills-Verified Hiring",
     src: "/assets/projects/pow-cover.png",
     srcLight: "/assets/projects/pow-cover-light.png",
     skills: {
       frontend: [skill("React", <SiReact />), skill("TypeScript", <SiTypescript />), skill("Tailwind CSS", <SiTailwindcss />)],
-      backend: [skill("Fastify", <SiFastify />), skill("PostgreSQL", <SiPostgresql />), skill("Gemini", <SiGooglegemini />)],
+      backend: [skill("Django", <SiDjango />), skill("PostgreSQL", <SiPostgresql />), skill("Redis", <SiRedis />), skill("PyTorch", <SiPytorch />), skill("Docker", <SiDocker />)],
     },
     // The repository is private, so this opens the deployed app.
     live: "https://pow-platform-five.vercel.app",
     content: (
-      <Details title="POW | Skills-Verified Hiring" image="/assets/projects/pow.webp" size={[1540, 855]} stack="React, TypeScript, Tailwind CSS, Fastify, PostgreSQL with pgvector, Gemini.">
+      <Details title="POW | Skills-Verified Hiring" image="/assets/projects/pow.webp" size={[1540, 855]} stack="React, TypeScript, Tailwind CSS, Django 5, PostgreSQL, Redis, Celery, PyTorch, LightGBM, Sentence Transformers, Docker, GitHub Actions.">
         <TypographyP>
-          A recruitment platform where engineers <strong>prove their skills</strong> by solving scoped, paid challenges
-          from companies. Company engineers review the work, and accepted contributions feed a hiring pipeline.
+          A hiring platform where engineers <strong>prove their skills on real work</strong> instead of a CV. They pass
+          a timed quiz, solve a company&apos;s challenge and submit a GitHub pull request or Figma file. The
+          company&apos;s own engineers review it on six criteria, and accepted work earns a{" "}
+          <strong>verifiable certificate</strong> and can lead to an interview and an offer.
         </TypographyP>
         <TypographyP>
-          Accepted work earns an <strong>Ed25519-signed certificate</strong> that anyone can verify, and{" "}
-          <strong>Gemini-powered semantic matching</strong> pairs engineers with challenges.
+          Engineers, companies, reviewers, recruiters and admins each get their own workspace, with company
+          verification, automatic evidence checks, fraud flags with appeals, and encrypted GitHub, Figma and LinkedIn
+          connections.
+        </TypographyP>
+        <TypographyP>
+          The AI is <strong>POW ML</strong>, a separate Python package I version and release on its own, with no
+          external AI APIs:
+        </TypographyP>
+        <ul className="list-disc space-y-2 pl-6">
+          <li>
+            <strong>pow-skill</strong> estimates skill levels from quiz answers (item response theory, PyTorch).
+          </li>
+          <li>
+            <strong>pow-embed</strong> compares engineer profiles with challenges (multilingual embeddings).
+          </li>
+          <li>
+            <strong>pow-rank</strong> orders challenges for each engineer and explains why (LightGBM, TreeSHAP).
+          </li>
+          <li>
+            <strong>pow-score</strong> drafts review scores with a confidence level. A human always decides.
+          </li>
+        </ul>
+        <TypographyP>
+          The models are built and tested on synthetic data for now. A trained model only goes live once it{" "}
+          <strong>beats the rule-based baseline on real data</strong>; until then, the rules do the matching. Over 400
+          automated tests cover the two repositories.
         </TypographyP>
       </Details>
     ),
