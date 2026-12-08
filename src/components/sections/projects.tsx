@@ -18,48 +18,44 @@ import { SectionHeader } from "./section-header";
 
 import SectionWrapper from "../ui/section-wrapper";
 
-const ProjectsSection = () => {
-  return (
-    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:h-[130vh]">
-      <SectionHeader id='projects' title="Projects" className="mb-72 md:mb-96" />
-      {/* Phones: a sideways swipe row */}
-      <div className="max-md:pointer-events-auto max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:gap-3 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:px-4 max-md:pb-4 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3">
-        {projects.length === 0 ? (
-          <div className="col-span-1 md:col-span-3 flex items-center justify-center py-24">
-            <div className="text-center">
-              <div className="text-2xl font-mono">Coming soon</div>
-              <p className="text-sm text-neutral-600 dark:text-neutral-500">New projects will be added shortly.</p>
-            </div>
-          </div>
-        ) : (
-          projects.map((project) => (
-            <Modall key={project.src} project={project} />
-          ))
-        )}
-      </div>
-    </SectionWrapper>
-  );
-};
+const ProjectsSection = () => (
+  <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] md:pb-10">
+    <SectionHeader id="projects" title="Projects" className="mb-72 md:mb-96" />
+    {/* Three per row; phones get a sideways swipe row */}
+    <div className="max-md:pointer-events-auto max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:gap-3 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:px-4 max-md:pb-4 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3">
+      {projects.map((project) => (
+        <Modall key={project.src} project={project} />
+      ))}
+    </div>
+  </SectionWrapper>
+);
+
 const Modall = ({ project }: { project: Project }) => {
   return (
     <div className="flex items-center justify-center max-md:shrink-0 max-md:snap-start">
       <Modal>
         <ModalTrigger className="bg-transparent flex justify-center group/modal-btn max-md:p-0">
           <div
-            className="relative w-[62vw] md:w-[400px] h-auto rounded-lg max-md:border max-md:border-white/10 overflow-hidden"
+            className="relative w-[76vw] md:w-[400px] md:max-w-full h-auto rounded-lg border border-black/15 dark:border-transparent dark:max-md:border-white/10 overflow-hidden"
             style={{ aspectRatio: "3/2" }}
           >
-            <Image
-              className="absolute w-full h-full top-0 left-0 hover:scale-[1.05] transition-all"
-              src={project.src}
-              alt={project.title}
-              width={300}
-              height={300}
-            />
-            <div className="absolute w-full h-1/2 bottom-0 left-0 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none">
-              <div className="flex flex-col h-full items-start justify-end p-3 md:p-6">
-                <div className="text-xs md:text-lg text-left">{project.title}</div>
-                <div className="max-md:mt-1 text-[10px] md:text-xs bg-white text-black rounded-lg w-fit px-2">
+            {[project.src, project.srcLight].map((src, i) => (
+              <Image
+                key={src}
+                className={cn(
+                  "absolute w-full h-full top-0 left-0 hover:scale-[1.05] transition-all",
+                  i === 0 ? "hidden dark:block" : "dark:hidden"
+                )}
+                src={src}
+                alt={project.title}
+                width={450}
+                height={300}
+              />
+            ))}
+            <div className="absolute w-full h-1/2 bottom-0 left-0 bg-gradient-to-t from-white via-white/85 dark:from-black dark:via-black/85 to-transparent pointer-events-none">
+              <div className="flex flex-col h-full items-start justify-end p-4 md:p-6">
+                <div className="text-sm md:text-lg leading-tight text-left text-black dark:text-white">{project.title}</div>
+                <div className="mt-1 text-[10px] md:text-xs bg-black text-white dark:bg-white dark:text-black rounded-lg w-fit px-2">
                   {project.category}
                 </div>
               </div>

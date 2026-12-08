@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import Image from "next/image";
-import { SiJsonwebtokens, SiNvidia, SiOllama, SiOpencv, SiOpenjdk, SiPostgresql, SiPython, SiSpringboot, SiSqlite, SiStreamlit, SiSwagger } from "react-icons/si";
+import { SiFastify, SiGooglegemini, SiJsonwebtokens, SiNvidia, SiOllama, SiOpencv, SiOpenjdk, SiPostgresql, SiPython, SiReact, SiSpringboot, SiSqlite, SiStreamlit, SiSwagger, SiTailwindcss, SiTypescript } from "react-icons/si";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
 
 export type Skill = { title: string; bg: string; fg: string; icon: ReactNode };
@@ -10,8 +10,9 @@ export type Project = {
   id: string;
   category: string;
   title: string;
-  /** Card cover, 900x600. */
+  /** Card covers, 900x600, for dark and light mode. */
   src: string;
+  srcLight: string;
   skills: { frontend: Skill[]; backend: Skill[] };
   content: ReactNode;
   live: string;
@@ -36,6 +37,7 @@ const projects: Project[] = [
     category: "Computer Vision / RAG",
     title: "SmartPark | License Plate Recognition",
     src: "/assets/projects/smartpark-cover.png",
+    srcLight: "/assets/projects/smartpark-cover-light.png",
     skills: {
       frontend: [skill("Streamlit", <SiStreamlit />)],
       backend: [skill("Python", <SiPython />), skill("OpenCV", <SiOpencv />), skill("Ollama", <SiOllama />), skill("SQLite", <SiSqlite />)],
@@ -58,6 +60,7 @@ const projects: Project[] = [
     category: "Computer Vision / Football",
     title: "Marsad | Football Tracking Pipeline",
     src: "/assets/projects/marsad-cover.png",
+    srcLight: "/assets/projects/marsad-cover-light.png",
     skills: {
       frontend: [],
       backend: [skill("Python", <SiPython />), skill("OpenCV", <SiOpencv />), skill("NVIDIA CUDA", <SiNvidia />)],
@@ -80,6 +83,7 @@ const projects: Project[] = [
     category: "Backend / Spring Boot",
     title: "CertTrack | Certification Tracker",
     src: "/assets/projects/certtrack-cover.png",
+    srcLight: "/assets/projects/certtrack-cover-light.png",
     skills: {
       frontend: [],
       backend: [skill("Java", <SiOpenjdk />), skill("Spring Boot", <SiSpringboot />), skill("JWT", <SiJsonwebtokens />), skill("Swagger", <SiSwagger />), skill("PostgreSQL", <SiPostgresql />)],
@@ -92,6 +96,31 @@ const projects: Project[] = [
           <strong>JWT-secured REST API</strong> and a dashboard with a progress summary.
         </TypographyP>
         <TypographyP>Zero-setup H2 for development switches to PostgreSQL in production.</TypographyP>
+      </Details>
+    ),
+  },
+  {
+    id: "pow",
+    category: "Full Stack / AI",
+    title: "POW | Skills-Verified Hiring",
+    src: "/assets/projects/pow-cover.png",
+    srcLight: "/assets/projects/pow-cover-light.png",
+    skills: {
+      frontend: [skill("React", <SiReact />), skill("TypeScript", <SiTypescript />), skill("Tailwind CSS", <SiTailwindcss />)],
+      backend: [skill("Fastify", <SiFastify />), skill("PostgreSQL", <SiPostgresql />), skill("Gemini", <SiGooglegemini />)],
+    },
+    // The repository is private, so this opens the deployed app.
+    live: "https://pow-platform-five.vercel.app",
+    content: (
+      <Details title="POW | Skills-Verified Hiring" image="/assets/projects/pow.webp" size={[1540, 855]} stack="React, TypeScript, Tailwind CSS, Fastify, PostgreSQL with pgvector, Gemini.">
+        <TypographyP>
+          A recruitment platform where engineers <strong>prove their skills</strong> by solving scoped, paid challenges
+          from companies. Company engineers review the work, and accepted contributions feed a hiring pipeline.
+        </TypographyP>
+        <TypographyP>
+          Accepted work earns an <strong>Ed25519-signed certificate</strong> that anyone can verify, and{" "}
+          <strong>Gemini-powered semantic matching</strong> pairs engineers with challenges.
+        </TypographyP>
       </Details>
     ),
   },

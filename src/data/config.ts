@@ -9,6 +9,9 @@ const config = {
   author: "Anis Mselmi",
   email: "anismselmi490@gmail.com",
   site: "https://anismselmi.com",
+  /** Repository behind the stars button in the header. */
+  githubUsername: "anis-mselmi",
+  githubRepo: "portfolio",
   resume: "/assets/Anis_Mselmi_CV.pdf",
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
