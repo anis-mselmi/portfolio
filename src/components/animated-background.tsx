@@ -11,7 +11,7 @@ import { usePreloader } from "./preloader";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import { Section, getKeyboardState } from "./animated-background-config";
-import { useSounds } from "./realtime/hooks/use-sounds";
+import { useSounds } from "@/hooks/use-sounds";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -144,16 +144,7 @@ const AnimatedBackground = () => {
     // Section transitions
     createSectionTimeline("#skills", "skills", "hero");
     createSectionTimeline("#projects", "projects", "skills", "top 70%");
-    createSectionTimeline("#contact", "contact", "projects", "top 80%"); // moves while the canvas is still faded out
-
-    // The keyboard and bongo cat would cover the text here, so fade them out.
-    const fade = (opacity: number) => gsap.to(splineApp.canvas, { opacity, duration: 0.4 });
-    ScrollTrigger.create({
-      trigger: "#achievements",
-      start: "top 60%",
-      end: "bottom 40%",
-      onToggle: ({ isActive }) => fade(isActive ? 0 : 1),
-    });
+    createSectionTimeline("#contact", "contact", "projects", isMobile ? "top 50%" : "top 80%"); // out of the way before the form arrives; later on phones, where Projects is short
   };
 
   const getBongoAnimation = () => {

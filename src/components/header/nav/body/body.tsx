@@ -4,7 +4,6 @@ import styles from "./style.module.scss";
 import { blur, translate } from "../../anim";
 import { Link as LinkType } from "@/types";
 import { cn } from "@/lib/utils";
-import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import FunnyThemeToggle from "@/components/theme/funny-theme-toggle";
 
@@ -26,13 +25,16 @@ export default function Body({
   setSelectedLink,
   setIsActive,
 }: BodyProps) {
-  const params = useParams();
   const [currentHref, setCurrentHref] = useState("/");
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const { pathname, hash } = window.location;
-    setCurrentHref(pathname + hash);
-  }, [params]);
+    // Underline the section on screen when the menu opens
+    if (window.location.pathname !== "/") return setCurrentHref("");
+    const onScreen = links.filter(({ href }) => {
+      const section = document.getElementById(href.split("#")[1] ?? "hero");
+      return section && section.getBoundingClientRect().top < window.innerHeight / 2;
+    });
+    setCurrentHref(onScreen[onScreen.length - 1]?.href ?? "/");
+  }, [links]);
 
   const getChars = (word: string) => {
     let chars: JSX.Element[] = [];

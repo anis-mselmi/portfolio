@@ -7,7 +7,7 @@ import { SectionHeader } from "./section-header";
 
 /** A titled list of job cards. */
 const Timeline = ({ id, title, desc, items }: { id: string; title: string; desc: string; items: TimelineItem[] }) => (
-  <SectionWrapper id={id} className="z-10 py-10 md:py-20">
+  <SectionWrapper id={id} className="z-10 pb-10 pt-20 md:py-20">
     <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
       <SectionHeader id={id} title={title} desc={desc} className="static mb-6 md:mb-16" />
       <div className="flex flex-col gap-3 md:gap-8">

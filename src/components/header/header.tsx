@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import styles from "./style.module.scss";
@@ -10,7 +10,6 @@ import FunnyThemeToggle from "../theme/funny-theme-toggle";
 import { Button } from "../ui/button";
 import { config } from "@/data/config";
 import GameButton from "../game/game-button";
-import OnlineUsers from "../realtime/online-users";
 import { GitHubStarsButton } from "../ui/shadcn-io/github-stars-button";
 
 interface HeaderProps {
@@ -19,16 +18,21 @@ interface HeaderProps {
 
 const Header = ({ loader }: HeaderProps) => {
   const [isActive, setIsActive] = useState<boolean>(false);
+  useEffect(() => {
+    if (!isActive) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsActive(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isActive]);
   return (
     <motion.header
       className={cn(
         styles.header,
-        "transition-colors delay-100 duration-500 ease-in z-[1000]"
+        "transition-colors duration-300 ease-in",
+        isActive && "touch-none" // the page must not scroll under the open menu
       )}
       style={{
-        background: isActive ? "hsl(var(--background) / .8)" : "transparent",
-        // backgroundImage:
-        //   "linear-gradient(0deg, rgba(0, 0, 0, 0), rgb(0, 0, 0))",
+        background: isActive ? "hsl(var(--background) / .97)" : "transparent",
       }}
       initial={{
         y: -80,
@@ -41,13 +45,6 @@ const Header = ({ loader }: HeaderProps) => {
         duration: 0.8,
       }}
     >
-      {/* <div
-        className="absolute inset-0 "
-        style={{
-          mask: "linear-gradient(rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 12.5%)",
-        }}
-      >
-      </div> */}
       <div className={cn(styles.bar, "flex items-center justify-between")}>
         <Link href="/" className="flex items-center justify-center">
           <Button variant={"link"} className="text-md">
@@ -56,17 +53,18 @@ const Header = ({ loader }: HeaderProps) => {
         </Link>
 
         <FunnyThemeToggle className="w-6 h-6 mr-4 hidden md:flex" />
-        {process.env.NEXT_PUBLIC_WS_URL && <OnlineUsers />}
         <GameButton />
         <GitHubStarsButton
           username={config.githubUsername}
           repo={config.githubRepo}
           aria-label="Star this site on GitHub"
-          className="mr-4 max-md:origin-right max-md:scale-90"
+          className="mr-4 max-md:origin-right max-md:scale-[.82]"
         />
         <Button
           variant={"ghost"}
           onClick={() => setIsActive(!isActive)}
+          aria-label={isActive ? "Close menu" : "Open menu"}
+          aria-expanded={isActive}
           className={cn(
             styles.el,
             "m-0 p-0 h-6 bg-transparent flex items-center justify-center"
@@ -94,6 +92,7 @@ const Header = ({ loader }: HeaderProps) => {
         initial="initial"
         animate={isActive ? "open" : "closed"}
         className={styles.background}
+        onClick={() => setIsActive(false)}
       ></motion.div>
       <AnimatePresence mode="wait">
         {isActive && <Nav setIsActive={setIsActive} />}

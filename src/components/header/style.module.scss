@@ -1,5 +1,5 @@
 .header {
-  z-index: 9;
+  z-index: 50; // above every section, below the preloader
   // background-color: hsl(var(--background) / .8);
   position: fixed;
   width: 100%;
@@ -8,8 +8,7 @@
   backdrop-filter: blur(12px);
 
   .background {
-    background-color: hsl(240 10% 3.9%); // constant color instead of using a css variable
-    opacity: 0.5;
+    background-color: hsl(var(--background) / 0.97); // hides the page behind the open menu
     height: 100%;
     width: 100%;
     position: absolute;

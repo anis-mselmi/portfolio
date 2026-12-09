@@ -20,10 +20,10 @@ import { SectionHeader } from "./section-header";
 import SectionWrapper from "../ui/section-wrapper";
 
 const ProjectsSection = () => (
-  <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] md:pb-10">
-    <SectionHeader id="projects" title="Projects" className="mb-72 md:mb-96" />
+  <SectionWrapper id="projects" className="max-w-7xl mx-auto max-md:pb-16 max-md:pt-20 md:min-h-[130vh] md:pb-10">
+    <SectionHeader id="projects" title="Projects" className="mb-60 max-md:static md:mb-96" />
     {/* Three per row; phones get a sideways swipe row */}
-    <div className="max-md:pointer-events-auto max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:gap-3 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:px-4 max-md:pb-4 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3">
+    <div className="max-md:pointer-events-auto max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:gap-3 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:px-4 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden md:grid md:grid-cols-3">
       {projects.map((project) => (
         <Modall key={project.src} project={project} />
       ))}
@@ -49,7 +49,7 @@ const Modall = ({ project }: { project: Project }) => {
       <Modal>
         <ModalTrigger className="bg-transparent flex justify-center group/modal-btn max-md:p-0">
           <div
-            className="relative w-[76vw] md:w-[400px] md:max-w-full h-auto rounded-lg border border-black/15 dark:border-transparent dark:max-md:border-white/10 overflow-hidden"
+            className="relative w-[64vw] md:w-[400px] md:max-w-full h-auto rounded-lg border border-black/15 dark:border-transparent dark:max-md:border-white/10 overflow-hidden"
             style={{ aspectRatio: "3/2" }}
           >
             {[project.src, project.srcLight].map((src, i) => (
@@ -66,9 +66,9 @@ const Modall = ({ project }: { project: Project }) => {
               />
             ))}
             <div className="absolute w-full h-1/2 bottom-0 left-0 bg-gradient-to-t from-white via-white/85 dark:from-black dark:via-black/85 to-transparent pointer-events-none">
-              <div className="flex flex-col h-full items-start justify-end p-4 md:p-6">
-                <div className="text-sm md:text-lg leading-tight text-left text-black dark:text-white">{project.title}</div>
-                <div className="mt-1 text-[10px] md:text-xs bg-black text-white dark:bg-white dark:text-black rounded-lg w-fit px-2">
+              <div className="flex flex-col h-full items-start justify-end p-3 md:p-6">
+                <div className="text-[13px] md:text-lg leading-tight text-left text-black dark:text-white">{project.title}</div>
+                <div className="mt-1 text-[9px] md:text-xs bg-black text-white dark:bg-white dark:text-black rounded-lg w-fit px-2">
                   {project.category}
                 </div>
               </div>

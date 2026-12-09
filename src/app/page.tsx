@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import AnimatedBackground from "@/components/animated-background";
 import SkillsSection from "@/components/sections/skills";
 import Timeline from "@/components/sections/timeline";
-import AchievementsSection from "@/components/sections/achievements";
 import { EXPERIENCE } from "@/data/constants";
 import ProjectsSection from "@/components/sections/projects";
 import ContactSection from "@/components/sections/contact";
@@ -21,7 +20,6 @@ function MainPage() {
         <SkillsSection />
         <Timeline id="experience" title="Experience" desc="My professional journey." items={EXPERIENCE} />
         <ProjectsSection />
-        <AchievementsSection />
         <ContactSection />
       </main>
     </SmoothScroll>

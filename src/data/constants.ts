@@ -92,13 +92,6 @@ export const EXPERIENCE: TimelineItem[] = [
   },
 ];
 
-export const ACHIEVEMENTS = [
-  { title: "IEEE WIE ACT 4.0 Technical Challenge", color: "#7a4bd1", place: "4th", label: "Place", image: "/assets/awards/1765748484658.jpg", position: "center", description: "Built a full-stack app to help women in agriculture in Tunisia during the IEEE WIE ACT 4.0." },
-  { title: "Innovate_For_Society_V7", color: "#2767c9", place: "2nd", label: "Place", image: "/assets/awards/1765310387653.jpg", position: "center 25%", description: "Finished in the top 2 at the healthcare-themed hackathon of the Forum de Convergence ENISo-Entreprises. Only shortlisted teams were accepted to compete." },
-  { title: "AI Camera Challenge 2025", color: "#1d8254", place: "Selected", label: "Participant", image: "/assets/awards/1765102509130.jpg", position: "center", description: "Built a real-time smart parking locator app to reduce traffic congestion in urban areas. Entry was selective." },
-  { title: "TSYP 13 SSCS Technical Challenge", color: "#cf5414", place: "3rd", label: "Place", image: "/assets/awards/tsyp13-sscs.jpg", position: "center", description: "Built DeepPulse with the EPS IEEE Student Branch: a wearable PCB that monitors vital signs, for the IEEE SSCS VitalWear challenge in Hammamet." },
-];
-
 export const themeDisclaimers = {
   light: [
     "Warning: Light mode emits a gazillion lumens of pure radiance!",

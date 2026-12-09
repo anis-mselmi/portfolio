@@ -22,8 +22,8 @@ export type Project = {
 const Details = ({ title, image, size, stack, children }: { title: string; image: string; size: [number, number]; stack: string; children: ReactNode }) => (
   <div className="space-y-6">
     <Image src={image} alt={`${title} screenshot`} width={size[0]} height={size[1]} className="w-full rounded-lg h-auto" />
-    <div className="space-y-3">
-      <TypographyH3>{title}</TypographyH3>
+    <div className="space-y-3 max-md:font-sans max-md:text-sm">
+      <TypographyH3 className="max-md:text-lg">{title}</TypographyH3>
       {children}
       <TypographyP>
         <strong>Tech Stack:</strong> {stack}

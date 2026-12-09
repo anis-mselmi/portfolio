@@ -151,7 +151,10 @@ export const getKeyboardState = ({
   const position =
     section === "contact" && !isMobile
       ? { ...baseTransform.position, x: baseTransform.position.x * Math.min(window.innerWidth / 1440, 1) }
-      : baseTransform.position;
+      : section === "projects" && isMobile
+        ? // Lower on short phones, so the cat stays below the title.
+          { ...baseTransform.position, y: baseTransform.position.y - Math.max(0, 844 - window.innerHeight) * 0.45 }
+        : baseTransform.position;
 
   return {
     ...baseTransform,
